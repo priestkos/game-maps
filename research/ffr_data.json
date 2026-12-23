@@ -1,0 +1,1869 @@
+{
+  "dataset": "Final Fantasy Resonance - Side Quests (Sub Quests + Character Side Quests)",
+  "game": "Final Fantasy Resonance (FF Resonance)",
+  "releaseDate": "2026-10-22",
+  "generatedAt": "2026-12-23",
+  "generatedBy": "researcher profile (web + local file evidence)",
+  "primarySource": {
+    "name": "Game8",
+    "listUrl": "https://game8.co/games/Final-Fantasy-Resonance/archives/631262",
+    "characterQuestUrl": "https://game8.co/games/Final-Fantasy-Resonance/archives/633172"
+  },
+  "counts": {
+    "total": 33,
+    "characterSideQuests": 8,
+    "subQuests": 25,
+    "visionSubQuests": 7,
+    "esperRewards": 2,
+    "byChapter": {
+      "1": 4,
+      "2": 4,
+      "3": 2,
+      "5": 15,
+      "6": 4,
+      "7": 4
+    }
+  },
+  "fieldNotes": {
+    "id": "ffr-sq-NN for Sub Quests, ffr-csq-NN for Character Side Quests; assigned in chapter order then Game8 list order",
+    "questType": "Strictly 'Sub Quest' or 'Character Side Quest'. The 8 character side quests also appear in Game8's sub quest table as well as its dedicated Character Side Quests page, so they are not extra quests.",
+    "subtype": "'Vision Sub Quest' for the 7 sub quests whose reward is a Vision (Camille, Wilhelm, Aileen, Victoria, Amelia, Charlotte, Ayaka); null for all other quests, including Character Side Quests. ffresonance.wiki states the same split: '7 of them give a Vision, 8 end on a permanent attribute bonus for a hero'. IGN keeps a separate 'All Vision Sub Quests' page, where at least The Call from Beyond and O General! My General! are listed.",
+    "region": "Region string from the matching pin in Game8's own map JSON (raw-data/ffr_map.json). Game8's map spells it 'Kingdom of Granshelt'; the game text uses 'Grandshelt'.",
+    "regionSecondary": "Region grouping used by ffresonance.wiki (Grandshelt/Grandport/Kolobos/Dirnado/Olderion/Zoldaad/Mysidia/Gronoa/Pharm/Elsewhere) - finer than Game8's map regions (it splits Grandport and Kolobos out of Granshelt).",
+    "giver": "NPC/object that starts the quest, taken from RPG Site's step 1 and cross-checked against Fextralife and ffresonance.wiki. Convention note: for the 8 Character Side Quests, Fextralife ('Given By') and ffresonance.wiki ('Requested by') name the party member rather than the NPC the player talks to, while RPG Site names the NPC. This file's `giver` follows RPG Site (the in-world starter) and `character` follows Game8. giverDisputed is true only where two sources name different non-character NPCs.",
+    "unlockCondition": "Condensed from RPG Site's step 1 plus its chapter prerequisites; chapter number cross-checked against Game8. unlockConditionSource gives the source id.",
+    "rewards": "Game8's reward list verbatim (bullets stripped). The 'Stat Bonus' line is split out into statBonus and kept out of rewards.",
+    "mapPin": "Matching pin in Game8's Lapis map JSON, with its Game8 article URL and overworld coordinate.",
+    "notableRewardType": "One of: esper | vision | statBonus | gear | skill | keyItem | null.",
+    "notableReward": "Plain-language summary of the reward that matters for planning; notableRewardDetail carries the caveats and cross-source notes.",
+    "locationAlt": "Other sources' wording for the quest location, present only where they differ from Game8's location string.",
+    "locationNote": "Plain-language explanation of the location difference, with the matching contradiction id."
+  },
+  "sources": [
+    {
+      "id": "game8_sub",
+      "name": "Game8 - List of All Side Quests (Sub Quests)",
+      "url": "https://game8.co/games/Final-Fantasy-Resonance/archives/631262",
+      "type": "primary wiki",
+      "retrieved": "2026-12-23",
+      "access": "ok (HTTP 200, table parsed)",
+      "role": "Quest names, chapter numbers, locations, reward lists, stat bonuses"
+    },
+    {
+      "id": "game8_csq",
+      "name": "Game8 - All Character Side Quests",
+      "url": "https://game8.co/games/Final-Fantasy-Resonance/archives/633172",
+      "type": "primary wiki",
+      "retrieved": "2026-12-23",
+      "access": "ok (HTTP 200, table parsed)",
+      "role": "The 8 character side quests: character, chapter, location, rewards"
+    },
+    {
+      "id": "game8_espers",
+      "name": "Game8 - All Esper Locations",
+      "url": "https://game8.co/games/Final-Fantasy-Resonance/archives/632396",
+      "type": "primary wiki",
+      "retrieved": "2026-12-23",
+      "access": "ok (HTTP 200)",
+      "role": "Confirms Leviathan <- Nichol's Duty and Odin <- Iron Splitter"
+    },
+    {
+      "id": "game8_bosses",
+      "name": "Game8 - List of All Bosses",
+      "url": "https://game8.co/games/Final-Fantasy-Resonance/archives/631263",
+      "type": "primary wiki",
+      "retrieved": "2026-12-23",
+      "access": "ok (HTTP 200)",
+      "role": "Iron Splitter boss row listed with Location: Overworld"
+    },
+    {
+      "id": "game8_map",
+      "name": "Game8 interactive map JSON (area: Lapis, 170 pins)",
+      "url": "file:///opt/data/Projects/game-maps/raw-data/ffr_map.json",
+      "type": "primary data file",
+      "retrieved": "2026-12-23",
+      "access": "local file, parsed",
+      "role": "Map pin + region for each quest location; contains no quest pins"
+    },
+    {
+      "id": "rpgsite",
+      "name": "RPG Site - All Sub Quest Locations and Rewards (Josh Torres, 22 Oct 2026)",
+      "url": "https://www.rpgsite.net/guide/21556-final-fantasy-resonance-all-sub-quest-locations-rewards",
+      "type": "secondary guide",
+      "retrieved": "2026-12-23",
+      "access": "ok (HTTP 200)",
+      "role": "Full 33-quest walkthrough: giver, unlock trigger, step-by-step, rewards"
+    },
+    {
+      "id": "rpgsite_walkthrough",
+      "name": "RPG Site - 100% Walkthrough",
+      "url": "https://www.rpgsite.net/guide/21486-final-fantasy-resonance-walkthrough-100-items-all-achievements-tablet-shards-step-by-step-guide",
+      "type": "secondary guide",
+      "retrieved": "2026-12-23",
+      "access": "search-snippet only",
+      "role": "'Talk to the knight to the NW for Sub Quest - The Weight of Mercy'"
+    },
+    {
+      "id": "fextralife",
+      "name": "Fextralife - Side Quests",
+      "url": "https://finalfantasyresonance.wiki.fextralife.com/Side_Quests",
+      "type": "secondary wiki",
+      "retrieved": "2026-12-23",
+      "access": "ok (HTTP 200, 6 tables parsed)",
+      "role": "33 quests by chapter: Given By, Where, Rewards"
+    },
+    {
+      "id": "ffresonancewiki",
+      "name": "FF Resonance Wiki - The Quest Database",
+      "url": "https://ffresonance.wiki/database/quests/",
+      "type": "secondary wiki",
+      "retrieved": "2026-12-23",
+      "access": "ok (HTTP 200, parsed)",
+      "role": "33 quests by region: chapter, Requested by, Where, Rewards, party-substory flag"
+    },
+    {
+      "id": "powerpyx",
+      "name": "PowerPyx - All Party Members & Substories Locations",
+      "url": "https://www.powerpyx.com/final-fantasy-resonance-all-party-members-substories-locations/",
+      "type": "secondary guide",
+      "retrieved": "2026-12-23",
+      "access": "ok (HTTP 200)",
+      "role": "The 8 party-member substories, their chapter availability and location"
+    },
+    {
+      "id": "ign_sub",
+      "name": "IGN - All Sub Quests",
+      "url": "https://www.ign.com/wikis/final-fantasy-resonance/All_Sub_Quests",
+      "type": "secondary wiki",
+      "retrieved": "2026-12-23",
+      "access": "BLOCKED - HTTP 403/418 to direct fetch; page text only seen through search-engine snippets",
+      "role": "Table columns (Starting Location, Starting Chapter, Suggested Level, How to Complete, Rewards); Iron Splitter suggested level 45"
+    },
+    {
+      "id": "ign_csq",
+      "name": "IGN - All Character Sub Quests",
+      "url": "https://www.ign.com/wikis/final-fantasy-resonance/All_Character_Sub_Quests",
+      "type": "secondary wiki",
+      "retrieved": "2026-12-23",
+      "access": "BLOCKED - HTTP 403; snippets only",
+      "role": "8 character sub quests table; Nichol's Duty rewards list includes Leviathan Esper"
+    },
+    {
+      "id": "ign_vision",
+      "name": "IGN - All Vision Sub Quests",
+      "url": "https://www.ign.com/wikis/final-fantasy-resonance/All_Vision_Sub_Quests",
+      "type": "secondary wiki",
+      "retrieved": "2026-12-23",
+      "access": "BLOCKED - snippets only",
+      "role": "Names the Vision Sub Quests (e.g. The Call from Beyond -> Camille, Chapter 5, Zoldaad Residential District)"
+    },
+    {
+      "id": "ign_ch1",
+      "name": "IGN - Chapter 1 Walkthrough",
+      "url": "https://www.ign.com/wikis/final-fantasy-resonance/Chapter_1_Walkthrough_-_Tailing_the_Truth",
+      "type": "secondary guide",
+      "retrieved": "2026-12-23",
+      "access": "BLOCKED - snippets only",
+      "role": "Weight of Mercy picked up from a Soldier at Grandport"
+    },
+    {
+      "id": "ign_ch3",
+      "name": "IGN - Chapter 3 Walkthrough",
+      "url": "https://www.ign.com/wikis/final-fantasy-resonance/Chapter_3_Walkthrough_-_Wardens_of_the_Aquapolis",
+      "type": "secondary guide",
+      "retrieved": "2026-12-23",
+      "access": "BLOCKED - snippets only",
+      "role": "Medicinal Mission picked up from Sarah in Olderion"
+    },
+    {
+      "id": "ign_nichol",
+      "name": "IGN - Nichol's Duty Sub Quest Walkthrough",
+      "url": "https://www.ign.com/wikis/final-fantasy-resonance/Nichol's_Duty_Sub_Quest_Walkthrough",
+      "type": "secondary guide",
+      "retrieved": "2026-12-23",
+      "access": "BLOCKED - snippets only",
+      "role": "'also has an extra unique reward, the Leviathan Esper'"
+    },
+    {
+      "id": "ign_builds",
+      "name": "IGN - Best Character Builds",
+      "url": "https://www.ign.com/wikis/final-fantasy-resonance/Best_Character_Builds_-_Final_Fantasy_Resonance",
+      "type": "secondary guide",
+      "retrieved": "2026-12-23",
+      "access": "BLOCKED - snippets only",
+      "role": "Genji Gloves and Genji Armor both named as Battle at the Big Bridge (Chapter 5) rewards"
+    },
+    {
+      "id": "ign_esper",
+      "name": "IGN - All Esper Locations",
+      "url": "https://www.ign.com/wikis/final-fantasy-resonance/All_Esper_Locations",
+      "type": "secondary guide",
+      "retrieved": "2026-12-23",
+      "access": "BLOCKED - snippets only",
+      "role": "Leviathan in Chapter 5 with no fight; Odin via Iron Splitter in Chapter 6"
+    },
+    {
+      "id": "ign_token",
+      "name": "IGN - Token Legacy Sub Quest Walkthrough",
+      "url": "https://www.ign.com/wikis/final-fantasy-resonance/Token_Legacy_Sub_Quest_Walkthrough",
+      "type": "secondary guide",
+      "retrieved": "2026-12-23",
+      "access": "BLOCKED - snippets only",
+      "role": "Jake's character sub quest, available starting in Chapter 5"
+    },
+    {
+      "id": "mgn",
+      "name": "mgn.gg - Sub Quests: All 33 and Rewards",
+      "url": "https://ffresonance.mgn.gg/sub-quests",
+      "type": "aggregator (cites RPG Site)",
+      "retrieved": "2026-12-23",
+      "access": "search-snippet only",
+      "role": "Not treated as independent: its own text says Source: RPG Site, Oct 22, 2026"
+    },
+    {
+      "id": "guidevault",
+      "name": "GuideVault - All 9 Espers",
+      "url": "https://guidevault.online/final-fantasy-resonance/extras/espers",
+      "type": "aggregator",
+      "retrieved": "2026-12-23",
+      "access": "search-snippet only",
+      "role": "Claimed Game8 gives Leviathan for Iron Splitter - refuted by Game8's own pages (see C15)"
+    }
+  ],
+  "quests": [
+    {
+      "id": "ffr-sq-01",
+      "name": "Dream of an Idealist",
+      "questType": "Sub Quest",
+      "subtype": null,
+      "chapter": 1,
+      "chapterTitle": "Tailing the Truth",
+      "region": "Kingdom of Granshelt",
+      "regionSecondary": "Grandshelt",
+      "location": "Grandshelt, the Royal Capital",
+      "character": null,
+      "giver": "Soldier (Grandshelt Town Square)",
+      "giverSources": [
+        "rpgsite",
+        "fextralife",
+        "ffresonancewiki"
+      ],
+      "giverDisputed": false,
+      "unlockCondition": "Chapter 1. Talk to the Soldier at Grandshelt Town Square after the story takes you to Grandshelt Inn.",
+      "unlockConditionSource": "rpgsite",
+      "rewards": [
+        "Flamberge",
+        "500 Gil"
+      ],
+      "statBonus": null,
+      "visionReward": null,
+      "notableReward": "Flamberge (weapon)",
+      "notableRewardType": "gear",
+      "notableRewardDetail": "Flamberge, a weapon; also 500 Gil.",
+      "mapPin": {
+        "title": "Grandshelt, the Royal Capital",
+        "classification": "Town",
+        "url": "https://game8.co/games/Final-Fantasy-Resonance/archives/632399",
+        "coordinate": "194.05,235.23"
+      },
+      "game8SubQuestOrder": 1,
+      "sources": [
+        "game8_sub"
+      ],
+      "rpgsiteAnchor": "https://www.rpgsite.net/guide/21556-final-fantasy-resonance-all-sub-quest-locations-rewards#ffr-subquest-dream-of-an-idealist",
+      "contradictionIds": []
+    },
+    {
+      "id": "ffr-sq-02",
+      "name": "Secrets Unearthed",
+      "questType": "Sub Quest",
+      "subtype": null,
+      "chapter": 1,
+      "chapterTitle": "Tailing the Truth",
+      "region": "Kingdom of Granshelt",
+      "regionSecondary": "Kolobos",
+      "location": "Town of Felicitas",
+      "character": null,
+      "giver": "Chloe (Felicitas Item Shop)",
+      "giverSources": [
+        "rpgsite",
+        "fextralife",
+        "ffresonancewiki"
+      ],
+      "giverDisputed": false,
+      "unlockCondition": "Chapter 1. Talk to Chloe at the Felicitas Item Shop, then visit the three overworld objective points around Felicitas.",
+      "unlockConditionSource": "rpgsite",
+      "rewards": [
+        "Magicite Shard",
+        "Monk's Prayer Beads"
+      ],
+      "statBonus": null,
+      "visionReward": null,
+      "notableReward": "Monk's Prayer Beads (accessory)",
+      "notableRewardType": "gear",
+      "notableRewardDetail": "Monk's Prayer Beads; also a Magicite Shard.",
+      "mapPin": {
+        "title": "Town of Felicitas",
+        "classification": "Town",
+        "url": "https://game8.co/games/Final-Fantasy-Resonance/archives/631954",
+        "coordinate": "157.34,200.45"
+      },
+      "game8SubQuestOrder": 2,
+      "sources": [
+        "game8_sub"
+      ],
+      "rpgsiteAnchor": "https://www.rpgsite.net/guide/21556-final-fantasy-resonance-all-sub-quest-locations-rewards#ffr-subquest-secrets-unearthed",
+      "contradictionIds": []
+    },
+    {
+      "id": "ffr-sq-03",
+      "name": "The Weight of Mercy",
+      "questType": "Sub Quest",
+      "subtype": null,
+      "chapter": 1,
+      "chapterTitle": "Tailing the Truth",
+      "region": "Kingdom of Granshelt",
+      "regionSecondary": "Grandport",
+      "location": "Grandport Harbor",
+      "character": null,
+      "giver": "Soldier / 'knight' at Grandport",
+      "giverSources": [
+        "rpgsite",
+        "fextralife",
+        "ffresonancewiki"
+      ],
+      "giverDisputed": true,
+      "unlockCondition": "Chapter 1. Talk to the Soldier at Grandport after finishing the story events at Kolobos Ruins.",
+      "unlockConditionSource": "rpgsite",
+      "rewards": [
+        "Iwakirimaru",
+        "500 Gil"
+      ],
+      "statBonus": null,
+      "visionReward": null,
+      "notableReward": "Iwakirimaru (katana)",
+      "notableRewardType": "gear",
+      "notableRewardDetail": "Iwakirimaru katana; also 500 Gil. IGN's weapon guide lists Iwakirimaru as the reward of this quest.",
+      "mapPin": {
+        "title": "Grandport Harbor",
+        "classification": "Town",
+        "url": "https://game8.co/games/Final-Fantasy-Resonance/archives/632398",
+        "coordinate": "183.37,172.89"
+      },
+      "game8SubQuestOrder": 3,
+      "sources": [
+        "game8_sub"
+      ],
+      "rpgsiteAnchor": "https://www.rpgsite.net/guide/21556-final-fantasy-resonance-all-sub-quest-locations-rewards#ffr-subquest-the-weight-of-mercy",
+      "contradictionIds": [
+        "C08"
+      ]
+    },
+    {
+      "id": "ffr-sq-04",
+      "name": "Rear Support, Ahoy!",
+      "questType": "Sub Quest",
+      "subtype": null,
+      "chapter": 1,
+      "chapterTitle": "Tailing the Truth",
+      "region": "Kingdom of Granshelt",
+      "regionSecondary": "Grandport",
+      "location": "Grandport Harbor",
+      "character": null,
+      "giver": "Zile (western pier, Grandport)",
+      "giverSources": [
+        "rpgsite",
+        "fextralife",
+        "ffresonancewiki"
+      ],
+      "giverDisputed": false,
+      "unlockCondition": "Chapter 1. Talk to Zile at the western pier in Grandport after acquiring Siren.",
+      "unlockConditionSource": "rpgsite",
+      "rewards": [
+        "Magicite Shard",
+        "500 Gil"
+      ],
+      "statBonus": null,
+      "visionReward": null,
+      "notableReward": null,
+      "notableRewardType": null,
+      "notableRewardDetail": null,
+      "mapPin": {
+        "title": "Grandport Harbor",
+        "classification": "Town",
+        "url": "https://game8.co/games/Final-Fantasy-Resonance/archives/632398",
+        "coordinate": "183.37,172.89"
+      },
+      "game8SubQuestOrder": 4,
+      "sources": [
+        "game8_sub"
+      ],
+      "rpgsiteAnchor": "https://www.rpgsite.net/guide/21556-final-fantasy-resonance-all-sub-quest-locations-rewards#ffr-subquest-rear-support-ahoy",
+      "contradictionIds": []
+    },
+    {
+      "id": "ffr-sq-05",
+      "name": "Elven Maven",
+      "questType": "Sub Quest",
+      "subtype": null,
+      "chapter": 2,
+      "chapterTitle": "Eternal Blue",
+      "region": "Dirnado, the Continent of Wind",
+      "regionSecondary": "Dirnado",
+      "location": "Dilmagia, the Machinopolis",
+      "character": null,
+      "giver": "Silvia (Dilmagia)",
+      "giverSources": [
+        "rpgsite",
+        "fextralife",
+        "ffresonancewiki"
+      ],
+      "giverDisputed": false,
+      "unlockCondition": "Chapter 2. Talk to Silvia in Dilmagia, between the Item and Weapon/Armor shops.",
+      "unlockConditionSource": "rpgsite",
+      "rewards": [
+        "Magicite Shard",
+        "800 Gil"
+      ],
+      "statBonus": null,
+      "visionReward": null,
+      "notableReward": null,
+      "notableRewardType": null,
+      "notableRewardDetail": null,
+      "mapPin": {
+        "title": "Dilmagia, the Machinopolis",
+        "classification": "Town",
+        "url": "https://game8.co/games/Final-Fantasy-Resonance/archives/632786",
+        "coordinate": "199.73,140.13"
+      },
+      "game8SubQuestOrder": 5,
+      "sources": [
+        "game8_sub"
+      ],
+      "rpgsiteAnchor": "https://www.rpgsite.net/guide/21556-final-fantasy-resonance-all-sub-quest-locations-rewards#ffr-subquest-elven-maven",
+      "contradictionIds": []
+    },
+    {
+      "id": "ffr-sq-06",
+      "name": "Arise, Mechabo!",
+      "questType": "Sub Quest",
+      "subtype": null,
+      "chapter": 2,
+      "chapterTitle": "Eternal Blue",
+      "region": "Dirnado, the Continent of Wind",
+      "regionSecondary": "Dirnado",
+      "location": "Dwarven Forge",
+      "character": null,
+      "giver": "Verun (Dwarven Forge) - quest auto-accepted",
+      "giverSources": [
+        "rpgsite",
+        "fextralife",
+        "ffresonancewiki"
+      ],
+      "giverDisputed": false,
+      "unlockCondition": "Chapter 2. Automatically accepted upon returning to Dwarven Forge after the Mobliz Shipyard story event.",
+      "unlockConditionSource": "rpgsite",
+      "rewards": [
+        "Magicite Shard",
+        "Repaired Mechabo"
+      ],
+      "statBonus": null,
+      "visionReward": null,
+      "notableReward": "Repaired Mechabo (key item / Mechabo quest chain start)",
+      "notableRewardType": "keyItem",
+      "notableRewardDetail": "Repaired Mechabo. Starts the 3-quest Mechabo chain (Arise, Mechabo! -> Mechabo Evolved -> Mechabo Unleashed).",
+      "mapPin": {
+        "title": "Dwarven Forge",
+        "classification": "Town",
+        "url": "https://game8.co/games/Final-Fantasy-Resonance/archives/632804",
+        "coordinate": "212.09,125.35"
+      },
+      "game8SubQuestOrder": 6,
+      "sources": [
+        "game8_sub"
+      ],
+      "rpgsiteAnchor": "https://www.rpgsite.net/guide/21556-final-fantasy-resonance-all-sub-quest-locations-rewards#ffr-subquest-arise-mechabo",
+      "contradictionIds": []
+    },
+    {
+      "id": "ffr-sq-07",
+      "name": "Mechabo Evolved",
+      "questType": "Sub Quest",
+      "subtype": null,
+      "chapter": 2,
+      "chapterTitle": "Eternal Blue",
+      "region": "Dirnado, the Continent of Wind",
+      "regionSecondary": "Dirnado",
+      "location": "Dwarven Forge",
+      "character": null,
+      "giver": "Verun (Dwarven Forge)",
+      "giverSources": [
+        "rpgsite",
+        "fextralife",
+        "ffresonancewiki"
+      ],
+      "giverDisputed": false,
+      "unlockCondition": "Chapter 2. Talk to Verun in Dwarven Forge after completing 'Arise, Mechabo!'.",
+      "unlockConditionSource": "rpgsite",
+      "rewards": [
+        "Magicite",
+        "Mechabo Tackle",
+        "Overclock",
+        "Mecha Behemoth"
+      ],
+      "statBonus": null,
+      "visionReward": null,
+      "notableReward": "Mechabo skills for Lid: Mechabo Tackle, Overclock, Mecha Behemoth",
+      "notableRewardType": "skill",
+      "notableRewardDetail": "Game8 lists three Mechabo skills (Mechabo Tackle, Overclock, Mecha Behemoth); RPG Site describes them as 'New Mechabo Skills for Lid as each task is completed'.",
+      "mapPin": {
+        "title": "Dwarven Forge",
+        "classification": "Town",
+        "url": "https://game8.co/games/Final-Fantasy-Resonance/archives/632804",
+        "coordinate": "212.09,125.35"
+      },
+      "game8SubQuestOrder": 7,
+      "sources": [
+        "game8_sub"
+      ],
+      "rpgsiteAnchor": "https://www.rpgsite.net/guide/21556-final-fantasy-resonance-all-sub-quest-locations-rewards#ffr-subquest-mechabo-evolved",
+      "contradictionIds": [
+        "C13"
+      ]
+    },
+    {
+      "id": "ffr-sq-08",
+      "name": "Lyrical Riddles",
+      "questType": "Sub Quest",
+      "subtype": null,
+      "chapter": 2,
+      "chapterTitle": "Eternal Blue",
+      "region": "Dirnado, the Continent of Wind",
+      "regionSecondary": "Dirnado",
+      "location": "Dwarven Forge",
+      "character": null,
+      "giver": "Roy (Dwarven Forge)",
+      "giverSources": [
+        "rpgsite",
+        "fextralife",
+        "ffresonancewiki"
+      ],
+      "giverDisputed": false,
+      "unlockCondition": "Chapter 2. Talk to Roy upon returning to Dwarven Forge after the Mobliz Shipyard story event.",
+      "unlockConditionSource": "rpgsite",
+      "rewards": [
+        "Magicite Shard",
+        "800 Gil"
+      ],
+      "statBonus": null,
+      "visionReward": null,
+      "notableReward": null,
+      "notableRewardType": null,
+      "notableRewardDetail": null,
+      "mapPin": {
+        "title": "Dwarven Forge",
+        "classification": "Town",
+        "url": "https://game8.co/games/Final-Fantasy-Resonance/archives/632804",
+        "coordinate": "212.09,125.35"
+      },
+      "game8SubQuestOrder": 8,
+      "sources": [
+        "game8_sub"
+      ],
+      "rpgsiteAnchor": "https://www.rpgsite.net/guide/21556-final-fantasy-resonance-all-sub-quest-locations-rewards#ffr-subquest-lyrical-riddles",
+      "contradictionIds": []
+    },
+    {
+      "id": "ffr-sq-09",
+      "name": "Medicinal Mission",
+      "questType": "Sub Quest",
+      "subtype": null,
+      "chapter": 3,
+      "chapterTitle": "Wardens of the Aquapolis",
+      "region": "Olderion Federation",
+      "regionSecondary": "Olderion",
+      "location": "Olderion, the Aquapolis",
+      "character": null,
+      "giver": "Sarah (NE corner of Olderion)",
+      "giverSources": [
+        "rpgsite",
+        "fextralife",
+        "ffresonancewiki"
+      ],
+      "giverDisputed": true,
+      "unlockCondition": "Chapter 3. Talk to Sarah in the NE corner of Olderion after the Cave of Waters story event.",
+      "unlockConditionSource": "rpgsite",
+      "rewards": [
+        "Magicite Shard",
+        "1500 Gil"
+      ],
+      "statBonus": null,
+      "visionReward": null,
+      "notableReward": null,
+      "notableRewardType": null,
+      "notableRewardDetail": "The quest offers three completion methods, including paying 50,000 Gil for the cure.",
+      "mapPin": {
+        "title": "Olderion, the Aquapolis",
+        "classification": "Town",
+        "url": "https://game8.co/games/Final-Fantasy-Resonance/archives/632915",
+        "coordinate": "128.46,138.92"
+      },
+      "game8SubQuestOrder": 9,
+      "sources": [
+        "game8_sub"
+      ],
+      "rpgsiteAnchor": "https://www.rpgsite.net/guide/21556-final-fantasy-resonance-all-sub-quest-locations-rewards#ffr-subquest-medicinal-mission",
+      "contradictionIds": [
+        "C09"
+      ]
+    },
+    {
+      "id": "ffr-sq-10",
+      "name": "The Tide from the Sky",
+      "questType": "Sub Quest",
+      "subtype": null,
+      "chapter": 3,
+      "chapterTitle": "Wardens of the Aquapolis",
+      "region": "Olderion Federation",
+      "regionSecondary": "Olderion",
+      "location": "Town of Amore",
+      "character": null,
+      "giver": "Soldier (Town of Amore)",
+      "giverSources": [
+        "rpgsite",
+        "fextralife",
+        "ffresonancewiki"
+      ],
+      "giverDisputed": false,
+      "unlockCondition": "Chapter 3. Talk to the Soldier in Town of Amore.",
+      "unlockConditionSource": "rpgsite",
+      "rewards": [
+        "Magicite Shard",
+        "1500 Gil"
+      ],
+      "statBonus": null,
+      "visionReward": null,
+      "notableReward": null,
+      "notableRewardType": null,
+      "notableRewardDetail": null,
+      "mapPin": {
+        "title": "Town of Amore",
+        "classification": "Town",
+        "url": "https://game8.co/games/Final-Fantasy-Resonance/archives/633061",
+        "coordinate": "145.8,123.57"
+      },
+      "game8SubQuestOrder": 10,
+      "sources": [
+        "game8_sub"
+      ],
+      "rpgsiteAnchor": "https://www.rpgsite.net/guide/21556-final-fantasy-resonance-all-sub-quest-locations-rewards#ffr-subquest-the-tide-from-the-sky",
+      "contradictionIds": []
+    },
+    {
+      "id": "ffr-sq-11",
+      "name": "The Call from Beyond",
+      "questType": "Sub Quest",
+      "subtype": "Vision Sub Quest",
+      "chapter": 5,
+      "chapterTitle": "Scars of Time",
+      "region": "Zoldaad Empire Territory",
+      "regionSecondary": "Zoldaad",
+      "location": "Zoldaad, the Imperial Capital",
+      "character": null,
+      "giver": "Bewildered Man (Zoldaad Residential District)",
+      "giverSources": [
+        "rpgsite",
+        "fextralife",
+        "ffresonancewiki"
+      ],
+      "giverDisputed": false,
+      "unlockCondition": "Chapter 5. Talk to the Bewildered Man in the Zoldaad Residential District after completing Chapter 4.",
+      "unlockConditionSource": "rpgsite",
+      "rewards": [
+        "Magicite",
+        "Camille"
+      ],
+      "statBonus": null,
+      "visionReward": "Camille",
+      "notableReward": "Camille (Vision)",
+      "notableRewardType": "vision",
+      "notableRewardDetail": "Camille Vision; also Magicite. IGN classifies this as a Vision Sub Quest (Chapter 5, Zoldaad Residential District).",
+      "mapPin": {
+        "title": "Zoldaad, the Imperial Capital",
+        "classification": "Town",
+        "url": "https://game8.co/games/Final-Fantasy-Resonance/archives/633116",
+        "coordinate": "92.31,165.73"
+      },
+      "game8SubQuestOrder": 11,
+      "sources": [
+        "game8_sub"
+      ],
+      "rpgsiteAnchor": "https://www.rpgsite.net/guide/21556-final-fantasy-resonance-all-sub-quest-locations-rewards#ffr-subquest-the-call-from-beyond",
+      "contradictionIds": [
+        "C11"
+      ],
+      "locationAlt": "Zoldaad Residential District (=\"Imperial Residences\")",
+      "locationNote": "Fextralife and ffresonance.wiki call the district 'Imperial Residences'; RPG Site and IGN call it 'Zoldaad Residential District'. Game8 gives the city. See C11."
+    },
+    {
+      "id": "ffr-sq-12",
+      "name": "O General! My General!",
+      "questType": "Sub Quest",
+      "subtype": "Vision Sub Quest",
+      "chapter": 5,
+      "chapterTitle": "Scars of Time",
+      "region": "Zoldaad Empire Territory",
+      "regionSecondary": "Zoldaad",
+      "location": "Zoldaad, the Imperial Capital",
+      "character": null,
+      "giver": "Ozetta (Zoldaad Castle Plaza)",
+      "giverSources": [
+        "rpgsite",
+        "fextralife",
+        "ffresonancewiki"
+      ],
+      "giverDisputed": false,
+      "unlockCondition": "Chapter 5. Talk to Ozetta at Zoldaad Castle Plaza after completing 'The Call from Beyond'.",
+      "unlockConditionSource": "rpgsite",
+      "rewards": [
+        "Magicite Cryst",
+        "Wilhelm"
+      ],
+      "statBonus": null,
+      "visionReward": "Wilhelm",
+      "notableReward": "Wilhelm (Vision)",
+      "notableRewardType": "vision",
+      "notableRewardDetail": "Wilhelm Vision; also Magicite Cryst.",
+      "mapPin": {
+        "title": "Zoldaad, the Imperial Capital",
+        "classification": "Town",
+        "url": "https://game8.co/games/Final-Fantasy-Resonance/archives/633116",
+        "coordinate": "92.31,165.73"
+      },
+      "game8SubQuestOrder": 12,
+      "sources": [
+        "game8_sub"
+      ],
+      "rpgsiteAnchor": "https://www.rpgsite.net/guide/21556-final-fantasy-resonance-all-sub-quest-locations-rewards#ffr-subquest-o-general-my-general",
+      "contradictionIds": []
+    },
+    {
+      "id": "ffr-sq-13",
+      "name": "Forger of Wills",
+      "questType": "Sub Quest",
+      "subtype": "Vision Sub Quest",
+      "chapter": 5,
+      "chapterTitle": "Scars of Time",
+      "region": "Dirnado, the Continent of Wind",
+      "regionSecondary": "Dirnado",
+      "location": "Dilmagia, the Machinopolis",
+      "character": null,
+      "giver": "Gossiping Girl (Dilmagia)",
+      "giverSources": [
+        "rpgsite",
+        "fextralife",
+        "ffresonancewiki"
+      ],
+      "giverDisputed": false,
+      "unlockCondition": "Chapter 5. Talk to the Gossiping Girl in Dilmagia.",
+      "unlockConditionSource": "rpgsite",
+      "rewards": [
+        "Magicite",
+        "Aileen"
+      ],
+      "statBonus": null,
+      "visionReward": "Aileen",
+      "notableReward": "Aileen (Vision)",
+      "notableRewardType": "vision",
+      "notableRewardDetail": "Aileen Vision; also Magicite.",
+      "mapPin": {
+        "title": "Dilmagia, the Machinopolis",
+        "classification": "Town",
+        "url": "https://game8.co/games/Final-Fantasy-Resonance/archives/632786",
+        "coordinate": "199.73,140.13"
+      },
+      "game8SubQuestOrder": 13,
+      "sources": [
+        "game8_sub"
+      ],
+      "rpgsiteAnchor": "https://www.rpgsite.net/guide/21556-final-fantasy-resonance-all-sub-quest-locations-rewards#ffr-subquest-forger-of-wills",
+      "contradictionIds": []
+    },
+    {
+      "id": "ffr-sq-14",
+      "name": "Victoria Revivified",
+      "questType": "Sub Quest",
+      "subtype": "Vision Sub Quest",
+      "chapter": 5,
+      "chapterTitle": "Scars of Time",
+      "region": "Mysidia, the Uncharted Land",
+      "regionSecondary": "Mysidia",
+      "location": "Mysidia, the Magiapolis",
+      "character": null,
+      "giver": "Victoria (NE save point, Mysidia)",
+      "giverSources": [
+        "rpgsite",
+        "fextralife",
+        "ffresonancewiki"
+      ],
+      "giverDisputed": false,
+      "unlockCondition": "Chapter 5. Talk to Victoria by the NE save point in Mysidia after finishing the main story at Village of Sunioo.",
+      "unlockConditionSource": "rpgsite",
+      "rewards": [
+        "Magicite",
+        "Victoria"
+      ],
+      "statBonus": null,
+      "visionReward": "Victoria",
+      "notableReward": "Victoria (Vision)",
+      "notableRewardType": "vision",
+      "notableRewardDetail": "Victoria Vision; also Magicite.",
+      "mapPin": {
+        "title": "Mysidia, the Magiapolis",
+        "classification": "Town",
+        "url": "https://game8.co/games/Final-Fantasy-Resonance/archives/634266",
+        "coordinate": "34.5,84.81"
+      },
+      "game8SubQuestOrder": 14,
+      "sources": [
+        "game8_sub"
+      ],
+      "rpgsiteAnchor": "https://www.rpgsite.net/guide/21556-final-fantasy-resonance-all-sub-quest-locations-rewards#ffr-subquest-victoria-revivified",
+      "contradictionIds": []
+    },
+    {
+      "id": "ffr-sq-15",
+      "name": "Errand’s End",
+      "questType": "Sub Quest",
+      "subtype": "Vision Sub Quest",
+      "chapter": 5,
+      "chapterTitle": "Scars of Time",
+      "region": "Zoldaad Empire Territory",
+      "regionSecondary": "Zoldaad",
+      "location": "Zoldaad, the Imperial Capital",
+      "character": null,
+      "giver": "The Drofox Gazette Vol. 4 notice board (no NPC giver)",
+      "giverSources": [
+        "rpgsite",
+        "fextralife",
+        "ffresonancewiki"
+      ],
+      "giverDisputed": false,
+      "unlockCondition": "Chapter 5. Examine The Drofox Gazette Vol. 4 board at the Zoldaad Imperial Hotel after completing 'Token Legacy'.",
+      "unlockConditionSource": "rpgsite",
+      "rewards": [
+        "Magicite",
+        "Amelia"
+      ],
+      "statBonus": null,
+      "visionReward": "Amelia",
+      "notableReward": "Amelia (Vision)",
+      "notableRewardType": "vision",
+      "notableRewardDetail": "Amelia Vision; also Magicite. Second quest of the Token Legacy -> Errand's End series.",
+      "mapPin": {
+        "title": "Zoldaad, the Imperial Capital",
+        "classification": "Town",
+        "url": "https://game8.co/games/Final-Fantasy-Resonance/archives/633116",
+        "coordinate": "92.31,165.73"
+      },
+      "game8SubQuestOrder": 15,
+      "sources": [
+        "game8_sub"
+      ],
+      "rpgsiteAnchor": "https://www.rpgsite.net/guide/21556-final-fantasy-resonance-all-sub-quest-locations-rewards#ffr-subquest-errands-end",
+      "contradictionIds": []
+    },
+    {
+      "id": "ffr-sq-16",
+      "name": "Rogue Rebel",
+      "questType": "Sub Quest",
+      "subtype": null,
+      "chapter": 5,
+      "chapterTitle": "Scars of Time",
+      "region": "Zoldaad Empire Territory",
+      "regionSecondary": "Zoldaad",
+      "location": "Rebel Hideout",
+      "character": null,
+      "giver": "Simon (Rebel Hideout)",
+      "giverSources": [
+        "rpgsite",
+        "fextralife",
+        "ffresonancewiki"
+      ],
+      "giverDisputed": false,
+      "unlockCondition": "Chapter 5. Talk to Simon in the Rebel Hideout after completing Chapter 4.",
+      "unlockConditionSource": "rpgsite",
+      "rewards": [
+        "Magicite",
+        "Rose Circlet"
+      ],
+      "statBonus": null,
+      "visionReward": null,
+      "notableReward": "Rose Circlet (accessory)",
+      "notableRewardType": "gear",
+      "notableRewardDetail": "Rose Circlet; also Magicite.",
+      "mapPin": {
+        "title": "Rebel Hideout",
+        "classification": "Town",
+        "url": "https://game8.co/games/Final-Fantasy-Resonance/archives/633456",
+        "coordinate": "80.67,195.74"
+      },
+      "game8SubQuestOrder": 16,
+      "sources": [
+        "game8_sub"
+      ],
+      "rpgsiteAnchor": "https://www.rpgsite.net/guide/21556-final-fantasy-resonance-all-sub-quest-locations-rewards#ffr-subquest-rogue-rebel",
+      "contradictionIds": []
+    },
+    {
+      "id": "ffr-sq-17",
+      "name": "Mog Tag",
+      "questType": "Sub Quest",
+      "subtype": null,
+      "chapter": 5,
+      "chapterTitle": "Scars of Time",
+      "region": "Mysidia, the Uncharted Land",
+      "regionSecondary": "Mysidia",
+      "location": "Mysidia, the Magiapolis",
+      "character": null,
+      "giver": "Moogles (eastern Mysidia)",
+      "giverSources": [
+        "rpgsite",
+        "fextralife",
+        "ffresonancewiki"
+      ],
+      "giverDisputed": false,
+      "unlockCondition": "Chapter 5. Talk to the Moogles at the eastern part of Mysidia and choose 'Play'.",
+      "unlockConditionSource": "rpgsite",
+      "rewards": [
+        "Mist X-Potion"
+      ],
+      "statBonus": null,
+      "visionReward": null,
+      "notableReward": null,
+      "notableRewardType": null,
+      "notableRewardDetail": "Reward is Mist X-Potion only. First of a 3-quest chain.",
+      "mapPin": {
+        "title": "Mysidia, the Magiapolis",
+        "classification": "Town",
+        "url": "https://game8.co/games/Final-Fantasy-Resonance/archives/634266",
+        "coordinate": "34.5,84.81"
+      },
+      "game8SubQuestOrder": 17,
+      "sources": [
+        "game8_sub"
+      ],
+      "rpgsiteAnchor": "https://www.rpgsite.net/guide/21556-final-fantasy-resonance-all-sub-quest-locations-rewards#ffr-subquest-mog-tag",
+      "contradictionIds": []
+    },
+    {
+      "id": "ffr-sq-18",
+      "name": "More Mog Tag",
+      "questType": "Sub Quest",
+      "subtype": null,
+      "chapter": 5,
+      "chapterTitle": "Scars of Time",
+      "region": "Mysidia, the Uncharted Land",
+      "regionSecondary": "Mysidia",
+      "location": "Mysidia, the Magiapolis",
+      "character": null,
+      "giver": "Moogles (eastern Mysidia)",
+      "giverSources": [
+        "rpgsite",
+        "fextralife",
+        "ffresonancewiki"
+      ],
+      "giverDisputed": false,
+      "unlockCondition": "Chapter 5. Talk to the Moogles at the eastern part of Mysidia after completing 'Mog Tag'.",
+      "unlockConditionSource": "rpgsite",
+      "rewards": [
+        "Magicite"
+      ],
+      "statBonus": null,
+      "visionReward": null,
+      "notableReward": null,
+      "notableRewardType": null,
+      "notableRewardDetail": "Reward is Magicite only.",
+      "mapPin": {
+        "title": "Mysidia, the Magiapolis",
+        "classification": "Town",
+        "url": "https://game8.co/games/Final-Fantasy-Resonance/archives/634266",
+        "coordinate": "34.5,84.81"
+      },
+      "game8SubQuestOrder": 18,
+      "sources": [
+        "game8_sub"
+      ],
+      "rpgsiteAnchor": "https://www.rpgsite.net/guide/21556-final-fantasy-resonance-all-sub-quest-locations-rewards#ffr-subquest-more-mog-tag",
+      "contradictionIds": []
+    },
+    {
+      "id": "ffr-sq-19",
+      "name": "Even More Mog Tag",
+      "questType": "Sub Quest",
+      "subtype": null,
+      "chapter": 5,
+      "chapterTitle": "Scars of Time",
+      "region": "Mysidia, the Uncharted Land",
+      "regionSecondary": "Mysidia",
+      "location": "Mysidia, the Magiapolis",
+      "character": null,
+      "giver": "Moogles (eastern Mysidia)",
+      "giverSources": [
+        "rpgsite",
+        "fextralife",
+        "ffresonancewiki"
+      ],
+      "giverDisputed": false,
+      "unlockCondition": "Chapter 5. Talk to the Moogles at the eastern part of Mysidia after completing 'More Mog Tag'.",
+      "unlockConditionSource": "rpgsite",
+      "rewards": [
+        "Magicite Cryst"
+      ],
+      "statBonus": null,
+      "visionReward": null,
+      "notableReward": null,
+      "notableRewardType": null,
+      "notableRewardDetail": null,
+      "mapPin": {
+        "title": "Mysidia, the Magiapolis",
+        "classification": "Town",
+        "url": "https://game8.co/games/Final-Fantasy-Resonance/archives/634266",
+        "coordinate": "34.5,84.81"
+      },
+      "game8SubQuestOrder": 19,
+      "sources": [
+        "game8_sub"
+      ],
+      "rpgsiteAnchor": "https://www.rpgsite.net/guide/21556-final-fantasy-resonance-all-sub-quest-locations-rewards#ffr-subquest-even-more-mog-tag",
+      "contradictionIds": []
+    },
+    {
+      "id": "ffr-sq-20",
+      "name": "Mechabo Unleashed",
+      "questType": "Sub Quest",
+      "subtype": null,
+      "chapter": 5,
+      "chapterTitle": "Scars of Time",
+      "region": "Dirnado, the Continent of Wind",
+      "regionSecondary": "Dirnado",
+      "location": "Dwarven Forge",
+      "character": null,
+      "giver": "Verun (Dwarven Forge / Airship)",
+      "giverSources": [
+        "rpgsite",
+        "fextralife",
+        "ffresonancewiki"
+      ],
+      "giverDisputed": false,
+      "unlockCondition": "Chapter 5. Talk to Verun at Dwarven Forge after visiting Mysidia for the first time.",
+      "unlockConditionSource": "rpgsite",
+      "rewards": [
+        "Magicite Cryst",
+        "Overclock Zero"
+      ],
+      "statBonus": null,
+      "visionReward": null,
+      "notableReward": "Overclock Zero (Mechabo skill for Lid)",
+      "notableRewardType": "skill",
+      "notableRewardDetail": "Game8 lists 'Overclock Zero'; RPG Site describes 'New Mechabo Skills for Lid as each task is completed'.",
+      "mapPin": {
+        "title": "Dwarven Forge",
+        "classification": "Town",
+        "url": "https://game8.co/games/Final-Fantasy-Resonance/archives/632804",
+        "coordinate": "212.09,125.35"
+      },
+      "game8SubQuestOrder": 20,
+      "sources": [
+        "game8_sub"
+      ],
+      "rpgsiteAnchor": "https://www.rpgsite.net/guide/21556-final-fantasy-resonance-all-sub-quest-locations-rewards#ffr-subquest-mechabo-unleashed",
+      "contradictionIds": [
+        "C13"
+      ]
+    },
+    {
+      "id": "ffr-sq-21",
+      "name": "Battle at the Big Bridge",
+      "questType": "Sub Quest",
+      "subtype": null,
+      "chapter": 5,
+      "chapterTitle": "Scars of Time",
+      "region": null,
+      "regionSecondary": "Elsewhere",
+      "location": "Airship",
+      "character": null,
+      "giver": "Gilgamesh (airship deck)",
+      "giverSources": [
+        "rpgsite",
+        "fextralife",
+        "ffresonancewiki"
+      ],
+      "giverDisputed": false,
+      "unlockCondition": "Chapter 5. Defeat Gilgamesh on the Enterprise Airship Deck (must have interacted with Gilgamesh at Waterfall Way first).",
+      "unlockConditionSource": "rpgsite",
+      "rewards": [
+        "Genji Armor",
+        "Genji Gloves"
+      ],
+      "statBonus": null,
+      "visionReward": null,
+      "notableReward": "Genji Armor + Genji Gloves",
+      "notableRewardType": "gear",
+      "notableRewardDetail": "Genji Armor and Genji Gloves (Fextralife: Gloves are given on accepting the quest; IGN's build guide cites both as this quest's reward).",
+      "mapPin": {
+        "title": "Airship",
+        "classification": "Town",
+        "url": "https://game8.co/games/Final-Fantasy-Resonance/archives/633056",
+        "coordinate": "92.2,167.54"
+      },
+      "game8SubQuestOrder": 21,
+      "sources": [
+        "game8_sub"
+      ],
+      "rpgsiteAnchor": "https://www.rpgsite.net/guide/21556-final-fantasy-resonance-all-sub-quest-locations-rewards#ffr-subquest-battle-at-the-big-bridge",
+      "contradictionIds": [
+        "C02"
+      ],
+      "regionNote": "The Airship is mobile; Game8's map pin titled 'Airship' is docked at Zoldaad, the Imperial Capital (Zoldaad Empire Territory).",
+      "locationAlt": "Airship Deck (Enterprise)",
+      "locationNote": "Game8 says 'Airship'; Fextralife and ffresonance.wiki say 'Deck'. The 'Airship' map pin is docked at Zoldaad, the Imperial Capital."
+    },
+    {
+      "id": "ffr-csq-01",
+      "name": "Beyond the Blue",
+      "questType": "Character Side Quest",
+      "subtype": null,
+      "chapter": 5,
+      "chapterTitle": "Scars of Time",
+      "region": "Dirnado, the Continent of Wind",
+      "regionSecondary": "Dirnado",
+      "location": "Dilmagia, the Machinopolis",
+      "character": "Lid",
+      "giver": "Chairman (Dilmagia Shipyard)",
+      "giverSources": [
+        "rpgsite",
+        "fextralife",
+        "ffresonancewiki"
+      ],
+      "giverDisputed": false,
+      "unlockCondition": "Chapter 5. Talk to the Chairman in the Dilmagia Shipyard.",
+      "unlockConditionSource": "rpgsite",
+      "rewards": [
+        "Chocobo Nitro"
+      ],
+      "statBonus": "+100 HP, +30 MP, +25 Strength, +25 Magic",
+      "visionReward": null,
+      "notableReward": "Chocobo Nitro (Lid's accessory) + permanent stat bonus for Lid",
+      "notableRewardType": "statBonus",
+      "notableRewardDetail": "Lid Attribute Bonus: HP +100, MP +30, Strength +25, Magic +25. Part of the 8-quest 'Conscience Renewed' trophy set.",
+      "mapPin": {
+        "title": "Dilmagia, the Machinopolis",
+        "classification": "Town",
+        "url": "https://game8.co/games/Final-Fantasy-Resonance/archives/632786",
+        "coordinate": "199.73,140.13"
+      },
+      "game8SubQuestOrder": 22,
+      "sources": [
+        "game8_sub",
+        "game8_csq"
+      ],
+      "rpgsiteAnchor": "https://www.rpgsite.net/guide/21556-final-fantasy-resonance-all-sub-quest-locations-rewards#ffr-subquest-beyond-the-blue",
+      "contradictionIds": [
+        "C12"
+      ],
+      "locationAlt": "Dilmagia Shipyard",
+      "locationNote": "Fextralife and ffresonance.wiki say 'Shipyard'; RPG Site and IGN say 'Dilmagia Shipyard'. Game8 gives the city. See C12."
+    },
+    {
+      "id": "ffr-csq-02",
+      "name": "Nichol’s Duty",
+      "questType": "Character Side Quest",
+      "subtype": null,
+      "chapter": 5,
+      "chapterTitle": "Scars of Time",
+      "region": "Olderion Federation",
+      "regionSecondary": "Olderion",
+      "location": "Olderion, the Aquapolis",
+      "character": "Nichol",
+      "giver": "Nichol (Olderion)",
+      "giverSources": [
+        "rpgsite",
+        "fextralife",
+        "ffresonancewiki"
+      ],
+      "giverDisputed": false,
+      "unlockCondition": "Chapter 5. Talk to Nichol in Olderion.",
+      "unlockConditionSource": "rpgsite",
+      "rewards": [
+        "Leviathan",
+        "Enchanted Ring"
+      ],
+      "statBonus": "+100 HP, +30 MP, +30 Mag, +20 Speed",
+      "visionReward": null,
+      "notableReward": "Leviathan (Esper) + Enchanted Ring + permanent stat bonus for Nichol",
+      "notableRewardType": "esper",
+      "notableRewardDetail": "Leviathan Esper, Enchanted Ring (Nichol: HP +100, MP +30, Magic +30, Speed +20). Leviathan is confirmed by Game8's Esper list, IGN's Nichol's Duty walkthrough and IGN's Esper guide; RPG Site, Fextralife and ffresonance.wiki omit Leviathan from the reward list.",
+      "mapPin": {
+        "title": "Olderion, the Aquapolis",
+        "classification": "Town",
+        "url": "https://game8.co/games/Final-Fantasy-Resonance/archives/632915",
+        "coordinate": "128.46,138.92"
+      },
+      "game8SubQuestOrder": 23,
+      "sources": [
+        "game8_sub",
+        "game8_csq"
+      ],
+      "rpgsiteAnchor": "https://www.rpgsite.net/guide/21556-final-fantasy-resonance-all-sub-quest-locations-rewards#ffr-subquest-nichols-duty",
+      "contradictionIds": [
+        "C10"
+      ]
+    },
+    {
+      "id": "ffr-csq-03",
+      "name": "Token Legacy",
+      "questType": "Character Side Quest",
+      "subtype": null,
+      "chapter": 5,
+      "chapterTitle": "Scars of Time",
+      "region": "Zoldaad Empire Territory",
+      "regionSecondary": "Elsewhere",
+      "location": "Zoldaad, the Imperial Capital",
+      "character": "Jake",
+      "giver": "Jake (starts via inn cutscene)",
+      "giverSources": [
+        "rpgsite",
+        "fextralife",
+        "ffresonancewiki"
+      ],
+      "giverDisputed": false,
+      "unlockCondition": "Chapter 5. Starts from a cutscene when sleeping at an inn after the main story at the Nameless Ruins (RPG Site: Olderion Inn).",
+      "unlockConditionSource": "rpgsite",
+      "rewards": [
+        "Trick Coin"
+      ],
+      "statBonus": "+100 HP, +30 MP, +30 Strength, +20 Stamina",
+      "visionReward": null,
+      "notableReward": "Trick Coin (Jake's accessory) + permanent stat bonus for Jake",
+      "notableRewardType": "statBonus",
+      "notableRewardDetail": "Jake Attribute Bonus: HP +100, MP +30, Strength +30, Stamina +20. First of Token Legacy -> Errand's End.",
+      "mapPin": {
+        "title": "Zoldaad, the Imperial Capital",
+        "classification": "Town",
+        "url": "https://game8.co/games/Final-Fantasy-Resonance/archives/633116",
+        "coordinate": "92.31,165.73"
+      },
+      "game8SubQuestOrder": 24,
+      "sources": [
+        "game8_sub",
+        "game8_csq"
+      ],
+      "rpgsiteAnchor": "https://www.rpgsite.net/guide/21556-final-fantasy-resonance-all-sub-quest-locations-rewards#ffr-subquest-token-legacy",
+      "contradictionIds": [
+        "C05"
+      ]
+    },
+    {
+      "id": "ffr-csq-04",
+      "name": "Last Respite",
+      "questType": "Character Side Quest",
+      "subtype": null,
+      "chapter": 5,
+      "chapterTitle": "Scars of Time",
+      "region": "Kingdom of Granshelt",
+      "regionSecondary": "Grandshelt",
+      "location": "Grandshelt, the Royal Capital",
+      "character": "Archwitch Fina",
+      "giver": "Archwitch Fina (Grandshelt)",
+      "giverSources": [
+        "rpgsite",
+        "fextralife",
+        "ffresonancewiki"
+      ],
+      "giverDisputed": false,
+      "unlockCondition": "Chapter 5. Talk to Archwitch Fina at Grandshelt after completing Chapter 5 (RPG Site).",
+      "unlockConditionSource": "rpgsite",
+      "rewards": [
+        "Moonlight Ring"
+      ],
+      "statBonus": "+100 HP, +30 MP, +30 Magic, +30 Strength",
+      "visionReward": null,
+      "notableReward": "Moonlight Ring (Archwitch Fina's accessory) + permanent stat bonus",
+      "notableRewardType": "statBonus",
+      "notableRewardDetail": "Archwitch Fina Attribute Bonus: HP +100, MP +30, Magic +30, Strength +30 (Game8); RPG Site lists Strength +20.",
+      "mapPin": {
+        "title": "Grandshelt, the Royal Capital",
+        "classification": "Town",
+        "url": "https://game8.co/games/Final-Fantasy-Resonance/archives/632399",
+        "coordinate": "194.05,235.23"
+      },
+      "game8SubQuestOrder": 25,
+      "sources": [
+        "game8_sub",
+        "game8_csq"
+      ],
+      "rpgsiteAnchor": "https://www.rpgsite.net/guide/21556-final-fantasy-resonance-all-sub-quest-locations-rewards#ffr-subquest-last-respite",
+      "contradictionIds": [
+        "C03",
+        "C04"
+      ]
+    },
+    {
+      "id": "ffr-sq-22",
+      "name": "Reunion",
+      "questType": "Sub Quest",
+      "subtype": null,
+      "chapter": 6,
+      "chapterTitle": "Tranquility",
+      "region": "Gronoa, the Shuttered Land",
+      "regionSecondary": "Gronoa",
+      "location": "Gaberada, the Undertown",
+      "character": null,
+      "giver": "Fryevia (Gaberada)",
+      "giverSources": [
+        "rpgsite",
+        "fextralife",
+        "ffresonancewiki"
+      ],
+      "giverDisputed": false,
+      "unlockCondition": "Chapter 6. Talk to Fryevia at Gaberada. Requires the 'Elven Maven' sub quest to be completed.",
+      "unlockConditionSource": "rpgsite",
+      "rewards": [
+        "Magicite",
+        "2500 Gil"
+      ],
+      "statBonus": null,
+      "visionReward": null,
+      "notableReward": null,
+      "notableRewardType": null,
+      "notableRewardDetail": "Rewards Magicite and 2,500 Gil. Game8 shows the name without quote marks; RPG Site and ffresonance.wiki show it as \"Reunion\".",
+      "mapPin": {
+        "title": "Gaberada, the Undertown",
+        "classification": "Town",
+        "url": "https://game8.co/games/Final-Fantasy-Resonance/archives/638108",
+        "coordinate": "230.5,49.08"
+      },
+      "game8SubQuestOrder": 26,
+      "sources": [
+        "game8_sub"
+      ],
+      "rpgsiteAnchor": "https://www.rpgsite.net/guide/21556-final-fantasy-resonance-all-sub-quest-locations-rewards#ffr-subquest-reunion",
+      "contradictionIds": []
+    },
+    {
+      "id": "ffr-sq-23",
+      "name": "Iron Splitter",
+      "questType": "Sub Quest",
+      "subtype": null,
+      "chapter": 6,
+      "chapterTitle": "Tranquility",
+      "region": "Gronoa, the Shuttered Land",
+      "regionSecondary": "Gronoa",
+      "location": "Gaberada, the Undertown",
+      "character": null,
+      "giver": "Bladerain Stele (no NPC giver)",
+      "giverSources": [
+        "rpgsite",
+        "fextralife",
+        "ffresonancewiki"
+      ],
+      "giverDisputed": false,
+      "unlockCondition": "Chapter 6. Interact with the stele at Bladerain Stele (location accessible after Fina learns Holy); then interact with the stele NE of Town of Duggle and choose 'Prove yourself'.",
+      "unlockConditionSource": "rpgsite",
+      "rewards": [
+        "Odin"
+      ],
+      "statBonus": null,
+      "visionReward": null,
+      "notableReward": "Odin (Esper)",
+      "notableRewardType": "esper",
+      "notableRewardDetail": "Odin Esper, awarded after beating Odin's Shadow (Lv 45, 175,000 HP, weak to Lightning). Confirmed by Game8's Esper list, IGN's Esper guide and IGN's Odin boss guide.",
+      "mapPin": {
+        "title": "Gaberada, the Undertown",
+        "classification": "Town",
+        "url": "https://game8.co/games/Final-Fantasy-Resonance/archives/638108",
+        "coordinate": "230.5,49.08"
+      },
+      "game8SubQuestOrder": 27,
+      "sources": [
+        "game8_sub"
+      ],
+      "rpgsiteAnchor": "https://www.rpgsite.net/guide/21556-final-fantasy-resonance-all-sub-quest-locations-rewards#ffr-subquest-iron-splitter",
+      "contradictionIds": [
+        "C01"
+      ],
+      "locationAlt": "Bladerain Stele, Gronoa",
+      "locationNote": "Game8's sub quest table gives 'Gaberada, the Undertown'. RPG Site, Fextralife, ffresonance.wiki and IGN all start the quest at the Bladerain Stele in Gronoa; Game8's own bosses page gives the fight's location as 'Overworld'. See C01."
+    },
+    {
+      "id": "ffr-csq-05",
+      "name": "Mysidia, Ever Blooming",
+      "questType": "Character Side Quest",
+      "subtype": null,
+      "chapter": 6,
+      "chapterTitle": "Tranquility",
+      "region": "Mysidia, the Uncharted Land",
+      "regionSecondary": "Mysidia",
+      "location": "Mysidia, the Magiapolis",
+      "character": "Sakura",
+      "giver": "Boy (Mysidia)",
+      "giverSources": [
+        "rpgsite",
+        "fextralife",
+        "ffresonancewiki"
+      ],
+      "giverDisputed": false,
+      "unlockCondition": "Chapter 6. Talk to the Boy in Mysidia after Chapter 6 starts.",
+      "unlockConditionSource": "rpgsite",
+      "rewards": [
+        "Amulet of Magic Absorption"
+      ],
+      "statBonus": "+100 HP, +30 MP, +30 Magic, +20 Spirit",
+      "visionReward": null,
+      "notableReward": "Amulet of Magic Absorption (Sakura's accessory) + permanent stat bonus for Sakura",
+      "notableRewardType": "statBonus",
+      "notableRewardDetail": "Sakura Attribute Bonus: HP +100, MP +30, Magic +30, Spirit +20.",
+      "mapPin": {
+        "title": "Mysidia, the Magiapolis",
+        "classification": "Town",
+        "url": "https://game8.co/games/Final-Fantasy-Resonance/archives/634266",
+        "coordinate": "34.5,84.81"
+      },
+      "game8SubQuestOrder": 28,
+      "sources": [
+        "game8_sub",
+        "game8_csq"
+      ],
+      "rpgsiteAnchor": "https://www.rpgsite.net/guide/21556-final-fantasy-resonance-all-sub-quest-locations-rewards#ffr-subquest-mysidia-ever-blooming",
+      "contradictionIds": []
+    },
+    {
+      "id": "ffr-csq-06",
+      "name": "Shimmering Reflections",
+      "questType": "Character Side Quest",
+      "subtype": null,
+      "chapter": 6,
+      "chapterTitle": "Tranquility",
+      "region": "Mysidia, the Uncharted Land",
+      "regionSecondary": "Mysidia",
+      "location": "Mysidia, the Magiapolis",
+      "character": "Fina",
+      "giver": "Fina (Mysidia)",
+      "giverSources": [
+        "rpgsite",
+        "fextralife",
+        "ffresonancewiki"
+      ],
+      "giverDisputed": false,
+      "unlockCondition": "Chapter 6. Talk to Fina in Mysidia after Chapter 6 starts.",
+      "unlockConditionSource": "rpgsite",
+      "rewards": [
+        "Blessed Pendant"
+      ],
+      "statBonus": "+100 HP, +30 MP, +30 Spirit, +20 Magic",
+      "visionReward": null,
+      "notableReward": "Blessed Pendant (Fina's accessory) + permanent stat bonus for Fina",
+      "notableRewardType": "statBonus",
+      "notableRewardDetail": "Fina Attribute Bonus: HP +100, MP +30, Spirit +30, Magic +20.",
+      "mapPin": {
+        "title": "Mysidia, the Magiapolis",
+        "classification": "Town",
+        "url": "https://game8.co/games/Final-Fantasy-Resonance/archives/634266",
+        "coordinate": "34.5,84.81"
+      },
+      "game8SubQuestOrder": 29,
+      "sources": [
+        "game8_sub",
+        "game8_csq"
+      ],
+      "rpgsiteAnchor": "https://www.rpgsite.net/guide/21556-final-fantasy-resonance-all-sub-quest-locations-rewards#ffr-subquest-shimmering-reflections",
+      "contradictionIds": []
+    },
+    {
+      "id": "ffr-sq-24",
+      "name": "The Shield of the Weak",
+      "questType": "Sub Quest",
+      "subtype": "Vision Sub Quest",
+      "chapter": 7,
+      "chapterTitle": "Reckoning",
+      "region": "Kingdom of Granshelt",
+      "regionSecondary": "Grandport",
+      "location": "Grandport Harbor",
+      "character": null,
+      "giver": "Charlotte (Grandport Harbor)",
+      "giverSources": [
+        "rpgsite",
+        "fextralife",
+        "ffresonancewiki"
+      ],
+      "giverDisputed": false,
+      "unlockCondition": "Chapter 7. Talk to Charlotte at Grandport Harbor once Chapter 7 starts.",
+      "unlockConditionSource": "rpgsite",
+      "rewards": [
+        "Magicite Cryst",
+        "Charlotte"
+      ],
+      "statBonus": null,
+      "visionReward": "Charlotte",
+      "notableReward": "Charlotte (Vision)",
+      "notableRewardType": "vision",
+      "notableRewardDetail": "Charlotte Vision; also Magicite Cryst.",
+      "mapPin": {
+        "title": "Grandport Harbor",
+        "classification": "Town",
+        "url": "https://game8.co/games/Final-Fantasy-Resonance/archives/632398",
+        "coordinate": "183.37,172.89"
+      },
+      "game8SubQuestOrder": 30,
+      "sources": [
+        "game8_sub"
+      ],
+      "rpgsiteAnchor": "https://www.rpgsite.net/guide/21556-final-fantasy-resonance-all-sub-quest-locations-rewards#ffr-subquest-the-shield-of-the-weak",
+      "contradictionIds": []
+    },
+    {
+      "id": "ffr-sq-25",
+      "name": "The Admirable Apprentice",
+      "questType": "Sub Quest",
+      "subtype": "Vision Sub Quest",
+      "chapter": 7,
+      "chapterTitle": "Reckoning",
+      "region": "Kingdom of Pharm",
+      "regionSecondary": "Pharm",
+      "location": "Town of Sian",
+      "character": null,
+      "giver": "Ayaka (Town of Sian)",
+      "giverSources": [
+        "rpgsite",
+        "fextralife",
+        "ffresonancewiki"
+      ],
+      "giverDisputed": false,
+      "unlockCondition": "Chapter 7. Talk to Ayaka in Town of Sian after receiving the main objective to go to Mt. Reizan.",
+      "unlockConditionSource": "rpgsite",
+      "rewards": [
+        "Magicite Cryst",
+        "Ayaka"
+      ],
+      "statBonus": null,
+      "visionReward": "Ayaka",
+      "notableReward": "Ayaka (Vision)",
+      "notableRewardType": "vision",
+      "notableRewardDetail": "Ayaka Vision; also Magicite Cryst.",
+      "mapPin": {
+        "title": "Town of Sian",
+        "classification": "Town",
+        "url": "https://game8.co/games/Final-Fantasy-Resonance/archives/638064",
+        "coordinate": "109.93,34.5"
+      },
+      "game8SubQuestOrder": 31,
+      "sources": [
+        "game8_sub"
+      ],
+      "rpgsiteAnchor": "https://www.rpgsite.net/guide/21556-final-fantasy-resonance-all-sub-quest-locations-rewards#ffr-subquest-the-admirable-apprentice",
+      "contradictionIds": []
+    },
+    {
+      "id": "ffr-csq-07",
+      "name": "The Twin Titleholders",
+      "questType": "Character Side Quest",
+      "subtype": null,
+      "chapter": 7,
+      "chapterTitle": "Reckoning",
+      "region": "Gronoa, the Shuttered Land",
+      "regionSecondary": "Gronoa",
+      "location": "Gaberada, the Undertown",
+      "character": "Lasswell",
+      "giver": "Gaberada Inn (no NPC giver)",
+      "giverSources": [
+        "rpgsite",
+        "fextralife",
+        "ffresonancewiki"
+      ],
+      "giverDisputed": false,
+      "unlockCondition": "Chapter 7. Examine the western side of Gaberada Inn once Chapter 7 starts.",
+      "unlockConditionSource": "rpgsite",
+      "rewards": [
+        "Crest of Criticality"
+      ],
+      "statBonus": "+100 HP, +30 MP, +30 Strength, +20 Speed",
+      "visionReward": null,
+      "notableReward": "Crest of Criticality (Lasswell's accessory) + permanent stat bonus for Lasswell",
+      "notableRewardType": "statBonus",
+      "notableRewardDetail": "Lasswell Attribute Bonus: HP +100, MP +30, Strength +30, Speed +20.",
+      "mapPin": {
+        "title": "Gaberada, the Undertown",
+        "classification": "Town",
+        "url": "https://game8.co/games/Final-Fantasy-Resonance/archives/638108",
+        "coordinate": "230.5,49.08"
+      },
+      "game8SubQuestOrder": 32,
+      "sources": [
+        "game8_sub",
+        "game8_csq"
+      ],
+      "rpgsiteAnchor": "https://www.rpgsite.net/guide/21556-final-fantasy-resonance-all-sub-quest-locations-rewards#ffr-subquest-the-twin-titleholders",
+      "contradictionIds": []
+    },
+    {
+      "id": "ffr-csq-08",
+      "name": "A New Leaf",
+      "questType": "Character Side Quest",
+      "subtype": null,
+      "chapter": 7,
+      "chapterTitle": "Reckoning",
+      "region": null,
+      "regionSecondary": "Elsewhere",
+      "location": "Airship",
+      "character": "Rain",
+      "giver": "Raegen (airship deck)",
+      "giverSources": [
+        "rpgsite",
+        "fextralife",
+        "ffresonancewiki"
+      ],
+      "giverDisputed": false,
+      "unlockCondition": "Chapter 7. Talk to Raegen on the Airship Deck after completing Chapter 7 (RPG Site).",
+      "unlockConditionSource": "rpgsite",
+      "rewards": [
+        "Knight's Medallion"
+      ],
+      "statBonus": "+100 HP, +30 MP, +30 Stamina, +20 Strength",
+      "visionReward": null,
+      "notableReward": "Knight's Medallion (Rain's accessory) + permanent stat bonus for Rain",
+      "notableRewardType": "statBonus",
+      "notableRewardDetail": "Rain Attribute Bonus: HP +100, MP +30, Stamina +30, Strength +20.",
+      "mapPin": {
+        "title": "Airship",
+        "classification": "Town",
+        "url": "https://game8.co/games/Final-Fantasy-Resonance/archives/633056",
+        "coordinate": "92.2,167.54"
+      },
+      "game8SubQuestOrder": 33,
+      "sources": [
+        "game8_sub",
+        "game8_csq"
+      ],
+      "rpgsiteAnchor": "https://www.rpgsite.net/guide/21556-final-fantasy-resonance-all-sub-quest-locations-rewards#ffr-subquest-a-new-leaf",
+      "contradictionIds": [
+        "C06",
+        "C07"
+      ],
+      "regionNote": "The Airship is mobile; Game8's map pin titled 'Airship' is docked at Zoldaad, the Imperial Capital (Zoldaad Empire Territory).",
+      "locationAlt": "Airship Deck",
+      "locationNote": "Game8 says 'Airship'; RPG Site says 'Airship Deck'; ffresonance.wiki says 'Deck'. The 'Airship' map pin is docked at Zoldaad, the Imperial Capital, which is not where the quest is started."
+    }
+  ],
+  "contradictions": [
+    {
+      "id": "C01",
+      "quest": "Iron Splitter",
+      "topic": "Location of 'Iron Splitter'",
+      "game8Says": "Gaberada, the Undertown (Chapter 6)",
+      "otherSourceSays": "Bladerain Stele, Gronoa",
+      "otherSourceUrl": "https://www.rpgsite.net/guide/21556-final-fantasy-resonance-all-sub-quest-locations-rewards",
+      "otherSourceName": "RPG Site (also Fextralife, ffresonance.wiki, IGN)",
+      "notes": "All four other sources start the quest at the Bladerain Stele in Gronoa; Game8's own bosses page lists the Iron Splitter fight as 'Location: Overworld', which points to the same conclusion. Both locations sit in Gronoa on Game8's map, so this looks like a wrong pin pick rather than a region error.",
+      "severity": "high"
+    },
+    {
+      "id": "C02",
+      "quest": "Battle at the Big Bridge",
+      "topic": "Rewards of 'Battle at the Big Bridge'",
+      "game8Says": "Genji Armor + Genji Gloves",
+      "otherSourceSays": "Genji Armor only",
+      "otherSourceUrl": "https://www.rpgsite.net/guide/21556-final-fantasy-resonance-all-sub-quest-locations-rewards",
+      "otherSourceName": "RPG Site",
+      "notes": "Fextralife lists 'Genji Gloves (on accepting) / Genji Armor' and IGN's build guide says 'the Genji Gloves and Genji Armor (reward from the Battle at the Big Bridge Sub Quest, Chapter 5)'. Game8 is corroborated; RPG Site's reward line omits the Gloves. RPG Site lists only 'Genji Armor' for this quest; ffresonance.wiki and Fextralife's tables do not give a full reward list for this row.",
+      "severity": "medium"
+    },
+    {
+      "id": "C03",
+      "quest": "Last Respite",
+      "topic": "Stat bonus on 'Last Respite' (Archwitch Fina)",
+      "game8Says": "+100 HP, +30 MP, +30 Magic, +30 Strength",
+      "otherSourceSays": "HP +100, MP +30, Magic +30, Strength +20",
+      "otherSourceUrl": "https://www.rpgsite.net/guide/21556-final-fantasy-resonance-all-sub-quest-locations-rewards",
+      "otherSourceName": "RPG Site",
+      "notes": "Only the Strength value differs (+30 vs +20). Fextralife and ffresonance.wiki write 'Attribute Bonus: Archwitch Fina' without numbers, so they do not settle it; not verifiable in-game from here.",
+      "severity": "low"
+    },
+    {
+      "id": "C04",
+      "quest": "Last Respite",
+      "topic": "Chapter of 'Last Respite'",
+      "game8Says": "Chapter 5",
+      "otherSourceSays": "Chapter 6 - Tranquility",
+      "otherSourceUrl": "https://ffresonance.wiki/database/quests/",
+      "otherSourceName": "ffresonance.wiki (also calls the character 'Dark Fina')",
+      "notes": "Game8 is supported by IGN ('Archwitch Fina's character sub quest, available starting in Chapter 5') and PowerPyx (Chapter 5). RPG Site's trigger ('after completing Chapter 5') explains the split: listed under Chapter 5 but practically done at the start of Chapter 6.",
+      "severity": "low"
+    },
+    {
+      "id": "C05",
+      "quest": "Token Legacy",
+      "topic": "Chapter of 'Token Legacy'",
+      "game8Says": "Chapter 5",
+      "otherSourceSays": "Chapter 6",
+      "otherSourceUrl": "https://www.powerpyx.com/final-fantasy-resonance-all-party-members-substories-locations/",
+      "otherSourceName": "PowerPyx",
+      "notes": "IGN (\"Jake's character sub quest, available starting in Chapter 5\") and ffresonance.wiki (Chapter 5) side with Game8. PowerPyx's 'Sleep in any inn once Chapter 6 starts' is the more specific trigger wording.",
+      "severity": "low"
+    },
+    {
+      "id": "C06",
+      "quest": "A New Leaf",
+      "topic": "Chapter of 'A New Leaf'",
+      "game8Says": "Chapter 7",
+      "otherSourceSays": "Chapter 8",
+      "otherSourceUrl": "https://www.powerpyx.com/final-fantasy-resonance-all-party-members-substories-locations/",
+      "otherSourceName": "PowerPyx",
+      "notes": "ffresonance.wiki and Fextralife list Chapter 7; RPG Site's trigger is 'after completing Chapter 7', which is the start of Chapter 8 - the same listed-vs-trigger split as C04/C05.",
+      "severity": "low"
+    },
+    {
+      "id": "C07",
+      "quest": "A New Leaf",
+      "topic": "Giver label of 'A New Leaf' (party member vs NPC)",
+      "game8Says": "No giver column on Game8; character = Rain",
+      "otherSourceSays": "Fextralife: Given By Rain. RPG Site: 'Talk to Raegen on the Airship Deck'",
+      "otherSourceUrl": "https://finalfantasyresonance.wiki.fextralife.com/Side_Quests",
+      "otherSourceName": "Fextralife vs RPG Site",
+      "notes": "RPG Site names Raegen on the airship deck as the NPC you talk to; Fextralife's 'Given By' column says Rain. This is the same convention split seen across the other character side quests (e.g. Beyond the Blue is listed as 'Lid' by Fextralife/ffresonance.wiki but started by talking to the Chairman in Dilmagia Shipyard), so it is a labelling difference rather than a factual dispute. Game8 itself has no giver column and lists Rain as the quest's character.",
+      "severity": "low"
+    },
+    {
+      "id": "C08",
+      "quest": "The Weight of Mercy",
+      "topic": "Giver of 'The Weight of Mercy'",
+      "game8Says": "No giver column on Game8",
+      "otherSourceSays": "Fextralife + ffresonance.wiki: Lasswell. RPG Site + IGN: a Soldier / knight at Grandport",
+      "otherSourceUrl": "https://finalfantasyresonance.wiki.fextralife.com/Side_Quests",
+      "otherSourceName": "Fextralife & ffresonance.wiki vs RPG Site & IGN",
+      "notes": "RPG Site's quest page says 'Talk to Soldier at Grandport'; its 100% walkthrough says 'Talk to the knight to the NW'; IGN Chapter 1 says 'speak to the other Soldier'. Two sources name Lasswell as 'Requested by'. Unresolved from here. Unlike the party-member convention, Lasswell here is a character and not the NPC RPG Site/IGN describe, so this one is a genuine disagreement.",
+      "severity": "medium"
+    },
+    {
+      "id": "C09",
+      "quest": "Medicinal Mission",
+      "topic": "Giver of 'Medicinal Mission'",
+      "game8Says": "No giver column on Game8",
+      "otherSourceSays": "Fextralife + ffresonance.wiki: Ilias. RPG Site + IGN: Sarah",
+      "otherSourceUrl": "https://ffresonance.wiki/database/quests/",
+      "otherSourceName": "Fextralife & ffresonance.wiki vs RPG Site & IGN",
+      "notes": "ffresonance.wiki's own objective list contains both names ('Talk Sarah', 'Find Ilias by the Olderion inn'), so 'giver' is being defined differently: Sarah hands out the quest, Ilias is the apothecary contact.",
+      "severity": "low"
+    },
+    {
+      "id": "C10",
+      "quest": "Nichol's Duty",
+      "topic": "Leviathan missing from other sources' reward lists for 'Nichol's Duty'",
+      "game8Says": "Leviathan, Enchanted Ring, + stat bonus",
+      "otherSourceSays": "Leviathan not listed (Enchanted Ring + stat bonus only)",
+      "otherSourceUrl": "https://www.rpgsite.net/guide/21556-final-fantasy-resonance-all-sub-quest-locations-rewards",
+      "otherSourceName": "RPG Site, Fextralife, ffresonance.wiki",
+      "notes": "Game8 is corroborated by its own Esper page ('Complete the side quest, Nichol's Duty, to obtain Leviathan') and by IGN (\"Nichol's Duty also has an extra unique reward, the Leviathan Esper\"). The three other lists omit Leviathan - an omission, not a denial.",
+      "severity": "medium"
+    },
+    {
+      "id": "C11",
+      "quest": "The Call from Beyond",
+      "topic": "Location label for 'The Call from Beyond'",
+      "game8Says": "Zoldaad, the Imperial Capital",
+      "otherSourceSays": "Imperial Residences / Zoldaad Residential District",
+      "otherSourceUrl": "https://ffresonance.wiki/database/quests/",
+      "otherSourceName": "ffresonance.wiki & Fextralife ('Imperial Residences'); RPG Site & IGN ('Zoldaad Residential District')",
+      "notes": "Same district expressed at different granularity (city vs district); not a real disagreement.",
+      "severity": "low"
+    },
+    {
+      "id": "C12",
+      "quest": "Beyond the Blue",
+      "topic": "Location label for 'Beyond the Blue'",
+      "game8Says": "Dilmagia, the Machinopolis",
+      "otherSourceSays": "Shipyard / Dilmagia Shipyard",
+      "otherSourceUrl": "https://ffresonance.wiki/database/quests/",
+      "otherSourceName": "Fextralife & ffresonance.wiki ('Shipyard'); RPG Site & IGN ('Dilmagia Shipyard')",
+      "notes": "The Dilmagia Shipyard is part of Dilmagia; granularity difference only.",
+      "severity": "low"
+    },
+    {
+      "id": "C13",
+      "quest": "Mechabo Evolved",
+      "topic": "Reward detail for 'Mechabo Evolved' and 'Mechabo Unleashed'",
+      "game8Says": "Named Mechabo skills (Mechabo Tackle / Overclock / Mecha Behemoth; Overclock Zero)",
+      "otherSourceSays": "Fextralife & ffresonance.wiki: Magicite / Magicite Cryst only. RPG Site: 'New Mechabo Skills for Lid as each task is completed'",
+      "otherSourceUrl": "https://www.rpgsite.net/guide/21556-final-fantasy-resonance-all-sub-quest-locations-rewards",
+      "otherSourceName": "RPG Site, Fextralife, ffresonance.wiki",
+      "notes": "RPG Site confirms that skills (not items) are the reward; Game8 is the only source naming them individually. Not a contradiction so much as incomplete detail elsewhere.",
+      "severity": "low"
+    },
+    {
+      "id": "C14",
+      "quest": null,
+      "topic": "Third-party claim about what Game8 says (Leviathan/Odin)",
+      "game8Says": "Game8 gives Leviathan for Nichol's Duty and Odin for Iron Splitter (sub quest table + Esper page)",
+      "otherSourceSays": "'Leviathan ... Reward of the sub quest Nichol's Duty according to PowerPyx, IGN and the FF Resonance Wiki; Game8 gives Leviathan for Iron Splitter instead.'",
+      "otherSourceUrl": "https://guidevault.online/final-fantasy-resonance/extras/espers",
+      "otherSourceName": "GuideVault (aggregator)",
+      "notes": "Checked directly against both Game8 pages: the claim is wrong. Game8's sub quest table shows 'Nichol's Duty -> Leviathan' and 'Iron Splitter -> Odin', and Game8's Esper page repeats the same pairing. Recorded so the reader does not inherit the aggregator's error.",
+      "severity": "medium"
+    }
+  ],
+  "verification": {
+    "independentSourcesFetched": [
+      "RPG Site (full 33)",
+      "Fextralife (full 33)",
+      "ffresonance.wiki (full 33)",
+      "PowerPyx (8 substories)"
+    ],
+    "sourcesFetchedOnlyAsSnippets": [
+      "IGN (HTTP 403/418 to direct fetch and to r.jina.ai and api.allorigins.win proxies; its wiki pages were only readable through search-engine snippets)",
+      "RPG Site 100% walkthrough",
+      "mgn.gg",
+      "GuideVault"
+    ],
+    "whatWasCrossChecked": {
+      "quest count (33)": "Game8, RPG Site, Fextralife, ffresonance.wiki all list 33; PowerPyx lists 8 substories; IGN's page is an All Sub Quests table (count not retrievable).",
+      "character side quest count (8)": "Game8 (8 rows), PowerPyx (8 party-member substories), ffresonance.wiki ('Party member substories 8'), IGN ('Each party member ... has a Character Sub Quest'; 8 party members).",
+      "quest names": "All 33 names match across Game8, RPG Site, Fextralife and ffresonance.wiki (apostrophe/quote styling aside: Game8 writes Reunion unquoted; RPG Site and ffresonance.wiki write \"Reunion\"; Game8 uses a curly apostrophe in Nichol's Duty and Errand's End).",
+      "chapter numbers": "Game8 and Fextralife agree on all 33 chapters (Fextralife's tables are grouped 4/4/2/15/4/4 by chapter, identical to Game8). ffresonance.wiki differs once (Last Respite: Chapter 6 vs 5). PowerPyx differs twice (Token Legacy: Chapter 6 vs 5; A New Leaf: Chapter 8 vs 7). IGN snippets confirm Chapter 5 for Nichol's Duty and Token Legacy, Chapter 6 for Shimmering Reflections, Chapter 7 for The Twin Titleholders. See C04-C06.",
+      "rewards": "Reward lists agree for 28 of 33 quests. The 5 differences: C02 (RPG Site omits Genji Gloves), C03 (Last Respite Strength +30 on Game8 vs +20 on RPG Site), C10 (Leviathan missing from RPG Site/Fextralife/ffresonance.wiki for Nichol's Duty), C13 (Mechabo Evolved and Mechabo Unleashed: Game8 names the skills, the others say 'Magicite/Magicite Cryst' or 'new Mechabo skills').",
+      "esper rewards": "Odin <- Iron Splitter and Leviathan <- Nichol's Duty are confirmed by Game8 (table + Esper page), IGN (Esper guide + Nichol's Duty page).",
+      "vision rewards": "The 7 Vision rewards are listed identically by Game8, RPG Site, Fextralife and ffresonance.wiki; IGN's All Vision Sub Quests page names the same quests.",
+      "vision sub quest count (7)": "Game8's reward names give 7 Vision grants; ffresonance.wiki states '7 of them give a Vision' and '8 end on a permanent attribute bonus'; IGN's All Vision Sub Quests page lists the same quests.",
+      "esper reward count (2)": "Game8 (2 rows: Odin, Leviathan) and its Esper page; IGN (Odin via Iron Splitter, Leviathan via Nichol's Duty). No other quest grants an Esper per Game8's Esper list (Siren, Ramuh, Carbuncle, Titan, Ifrit, Shiva, Bahamut are all overworld/boss acquisitions)."
+    },
+    "whatCouldNotBeVerified": [
+      "IGN's full sub quest table (chapter, suggested level, how-to-complete, rewards per row) - page blocked; only snippets seen.",
+      "Any in-game confirmation (no access to the game or capture data).",
+      "Suggested level per quest: only present on IGN's table (e.g. Iron Splitter 45, matching the Lv 45 Odin's Shadow boss on Game8). Not reproduced here because the table could not be retrieved.",
+      "Whether the Last Respite stat bonus is +30 or +20 Strength (C03).",
+      "Who exactly gives The Weight of Mercy (C08) and A New Leaf (C07)."
+    ],
+    "mapCrossReference": {
+      "file": "/opt/data/Projects/game-maps/raw-data/ffr_map.json",
+      "area": "Lapis",
+      "totalPins": 170,
+      "pinClasses": {
+        "Sparkly Spot": 50,
+        "Dungeon": 38,
+        "Town": 27,
+        "Sanctum": 17,
+        "Cave Master": 15,
+        "Hidden Treasure": 13,
+        "Esper": 7,
+        "Boss": 3
+      },
+      "questPinsFound": 0,
+      "note": "The map JSON contains no pins classified as a quest; all 33 Game8 quest locations nevertheless resolve to an existing pin title (e.g. 'Grandshelt, the Royal Capital', 'Dwarven Forge', 'Gaberada, the Undertown', 'Airship'), so quest locations can be shown by joining on location name. 'Airship' resolves to a pin docked at Zoldaad, and Game8's Iron Splitter location ('Gaberada, the Undertown') resolves to a pin that is NOT the Bladerain Stele pin the other sources point at (see C01)."
+    }
+  },
+  "unknowns": [
+    "Game8's per-quest 'unlockCondition' wording does not exist on its pages - all unlock text in this file is derived from RPG Site steps; treat it as secondary-sourced.",
+    "No official Square Enix source (patch notes, quest list) was found to settle C01-C10.",
+    "Game8's Senshi/character naming 'Archwitch Fina' vs 'Dark Fina' (C04 note) is likely two in-game names for the same character, but no source states that explicitly.",
+    "mgn.gg and GuideVault were not used as evidence; both look auto-generated and one is provably wrong about Game8 (C15)."
+  ]
+}

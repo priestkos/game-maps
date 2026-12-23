@@ -1,0 +1,481 @@
+@import 'tailwindcss';
+@import 'leaflet/dist/leaflet.css';
+
+@theme {
+  --color-obsidian: #0d1015;
+  --color-abyss: #090c11;
+  --color-panel: #141922;
+  --color-raised: #1a212d;
+  --color-elevated: #212a38;
+  --color-line: #232c39;
+  --color-linestrong: #313d4e;
+  --color-brass: #d4af6a;
+  --color-brasslight: #e4c78c;
+  --color-brassdark: #a98646;
+  --color-ivory: #ede6d6;
+  --color-mist: #a7b0bf;
+  --color-faint: #808b9d;
+
+  --font-display: 'Cinzel', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-obsidian);
+    color: var(--color-ivory);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-brass);
+    color: var(--color-obsidian);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brass);
+    outline-offset: 2px;
+  }
+
+  button,
+  [role='button'] {
+    cursor: pointer;
+  }
+
+  input[type='checkbox'] {
+    accent-color: var(--color-brass);
+    width: 15px;
+    height: 15px;
+    flex: none;
+  }
+
+  a {
+    text-underline-offset: 3px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@layer components {
+  .kicker {
+    @apply font-mono text-[11px] uppercase tracking-[0.18em] text-brass;
+  }
+
+  .btn {
+    @apply inline-flex h-10 items-center justify-center gap-2 rounded-[2px] px-4 text-[13px] font-medium tracking-wide transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply bg-brass text-obsidian hover:bg-brasslight;
+  }
+
+  .btn-outline {
+    @apply border border-linestrong text-ivory hover:border-brass/70 hover:text-brasslight;
+  }
+
+  .btn-quiet {
+    @apply text-mist hover:text-brasslight;
+  }
+
+  .btn-sm {
+    @apply h-8 px-3 text-[12px];
+  }
+
+  .chip {
+    @apply inline-flex h-7 shrink-0 items-center gap-1.5 rounded-[2px] border border-line bg-panel/60 px-2.5 text-[12px] leading-none text-mist transition-colors duration-150 hover:border-brass/50 hover:text-ivory;
+  }
+
+  .chip-on {
+    @apply border-brass/60 bg-brass/10 text-ivory;
+  }
+
+  .field {
+    @apply h-9 w-full rounded-[2px] border border-linestrong bg-panel px-3 text-[13px] text-ivory placeholder:text-faint focus:border-brass/70 focus:outline-none;
+  }
+
+  .select {
+    @apply h-9 w-full appearance-none rounded-[2px] border border-linestrong bg-panel bg-[length:9px_6px] bg-[right_11px_center] bg-no-repeat pl-3 pr-8 text-[13px] text-ivory focus:border-brass/70 focus:outline-none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='6' viewBox='0 0 9 6'%3E%3Cpath d='M1 1l3.5 3.5L8 1' fill='none' stroke='%23D4AF6A' stroke-width='1.2'/%3E%3C/svg%3E");
+  }
+
+  .plate {
+    @apply border border-line bg-panel;
+  }
+
+  .link-brass {
+    @apply text-brass underline decoration-brass/40 underline-offset-[3px] transition-colors hover:text-brasslight hover:decoration-brasslight;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Editorial cartography details                                      */
+/* ------------------------------------------------------------------ */
+
+.cartographic-grid {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23D4AF6A' stroke-opacity='0.055' stroke-width='1'%3E%3Cpath d='M96 0H0v96'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* A thin double rule used under mastheads. */
+.rule-double {
+  border-top: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-line);
+  height: 4px;
+}
+
+/* Subtle mineral grain on the obsidian ground, drawn in CSS. */
+.atlas-paper {
+  background-color: var(--color-obsidian);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+}
+
+/* Cards that carry the three worlds */
+.world-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--color-line);
+  background-color: var(--color-panel);
+  transition: border-color 220ms ease;
+}
+.world-card:hover,
+.world-card:focus-within {
+  border-color: color-mix(in srgb, var(--accent) 62%, var(--color-line));
+}
+.world-card .world-thumb {
+  transition:
+    transform 700ms cubic-bezier(0.2, 0.6, 0.2, 1),
+    filter 300ms ease;
+}
+.world-card:hover .world-thumb {
+  transform: scale(1.035);
+}
+
+/* Fine corner ticks for map plates. */
+.plate-corners::before,
+.plate-corners::after {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  z-index: 5;
+  border-color: color-mix(in srgb, var(--color-brass) 55%, transparent);
+}
+.plate-corners::before {
+  top: 8px;
+  left: 8px;
+  border-top: 1px solid;
+  border-left: 1px solid;
+}
+.plate-corners::after {
+  bottom: 8px;
+  right: 8px;
+  border-bottom: 1px solid;
+  border-right: 1px solid;
+}
+
+/* ------------------------------------------------------------------ */
+/* Leaflet map                                                        */
+/* ------------------------------------------------------------------ */
+
+.leaflet-container {
+  background: #070a0e;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  outline: none;
+}
+.leaflet-container:focus-visible {
+  outline: 2px solid var(--color-brass);
+  outline-offset: -2px;
+}
+
+.atlas-plate-image {
+  filter: saturate(0.94) contrast(1.02);
+  user-select: none;
+  box-shadow:
+    0 0 0 1px rgba(212, 175, 106, 0.16),
+    0 40px 80px rgba(0, 0, 0, 0.35);
+}
+
+/* Valisthea's plates are near-black; lift them just enough to read the land. */
+.atlas-plate-image.is-dark {
+  filter: brightness(2.05) contrast(1.04) saturate(1.1) sepia(0.12);
+}
+
+/* Zoom control */
+.atlas-map .leaflet-control-zoom {
+  border: 1px solid var(--color-linestrong);
+  border-radius: 2px;
+  box-shadow: none;
+  overflow: hidden;
+}
+.atlas-map .leaflet-control-zoom a {
+  width: 34px;
+  height: 34px;
+  line-height: 32px;
+  background: var(--color-panel);
+  color: var(--color-ivory);
+  border-bottom: 1px solid var(--color-line);
+  font-family: var(--font-mono);
+  font-size: 17px;
+  font-weight: 400;
+}
+.atlas-map .leaflet-control-zoom a:last-child {
+  border-bottom: 0;
+}
+.atlas-map .leaflet-control-zoom a:hover {
+  background: var(--color-raised);
+  color: var(--color-brass);
+}
+.atlas-map .leaflet-control-zoom a.leaflet-disabled {
+  background: var(--color-panel);
+  color: var(--color-faint);
+  opacity: 0.55;
+}
+
+/* Pin markers */
+.atlas-pin-wrap {
+  background: transparent;
+  border: 0;
+}
+.atlas-pin {
+  display: block;
+  width: 11px;
+  height: 11px;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(237, 230, 214, 0.92);
+  box-shadow: 0 0 0 1.5px rgba(9, 12, 17, 0.78);
+  transition:
+    transform 140ms ease,
+    opacity 180ms ease,
+    background-color 180ms ease;
+  transform-origin: center;
+}
+.atlas-pin-wrap:hover .atlas-pin {
+  transform: scale(1.45);
+}
+.atlas-pin.is-done {
+  opacity: 0.3;
+  background: #5d6878 !important;
+  border-color: rgba(237, 230, 214, 0.55);
+}
+.atlas-pin.is-active {
+  transform: scale(1.55);
+  box-shadow:
+    0 0 0 2px #090c11,
+    0 0 0 3.5px var(--color-brass);
+}
+
+/* Popup */
+.atlas-popup .leaflet-popup-content-wrapper {
+  background: var(--color-panel);
+  color: var(--color-ivory);
+  border: 1px solid #3b3526;
+  border-radius: 2px;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.62);
+}
+.atlas-popup .leaflet-popup-tip {
+  background: var(--color-panel);
+  border: 1px solid #3b3526;
+  box-shadow: none;
+}
+.atlas-popup .leaflet-popup-content {
+  margin: 15px 17px 14px;
+  line-height: 1.5;
+  min-width: 228px;
+}
+.atlas-popup a.leaflet-popup-close-button {
+  top: 6px;
+  right: 6px;
+  width: 22px;
+  height: 22px;
+  line-height: 20px;
+  color: var(--color-mist);
+  font-size: 18px;
+  font-weight: 400;
+}
+.atlas-popup a.leaflet-popup-close-button:hover {
+  color: var(--color-brass);
+}
+.atlas-popup .popup-kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--color-brass);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-right: 18px;
+}
+.atlas-popup .popup-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  flex: none;
+}
+.atlas-popup .popup-title {
+  font-family: var(--font-display);
+  font-size: 17px;
+  line-height: 1.25;
+  margin: 6px 0 0;
+  color: var(--color-ivory);
+  padding-right: 12px;
+}
+.atlas-popup .popup-desc {
+  margin: 7px 0 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--color-mist);
+}
+.atlas-popup .popup-coords {
+  margin: 9px 0 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-faint);
+  font-variant-numeric: tabular-nums;
+}
+.atlas-popup .popup-action {
+  margin-top: 12px;
+  width: 100%;
+  height: 32px;
+  border: 1px solid color-mix(in srgb, var(--color-brass) 50%, transparent);
+  background: transparent;
+  color: var(--color-brasslight);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  border-radius: 2px;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+.atlas-popup .popup-action:hover {
+  background: var(--color-brass);
+  color: var(--color-obsidian);
+}
+.atlas-popup .popup-action.is-done {
+  border-color: var(--color-linestrong);
+  color: var(--color-mist);
+}
+.atlas-popup .popup-action.is-done:hover {
+  background: var(--color-raised);
+  color: var(--color-ivory);
+}
+.atlas-popup .popup-link {
+  display: inline-flex;
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--color-brass);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+.atlas-popup .popup-link:hover {
+  color: var(--color-brasslight);
+}
+.atlas-popup .popup-quests {
+  margin-top: 10px;
+  border-top: 1px solid var(--color-line);
+  padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.atlas-popup .popup-quests button {
+  text-align: left;
+  font-size: 12px;
+  color: var(--color-mist);
+  background: none;
+  border: 0;
+  padding: 0;
+}
+.atlas-popup .popup-quests button:hover {
+  color: var(--color-brasslight);
+}
+
+/* ------------------------------------------------------------------ */
+/* Slim scrollbars for side panels                                    */
+/* ------------------------------------------------------------------ */
+.scroll-slim {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-linestrong) transparent;
+}
+.scroll-slim::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.scroll-slim::-webkit-scrollbar-thumb {
+  background: var(--color-linestrong);
+  border-radius: 0;
+}
+.scroll-slim::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Hide scrollbar for horizontal tab rows on phones */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Loading placeholders keep their final layout */
+.skeleton {
+  background: var(--color-raised);
+  border-radius: 2px;
+}
+
+/* Details / summary marker cleanup */
+summary::-webkit-details-marker {
+  display: none;
+}
+summary {
+  list-style: none;
+}
+
+.atlas-dialog::backdrop {
+  background: rgba(5, 7, 10, 0.78);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,9 @@
+node_modules/
+dist/
+raw-data/
+research/sources/
+
+# local editor / OS noise
+.DS_Store
+*.local
+.taste-skill/

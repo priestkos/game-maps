@@ -1,0 +1,4005 @@
+{
+ "meta": {
+  "game": "Final Fantasy XVI",
+  "dataset": "Notorious Marks (hunts) and Side Quests",
+  "compiledAt": "2026-12-23",
+  "primarySource": "Game8 (list pages + per-mark/per-quest pages) and Game8 map JSON",
+  "counts": {
+   "hunts": 32,
+   "huntRanks": {
+    "S": 5,
+    "A": 13,
+    "B": 9,
+    "C": 5
+   },
+   "sideQuestsBase": 76,
+   "sideQuestsDlcTheRisingTide": 11,
+   "sideQuestsTotal": 87
+  },
+  "game8PagesLastUpdated": {
+   "hunts": "https://game8.co/games/Final-Fantasy-XVI/archives/409960 (2026-01-14)",
+   "sideQuests": "https://game8.co/games/Final-Fantasy-XVI/archives/415009 (2023-07-07)"
+  },
+  "mapJson": {
+   "path": "/opt/data/Projects/game-maps/raw-data/ff16_map.json",
+   "totalPins": 180,
+   "notoriousMarkPins": 32,
+   "areas": [
+    "Sanbreque",
+    "Rosaria",
+    "Dhalmekian Republic",
+    "Waloed",
+    "Mysidia"
+   ],
+   "notoriousMarkPinsInMysidia": 0
+  },
+  "fieldNotes": {
+   "hunt.region": "Game8 'World Map Location' (full region name)",
+   "hunt.mapArea": "Area name used by the Game8 map JSON pin ('Sanbreque','Rosaria','Dhalmekian Republic','Waloed')",
+   "hunt.unlockCondition": "From the mark's own Game8 page ('Prerequisites'); where it differs from Game8's list table this is recorded in contradictions",
+   "hunt.rewards": "EXP/AP/Gil/Renown and drops from the mark's Game8 page",
+   "sideQuest.region": "Game8 'World Map Location' ('The Hideaway', 'Grand Duchy of Rosaria', 'Holy Empire of Sanbreque', 'Dhalmekian Republic', 'Kingdom of Waloed')",
+   "sideQuest.chapterOrMainQuest": "Game8 'Prerequisites' text verbatim",
+   "sideQuest.giver": "Game8 'Quest Giver' text verbatim",
+   "sideQuest.rewards": "Game8 page rewards; renown is 0 for the 18 quests that award none (pre-point-of-no-return quests)",
+   "sideQuest.notableUnlock": "Derived from documented feature/upgrade rewards; basis recorded in notableUnlockBasis",
+   "dlcSideQuests": "region 'Mysidia', location 'Haven, Mysidia'; EXP/AP/Gil/Renown not published by sources (null); sourced from RPG Site / Push Square",
+   "ids": "hunts 1-32 ordered S→C then Game8 list order; base side quests 1-76 in Game8 list order; Rising Tide side quests 77-87"
+  },
+  "sources": [
+   {
+    "id": "game8-hunts",
+    "name": "Game8 — List of Hunts and All Hunt Locations (32 marks) + 32 per-mark pages",
+    "url": "https://game8.co/games/Final-Fantasy-XVI/archives/409960",
+    "accessed": "2026-12-23",
+    "pageLastUpdated": "2026-01-14",
+    "evidence": "full page + all 32 mark pages parsed (tables)",
+    "usedFor": "hunt names, ranks, levels, gil/renown/EXP/AP, drops, regions, locations, unlock conditions, per-mark pages"
+   },
+   {
+    "id": "game8-sidequests",
+    "name": "Game8 — List of All Side Quests and Rewards (76) + 76 per-quest pages",
+    "url": "https://game8.co/games/Final-Fantasy-XVI/archives/415009",
+    "accessed": "2026-12-23",
+    "pageLastUpdated": "2023-07-07",
+    "evidence": "full page + all 76 quest pages parsed (tables)",
+    "usedFor": "side quest names, locations, region groups, givers, prerequisites, EXP/AP/Gil/Renown, rewards"
+   },
+   {
+    "id": "game8-map-json",
+    "name": "Game8 map data for FF16 (local file)",
+    "url": "/opt/data/Projects/game-maps/raw-data/ff16_map.json",
+    "accessed": "2026-12-23",
+    "evidence": "coordinateArraySchema.coordinates parsed: 180 pins, 32 classified 'Notorious Mark'",
+    "usedFor": "game8MapPinId / pin coordinates / pin area for all 32 marks"
+   },
+   {
+    "id": "powerpyx-hunts",
+    "name": "PowerPyx — All Hunt Board Quest Locations (Notorious Marks)",
+    "url": "https://www.powerpyx.com/final-fantasy-16-xvi-all-hunt-board-quest-locations-notorious-marks/",
+    "accessed": "2026-12-23",
+    "published": "2023-06-21",
+    "evidence": "full page parsed",
+    "usedFor": "hunt count, levels, XP/AP/gil/renown, spawn locations, unlock main quests"
+   },
+   {
+    "id": "powerpyx-sidequests",
+    "name": "PowerPyx — All Side Quests Guide",
+    "url": "https://www.powerpyx.com/final-fantasy-16-xvi-all-side-quests-guide/",
+    "accessed": "2026-12-23",
+    "published": "2023-06-21",
+    "evidence": "full page parsed (names list)",
+    "usedFor": "side quest count (76) and name cross-check"
+   },
+   {
+    "id": "fandom-marks",
+    "name": "Final Fantasy Wiki (Fandom) — Notorious mark",
+    "url": "https://finalfantasy.fandom.com/wiki/Notorious_mark",
+    "accessed": "2026-12-23",
+    "evidence": "full page (Firecrawl extract); 29 of 32 reward rows parsed (3 rows absent from extracted text)",
+    "usedFor": "hunt ranks, unlock conditions, gil/renown rewards; DLC marks note"
+   },
+   {
+    "id": "rpgsite-quests",
+    "name": "RPG Site — Final Fantasy XVI Quest guide: All Side Quests incl. The Rising Tide",
+    "url": "https://www.rpgsite.net/feature/14424-final-fantasy-xvi-quest-guide-all-side-quests-how-to-complete-them-including-the-rising-tide",
+    "accessed": "2026-12-23",
+    "published": "2024-04-19, updated 2025-06-04",
+    "evidence": "full page parsed",
+    "usedFor": "DLC side quests (11): givers, locations, unlock timing, rewards, unlocks; base quest renown sample"
+   },
+   {
+    "id": "pushsquare-quests",
+    "name": "Push Square — Final Fantasy 16: All Quests",
+    "url": "https://www.pushsquare.com/guides/final-fantasy-16-all-quests",
+    "accessed": "2026-12-23",
+    "evidence": "full page parsed",
+    "usedFor": "side quest name cross-check (all 76); Rising Tide side quest list (11)"
+   },
+   {
+    "id": "truetrophies-risingtide",
+    "name": "TrueTrophies — The Rising Tide review (side quest count)",
+    "url": "https://www.truetrophies.com/news/final-fantasy-xvi-the-rising-tide-review",
+    "accessed": "2026-12-23",
+    "evidence": "full page parsed",
+    "usedFor": "DLC side quest count statement ('ten new side quests ... eleven if you own Echoes of the Fallen')"
+   },
+   {
+    "id": "psnprofiles-risingtide",
+    "name": "PSNProfiles — The Rising Tide DLC trophy guide",
+    "url": "https://psnprofiles.com/guide/19324-final-fantasy-xvi-the-rising-tide-dlc-trophy-guide",
+    "accessed": "2026-12-23",
+    "evidence": "search snippet only (site returned HTTP 403 to direct fetch)",
+    "usedFor": "DLC side quest availability/unlocks (It's the Thought that Counts → Forge; The Pursuit of Knowledge → Shop)"
+   },
+   {
+    "id": "tigorestips-risingtide",
+    "name": "Tigore's Tips — FF XVI: The Rising Tide Trophies Guide",
+    "url": "https://tigorestips.com/guides/ff-xvi-the-rising-tide-trophies-guide/",
+    "accessed": "2026-12-23",
+    "evidence": "search snippet only",
+    "usedFor": "DLC side quest list (11 names) and unlocks"
+   },
+   {
+    "id": "completionlab",
+    "name": "CompletionLab — FINAL FANTASY XVI 100% guide",
+    "url": "https://completionlab.gg/games/final-fantasy-xvi/walkthroughs/259",
+    "accessed": "2026-12-23",
+    "evidence": "search snippet only",
+    "usedFor": "Rising Tide quest sequencing (6 before Leviathan + 4 after; trophy needs 10)"
+   },
+   {
+    "id": "square-enix-dlc",
+    "name": "Square Enix — DLC: The Rising Tide (official)",
+    "url": "https://na.finalfantasyxvi.com/dlc/the-rising-tide",
+    "accessed": "2026-12-23",
+    "evidence": "search snippet only",
+    "usedFor": "DLC unlock requirements (Where There's a Will, Priceless; steps via Cut from the Cloth, Phoenix Heal Thyself)"
+   },
+   {
+    "id": "polygon-hunts",
+    "name": "Polygon — All hunts and hunt locations in Final Fantasy 16",
+    "url": "https://www.polygon.com/final-fantasy-16-guides/23758382/hunts-notorious-marks-locations/",
+    "accessed": "2026-12-23",
+    "evidence": "search snippet only",
+    "usedFor": "hunt count (32), Behemoth King unlock (Nobody's Tool)"
+   },
+   {
+    "id": "keengamer-hunts",
+    "name": "KeenGamer — All Notorious Mark Locations",
+    "url": "https://www.keengamer.com/articles/guides/final-fantasy-16-all-notorious-mark-locations-all-hunt-locations/",
+    "accessed": "2026-12-23",
+    "evidence": "search snippet only",
+    "usedFor": "hunt count (32) and rank lists (5 S / 13 A / 9 B / 5 C)"
+   }
+  ],
+  "verification": {
+   "huntCount": {
+    "game8": 32,
+    "game8MapJsonPins": 32,
+    "powerpyx": 32,
+    "fandom": 32,
+    "keengamer": "32 (snippet)",
+    "polygon": "32 (snippet)",
+    "result": "agree"
+   },
+   "huntRanks": {
+    "game8": {
+     "S": 5,
+     "A": 13,
+     "B": 9,
+     "C": 5
+    },
+    "fandom": "29 of 32 rows parsed; every parsed rank matches Game8",
+    "keengamer": "5 S / 13 A / 9 B / 5 C (snippet)",
+    "result": "agree"
+   },
+   "huntLevels": "PowerPyx states a level for 31 of 32 marks and all 31 match Game8; PowerPyx gives no level for Ahriman (Game8: 25). Fandom's pages do not list levels in the parsed rows.",
+   "huntExpAp": "Game8 EXP and AP match PowerPyx on 31 of 32 marks; the only difference is The Ten of Clubs EXP (2,530 vs 2,200).",
+   "huntGil": "Game8 gil matches PowerPyx on 29 of 32 marks; differences: Bomb King, Soul Stingers, The Ten of Clubs (see contradictions). Fandom differs from Game8 on 11 marks (see contradictions).",
+   "huntRenown": "Game8 Renown matches PowerPyx on all 32 marks.",
+   "huntLocations": "All 32 Game8 list-table locations equal the corresponding per-mark page 'Local Map Location'; all 32 marks match a Game8 map pin by exact name (32/32).",
+   "sideQuestCount": {
+    "game8": 76,
+    "powerpyx": 76,
+    "ign": "76 (search snippet only)",
+    "pushsquare": "all 76 Game8 names present"
+   },
+   "result": "agree",
+   "sideQuestNames": "All 76 Game8 names appear in PowerPyx's chronological list (PowerPyx spells one 'Pride Comes Before the Fall') and in Push Square's alphabetical list.",
+   "sideQuestRewards": "Renown matched RPG Site on all 58 quests where both sides were parseable (0 mismatches); Game8 EXP/AP/Gil values were not independently diffed for all 76 (see unknowns).",
+   "dlcSideQuests": "11 named Rising Tide side quests in RPG Site, Push Square and Tigore's Tips; 10 counted by TrueTrophies and by the 'The End Can Wait' trophy condition.",
+   "dlcMarks": "Game8 map JSON: 0 Notorious Mark pins in Mysidia (180 pins total: 112 Chest, 32 Notorious Mark, 29 Obelisk, 7 Chronolith). Fandom: Rising Tide marks (Tonberry King, Thalaos) are unranked, no bills."
+  },
+  "unknowns": [
+   "Bomb Ash quantity in Bomb King's drops: Game8 prints 'Bomb Ash x' with no number; PowerPyx and Fandom do not list Bomb Ash at all. Stored as qty null.",
+   "Scholar's Bonnet quantity (An Inconvenient Truth) and Magicked Ash quantity (All Bark): Game8 prints '(x)' with no number. Stored as qty null.",
+   "Source of the 1.35× gil (and 1.15× EXP for The Ten of Clubs) differences between sources is not documented anywhere found; all values recorded with their sources.",
+   "The in-game '+' quest-marker set could not be scraped from any source; notableUnlock is derived from documented feature/upgrade rewards (Game8 'Side Quests with Useful Rewards', PowerPyx/Fandom hunt prerequisites, Square Enix DLC prerequisites), not from the game's marker.",
+   "Fandom rows for Knight of the Splendent Heart, Gizamaluk and Prince of Death were not present in the extracted page text (29 of 32 reward rows parsed), so those 3 marks are not gil-checked against Fandom.",
+   "IGN (wiki side quests page) and Eurogamer (hunt table) returned HTTP 403 to direct requests and could not be scraped; only search-result snippets were used for their counts/figures.",
+   "The Rising Tide EXP/AP/Gil/Renown amounts for the 11 Mysidia side quests are not published by any source found (RPG Site lists items only); stored as null.",
+   "DLC side quest givers/unlock text come from RPG Site (plus Push Square for names); Game8 has no per-quest pages for them to cross-check giver/reward detail.",
+   "Severian 'Nearest Obelisk': blank in Game8's key-value table on the mark page; filled as Martha's Rest from the same page's prose (not independently cross-checked)."
+  ]
+ },
+ "hunts": [
+  {
+   "id": 1,
+   "name": "Atlas",
+   "epithet": "The Breaker of Worlds",
+   "rank": "S",
+   "level": 45,
+   "region": "Grand Duchy of Rosaria",
+   "mapArea": "Rosaria",
+   "location": "Cressidia",
+   "nearestObelisk": "Eastpool",
+   "unlockCondition": "After starting Out of the Shadow main quest",
+   "rewards": {
+    "gil": 20000,
+    "renown": 50,
+    "exp": 15000,
+    "ap": 120,
+    "drops": [
+     {
+      "item": "Fallen Iron",
+      "qty": 1
+     },
+     {
+      "item": "Orichalcum",
+      "qty": 1
+     }
+    ]
+   },
+   "game8MapPinId": "884914",
+   "game8MapPinCoords": "167.21,224.33",
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416575",
+   "sources": [
+    "game8",
+    "powerpyx",
+    "fandom"
+   ]
+  },
+  {
+   "id": 2,
+   "name": "Gorgimera",
+   "epithet": "The Tricephalic Terror",
+   "rank": "S",
+   "level": 45,
+   "region": "Dhalmekian Republic",
+   "mapArea": "Dhalmekian Republic",
+   "location": "The Velkroy Desert",
+   "nearestObelisk": "The Velkroy Desert",
+   "unlockCondition": "After completing Across the Narrow main quest",
+   "rewards": {
+    "gil": 20000,
+    "renown": 50,
+    "exp": 15000,
+    "ap": 120,
+    "drops": [
+     {
+      "item": "Orichalcum",
+      "qty": 1
+     }
+    ]
+   },
+   "game8MapPinId": "884937",
+   "game8MapPinCoords": "142.39,21.03",
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416657",
+   "sources": [
+    "game8",
+    "powerpyx",
+    "fandom"
+   ]
+  },
+  {
+   "id": 3,
+   "name": "Pandemonium",
+   "epithet": null,
+   "rank": "S",
+   "level": 45,
+   "region": "Kingdom of Waloed",
+   "mapArea": "Waloed",
+   "location": "Wolfdarr",
+   "nearestObelisk": "The Shadow Coast",
+   "unlockCondition": "After completing Footfalls in Ash main quest",
+   "rewards": {
+    "gil": 20000,
+    "renown": 50,
+    "exp": 15000,
+    "ap": 120,
+    "drops": [
+     {
+      "item": "Stained Loincloth",
+      "qty": 1
+     }
+    ]
+   },
+   "game8MapPinId": "884952",
+   "game8MapPinCoords": "14.41,39.59",
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416656",
+   "sources": [
+    "game8",
+    "powerpyx",
+    "fandom"
+   ]
+  },
+  {
+   "id": 4,
+   "name": "Behemoth King",
+   "epithet": "The Masterless Marauder",
+   "rank": "S",
+   "level": 47,
+   "region": "Kingdom of Waloed",
+   "mapArea": "Waloed",
+   "location": "Vidargraes",
+   "nearestObelisk": "Vidargraes",
+   "unlockCondition": "After completing Back to Their Origin main quest",
+   "rewards": {
+    "gil": 20000,
+    "renown": 55,
+    "exp": 20000,
+    "ap": 200,
+    "drops": [
+     {
+      "item": "Orichalcum",
+      "qty": 1
+     },
+     {
+      "item": "Behemoth Shackle",
+      "qty": 1
+     }
+    ]
+   },
+   "game8MapPinId": "884955",
+   "game8MapPinCoords": "243.69,193.79",
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416781",
+   "sources": [
+    "game8",
+    "powerpyx",
+    "fandom"
+   ]
+  },
+  {
+   "id": 5,
+   "name": "Svarog",
+   "epithet": "Ruin Reawakened",
+   "rank": "S",
+   "level": 50,
+   "region": "Holy Empire of Sanbreque",
+   "mapArea": "Sanbreque",
+   "location": "Mornebrume",
+   "nearestObelisk": "Caer Norvent Glorieuse Gate",
+   "unlockCondition": "After starting Things Fall Apart main quest",
+   "rewards": {
+    "gil": 30000,
+    "renown": 60,
+    "exp": 25000,
+    "ap": 300,
+    "drops": [
+     {
+      "item": "Empty Shard",
+      "qty": 1
+     },
+     {
+      "item": "Orichalcum",
+      "qty": 1
+     },
+     {
+      "item": "Amber",
+      "qty": 1
+     },
+     {
+      "item": "Fallen Enigma",
+      "qty": 1
+     }
+    ]
+   },
+   "game8MapPinId": "883574",
+   "game8MapPinCoords": "11.71,214.78",
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416631",
+   "sources": [
+    "game8",
+    "powerpyx",
+    "fandom"
+   ]
+  },
+  {
+   "id": 6,
+   "name": "Flan Prince",
+   "epithet": "Muddy Murder",
+   "rank": "A",
+   "level": 38,
+   "region": "Grand Duchy of Rosaria",
+   "mapArea": "Rosaria",
+   "location": "Hawk's Cry Cliff",
+   "nearestObelisk": "Hawk's Cry Cliff",
+   "unlockCondition": "After starting Riddle of the Sands main quest",
+   "rewards": {
+    "gil": 12000,
+    "renown": 30,
+    "exp": 5200,
+    "ap": 95,
+    "drops": [
+     {
+      "item": "Gelatinous Mass",
+      "qty": 1
+     }
+    ]
+   },
+   "game8MapPinId": "884915",
+   "game8MapPinCoords": "63.03,172.59",
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416567",
+   "sources": [
+    "game8",
+    "powerpyx",
+    "fandom"
+   ]
+  },
+  {
+   "id": 7,
+   "name": "The Nine of Knives",
+   "epithet": null,
+   "rank": "A",
+   "level": 38,
+   "region": "Dhalmekian Republic",
+   "mapArea": "Dhalmekian Republic",
+   "location": "The Jaw",
+   "nearestObelisk": "The Jaw",
+   "unlockCondition": "After starting Out of the Shadow main quest",
+   "rewards": {
+    "gil": 10500,
+    "renown": 30,
+    "exp": 5000,
+    "ap": 90,
+    "drops": [
+     {
+      "item": "Wyrrite",
+      "qty": 25
+     },
+     {
+      "item": "Meteorite",
+      "qty": 2
+     }
+    ]
+   },
+   "game8MapPinId": "884933",
+   "game8MapPinCoords": "41.53,32.42",
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416574",
+   "sources": [
+    "game8",
+    "powerpyx",
+    "fandom"
+   ]
+  },
+  {
+   "id": 8,
+   "name": "The Mageth Brothers",
+   "epithet": null,
+   "rank": "A",
+   "level": 38,
+   "region": "Grand Duchy of Rosaria",
+   "mapArea": "Rosaria",
+   "location": "Quietsands",
+   "nearestObelisk": "Port Isolde",
+   "unlockCondition": "After starting Things Fall Apart main quest",
+   "rewards": {
+    "gil": 13000,
+    "renown": 30,
+    "exp": 5100,
+    "ap": 90,
+    "drops": [
+     {
+      "item": "Meteorite",
+      "qty": 2
+     }
+    ]
+   },
+   "game8MapPinId": "884916",
+   "game8MapPinCoords": "48.81,68.66",
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416630",
+   "sources": [
+    "game8",
+    "powerpyx",
+    "fandom"
+   ]
+  },
+  {
+   "id": 9,
+   "name": "Dread Comet",
+   "epithet": null,
+   "rank": "A",
+   "level": 38,
+   "region": "Dhalmekian Republic",
+   "mapArea": "Dhalmekian Republic",
+   "location": "The Sickle",
+   "nearestObelisk": "Dravozd",
+   "unlockCondition": "After completing A Song of Hope main quest",
+   "rewards": {
+    "gil": 13000,
+    "renown": 30,
+    "exp": 5300,
+    "ap": 90,
+    "drops": [
+     {
+      "item": "Comet Feather",
+      "qty": 1
+     }
+    ]
+   },
+   "game8MapPinId": "884936",
+   "game8MapPinCoords": "51.9,87.24",
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416653",
+   "sources": [
+    "game8",
+    "powerpyx",
+    "fandom"
+   ]
+  },
+  {
+   "id": 10,
+   "name": "Gobermouch",
+   "epithet": null,
+   "rank": "A",
+   "level": 38,
+   "region": "Kingdom of Waloed",
+   "mapArea": "Waloed",
+   "location": "Eistla",
+   "nearestObelisk": "EnlargeEistla",
+   "unlockCondition": "After completing Brotherhood main quest",
+   "rewards": {
+    "gil": 15000,
+    "renown": 30,
+    "exp": 4800,
+    "ap": 90,
+    "drops": [
+     {
+      "item": "Primitive Battlehorn",
+      "qty": 1
+     }
+    ]
+   },
+   "game8MapPinId": "884951",
+   "game8MapPinCoords": "79.76,135.19",
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416776",
+   "sources": [
+    "game8",
+    "powerpyx",
+    "fandom"
+   ]
+  },
+  {
+   "id": 11,
+   "name": "Agni",
+   "epithet": null,
+   "rank": "A",
+   "level": 40,
+   "region": "Kingdom of Waloed",
+   "mapArea": "Waloed",
+   "location": "Halfcombe",
+   "nearestObelisk": "The Edge of Infinity",
+   "unlockCondition": "After completing Brotherhood main quest",
+   "rewards": {
+    "gil": 15500,
+    "renown": 35,
+    "exp": 8000,
+    "ap": 100,
+    "drops": [
+     {
+      "item": "Stone Tongue",
+      "qty": 1
+     }
+    ]
+   },
+   "game8MapPinId": "884953",
+   "game8MapPinCoords": "45.67,174.73",
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416786",
+   "sources": [
+    "game8",
+    "powerpyx",
+    "fandom"
+   ]
+  },
+  {
+   "id": 12,
+   "name": "Bygul",
+   "epithet": null,
+   "rank": "A",
+   "level": 40,
+   "region": "Kingdom of Waloed",
+   "mapArea": "Waloed",
+   "location": "Kritten Hollow",
+   "nearestObelisk": "Ravenwit Walls",
+   "unlockCondition": "After completing Brotherhood main quest",
+   "rewards": {
+    "gil": 16000,
+    "renown": 35,
+    "exp": 8000,
+    "ap": 100,
+    "drops": [
+     {
+      "item": "Coeurl Whisker",
+      "qty": 1
+     },
+     {
+      "item": "Meteorite",
+      "qty": 1
+     }
+    ]
+   },
+   "game8MapPinId": "884954",
+   "game8MapPinCoords": "187.78,158.97",
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416777",
+   "sources": [
+    "game8",
+    "powerpyx",
+    "fandom"
+   ]
+  },
+  {
+   "id": 13,
+   "name": "Terminus",
+   "epithet": "The Blood Moon",
+   "rank": "A",
+   "level": 40,
+   "region": "Holy Empire of Sanbreque",
+   "mapArea": "Sanbreque",
+   "location": "The Crock",
+   "nearestObelisk": "The Dragon's Aery",
+   "unlockCondition": "After completing Brotherhood main quest",
+   "rewards": {
+    "gil": 9800,
+    "renown": 35,
+    "exp": 3200,
+    "ap": 85,
+    "drops": [
+     {
+      "item": "Meteorite",
+      "qty": 2
+     }
+    ]
+   },
+   "game8MapPinId": "884913",
+   "game8MapPinCoords": "119.69,237.71",
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416794",
+   "sources": [
+    "game8",
+    "powerpyx",
+    "fandom"
+   ]
+  },
+  {
+   "id": 14,
+   "name": "Kuza Beast",
+   "epithet": null,
+   "rank": "A",
+   "level": 40,
+   "region": "Kingdom of Waloed",
+   "mapArea": "Waloed",
+   "location": "Balmung Dark",
+   "nearestObelisk": "Ravenwit Walls",
+   "unlockCondition": "After completing Back to Their Origin main quest; Part of Nobody's Tool side quest",
+   "rewards": {
+    "gil": 15000,
+    "renown": 35,
+    "exp": 5500,
+    "ap": 90,
+    "drops": [
+     {
+      "item": "Meteorite",
+      "qty": 2
+     },
+     {
+      "item": "Behemoth Shackle",
+      "qty": 1
+     }
+    ]
+   },
+   "game8MapPinId": "884956",
+   "game8MapPinCoords": "185.42,128.72",
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416780",
+   "sources": [
+    "game8",
+    "powerpyx",
+    "fandom"
+   ]
+  },
+  {
+   "id": 15,
+   "name": "Knight of the Splendent Heart",
+   "epithet": null,
+   "rank": "A",
+   "level": 42,
+   "region": "Holy Empire of Sanbreque",
+   "mapArea": "Sanbreque",
+   "location": "Royal Meadows",
+   "nearestObelisk": "Royal Meadows",
+   "unlockCondition": "After completing Back to Their Origin main quest",
+   "rewards": {
+    "gil": 17000,
+    "renown": 35,
+    "exp": 9000,
+    "ap": 105,
+    "drops": [
+     {
+      "item": "Meteorite",
+      "qty": 2
+     }
+    ]
+   },
+   "game8MapPinId": "883790",
+   "game8MapPinCoords": "241.48,219.08",
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416787",
+   "sources": [
+    "game8",
+    "powerpyx",
+    "fandom"
+   ]
+  },
+  {
+   "id": 16,
+   "name": "Thanatos",
+   "epithet": "Usher to the Underworld",
+   "rank": "A",
+   "level": 42,
+   "region": "Dhalmekian Republic",
+   "mapArea": "Dhalmekian Republic",
+   "location": "Titan's Wake",
+   "nearestObelisk": "Kretov",
+   "unlockCondition": "After completing Brotherhood main quest",
+   "rewards": {
+    "gil": 17000,
+    "renown": 45,
+    "exp": 9000,
+    "ap": 110,
+    "drops": [
+     {
+      "item": "Darksteel",
+      "qty": 1
+     }
+    ]
+   },
+   "game8MapPinId": "884938",
+   "game8MapPinCoords": "27.19,168.91",
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416778",
+   "sources": [
+    "game8",
+    "powerpyx",
+    "fandom"
+   ]
+  },
+  {
+   "id": 17,
+   "name": "Gizamaluk",
+   "epithet": "The Wailing Banshee",
+   "rank": "A",
+   "level": 41,
+   "region": "Kingdom of Waloed",
+   "mapArea": "Waloed",
+   "location": "Garnick",
+   "nearestObelisk": "Vidargraes",
+   "unlockCondition": "After completing Back to Their Origin main quest",
+   "rewards": {
+    "gil": 9700,
+    "renown": 45,
+    "exp": 3000,
+    "ap": 80,
+    "drops": [
+     {
+      "item": "Clouded Eye",
+      "qty": 1
+     },
+     {
+      "item": "Sharp Fang",
+      "qty": 20
+     },
+     {
+      "item": "Magicked Ash",
+      "qty": 10
+     }
+    ]
+   },
+   "game8MapPinId": "884957",
+   "game8MapPinCoords": "231.84,175.43",
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416779",
+   "sources": [
+    "game8",
+    "powerpyx",
+    "fandom"
+   ]
+  },
+  {
+   "id": 18,
+   "name": "Prince of Death",
+   "epithet": "The Grim Reaper",
+   "rank": "A",
+   "level": 40,
+   "region": "Holy Empire of Sanbreque",
+   "mapArea": "Sanbreque",
+   "location": "Cape Orsiere",
+   "nearestObelisk": "Royal Meadows",
+   "unlockCondition": "Complete Under New Management I and II; then speak with Jill before going to Origin during the Back to Their Origin main quest",
+   "rewards": {
+    "gil": 15000,
+    "renown": 45,
+    "exp": 8000,
+    "ap": 100,
+    "drops": [
+     {
+      "item": "Darksteel",
+      "qty": 1
+     }
+    ]
+   },
+   "game8MapPinId": "883792",
+   "game8MapPinCoords": "168.46,114.74",
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416782",
+   "sources": [
+    "game8",
+    "powerpyx",
+    "fandom"
+   ]
+  },
+  {
+   "id": 19,
+   "name": "Belphegor",
+   "epithet": null,
+   "rank": "B",
+   "level": 30,
+   "region": "Grand Duchy of Rosaria",
+   "mapArea": "Rosaria",
+   "location": "The Broken Hilt",
+   "nearestObelisk": "Eastpool",
+   "unlockCondition": "After unlocking Hunt Board during main quest Release.",
+   "rewards": {
+    "gil": 8000,
+    "renown": 20,
+    "exp": 700,
+    "ap": 60,
+    "drops": [
+     {
+      "item": "Dragon Talon",
+      "qty": 2
+     }
+    ]
+   },
+   "game8MapPinId": "884920",
+   "game8MapPinCoords": "176.64,191.24",
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416528",
+   "sources": [
+    "game8",
+    "powerpyx",
+    "fandom"
+   ]
+  },
+  {
+   "id": 20,
+   "name": "Dozmare",
+   "epithet": null,
+   "rank": "B",
+   "level": 28,
+   "region": "Holy Empire of Sanbreque",
+   "mapArea": "Sanbreque",
+   "location": "Norvent Valley",
+   "nearestObelisk": "Lostwing",
+   "unlockCondition": "Part of Blacksmith's Blues side quest",
+   "rewards": {
+    "gil": 8500,
+    "renown": 20,
+    "exp": 650,
+    "ap": 55,
+    "drops": [
+     {
+      "item": "Scarletite",
+      "qty": 1
+     },
+     {
+      "item": "Meteorite",
+      "qty": 1
+     }
+    ]
+   },
+   "game8MapPinId": "883577",
+   "game8MapPinCoords": "44.98,125.17",
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416529",
+   "sources": [
+    "game8",
+    "powerpyx",
+    "fandom"
+   ]
+  },
+  {
+   "id": 21,
+   "name": "Sekhret",
+   "epithet": null,
+   "rank": "B",
+   "level": 31,
+   "region": "Grand Duchy of Rosaria",
+   "mapArea": "Rosaria",
+   "location": "Greensheaves",
+   "nearestObelisk": "Martha's Rest",
+   "unlockCondition": "After starting After the Storm main quest",
+   "rewards": {
+    "gil": 8200,
+    "renown": 20,
+    "exp": 800,
+    "ap": 60,
+    "drops": [
+     {
+      "item": "Minotaur Mane",
+      "qty": 1
+     }
+    ]
+   },
+   "game8MapPinId": "884919",
+   "game8MapPinCoords": "177.05,129.35",
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416565",
+   "sources": [
+    "game8",
+    "powerpyx",
+    "fandom"
+   ]
+  },
+  {
+   "id": 22,
+   "name": "Severian",
+   "epithet": null,
+   "rank": "B",
+   "level": 31,
+   "region": "Grand Duchy of Rosaria",
+   "mapArea": "Rosaria",
+   "location": "Sorrowise",
+   "nearestObelisk": "Martha's Rest",
+   "unlockCondition": "After starting After the Storm main quest",
+   "rewards": {
+    "gil": 8500,
+    "renown": 20,
+    "exp": 800,
+    "ap": 70,
+    "drops": [
+     {
+      "item": "Electrum",
+      "qty": 1
+     }
+    ]
+   },
+   "game8MapPinId": "884918",
+   "game8MapPinCoords": "154.03,102.2",
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416566",
+   "sources": [
+    "game8",
+    "powerpyx",
+    "fandom"
+   ],
+   "nearestObeliskNote": "Game8's table leaves this field blank; value taken from the same Game8 page's prose ('fast traveling to the nearest Obelisk, Martha's Rest')"
+  },
+  {
+   "id": 23,
+   "name": "Fastitocalon",
+   "epithet": "A Hill to Die On",
+   "rank": "B",
+   "level": 34,
+   "region": "Dhalmekian Republic",
+   "mapArea": "Dhalmekian Republic",
+   "location": "The Velkroy Desert",
+   "nearestObelisk": "The Velkroy Desert",
+   "unlockCondition": "After starting Riddle of the Sands main quest",
+   "rewards": {
+    "gil": 10000,
+    "renown": 20,
+    "exp": 1100,
+    "ap": 65,
+    "drops": [
+     {
+      "item": "Scarletite",
+      "qty": 2
+     }
+    ]
+   },
+   "game8MapPinId": "884930",
+   "game8MapPinCoords": "206.43,93.1",
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416571",
+   "sources": [
+    "game8",
+    "powerpyx",
+    "fandom"
+   ]
+  },
+  {
+   "id": 24,
+   "name": "Bomb King",
+   "epithet": null,
+   "rank": "B",
+   "level": 33,
+   "region": "Holy Empire of Sanbreque",
+   "mapArea": "Sanbreque",
+   "location": "The Crock",
+   "nearestObelisk": "The Dragon's Aery",
+   "unlockCondition": "Part of Weird Science side quest",
+   "rewards": {
+    "gil": 12150,
+    "renown": 20,
+    "exp": 1000,
+    "ap": 65,
+    "drops": [
+     {
+      "item": "Bomb Ember",
+      "qty": 1
+     },
+     {
+      "item": "Bomb Ash",
+      "qty": null
+     }
+    ]
+   },
+   "game8MapPinId": "883576",
+   "game8MapPinCoords": "120.35,235.04",
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416628",
+   "sources": [
+    "game8",
+    "powerpyx",
+    "fandom"
+   ]
+  },
+  {
+   "id": 25,
+   "name": "The Ten of Clubs",
+   "epithet": null,
+   "rank": "B",
+   "level": 35,
+   "region": "Dhalmekian Republic",
+   "mapArea": "Dhalmekian Republic",
+   "location": "Vamare",
+   "nearestObelisk": "Dravozd",
+   "unlockCondition": "After starting Things Fall Apart main quest",
+   "rewards": {
+    "gil": 12420,
+    "renown": 20,
+    "exp": 2530,
+    "ap": 70,
+    "drops": [
+     {
+      "item": "Scarletite",
+      "qty": 1
+     },
+     {
+      "item": "Meteorite",
+      "qty": 1
+     }
+    ]
+   },
+   "game8MapPinId": "884934",
+   "game8MapPinCoords": "17.33,103.3",
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416629",
+   "sources": [
+    "game8",
+    "powerpyx",
+    "fandom"
+   ]
+  },
+  {
+   "id": 26,
+   "name": "Holy Trumpitour",
+   "epithet": "The Man in Black",
+   "rank": "B",
+   "level": 36,
+   "region": "Holy Empire of Sanbreque",
+   "mapArea": "Sanbreque",
+   "location": "Cellar Passage",
+   "nearestObelisk": "Lostwing",
+   "unlockCondition": "After completing Cloak and Dagger main quest and For Great Justice side quest chain",
+   "rewards": {
+    "gil": 9800,
+    "renown": 20,
+    "exp": 2200,
+    "ap": 75,
+    "drops": [
+     {
+      "item": "Meteorite",
+      "qty": 1
+     },
+     {
+      "item": "Scarletite",
+      "qty": 1
+     }
+    ]
+   },
+   "game8MapPinId": "883791",
+   "game8MapPinCoords": "81.08,64.62",
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416652",
+   "sources": [
+    "game8",
+    "powerpyx",
+    "fandom"
+   ]
+  },
+  {
+   "id": 27,
+   "name": "Carrot",
+   "epithet": null,
+   "rank": "B",
+   "level": 35,
+   "region": "Grand Duchy of Rosaria",
+   "mapArea": "Rosaria",
+   "location": "The Whispering Waters",
+   "nearestObelisk": "EnlargeThree Reeds",
+   "unlockCondition": "After completing A Song of Hope main quest",
+   "rewards": {
+    "gil": 10000,
+    "renown": 20,
+    "exp": 2000,
+    "ap": 70,
+    "drops": [
+     {
+      "item": "Morbol Tendril",
+      "qty": 1
+     },
+     {
+      "item": "Morbol Flower",
+      "qty": 1
+     }
+    ]
+   },
+   "game8MapPinId": "884917",
+   "game8MapPinCoords": "132.65,191.97",
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416654",
+   "sources": [
+    "game8",
+    "powerpyx",
+    "fandom"
+   ]
+  },
+  {
+   "id": 28,
+   "name": "Ahriman",
+   "epithet": null,
+   "rank": "C",
+   "level": 25,
+   "region": "Grand Duchy of Rosaria",
+   "mapArea": "Rosaria",
+   "location": "Sorrowise",
+   "nearestObelisk": "Martha's Rest",
+   "unlockCondition": "During Release quest (subquest of The Gathering Storm main quest)",
+   "rewards": {
+    "gil": 5000,
+    "renown": 10,
+    "exp": 200,
+    "ap": 35,
+    "drops": [
+     {
+      "item": "Magicked Ash",
+      "qty": 10
+     },
+     {
+      "item": "Meteorite",
+      "qty": 1
+     }
+    ]
+   },
+   "game8MapPinId": "884921",
+   "game8MapPinCoords": "121.61,119.39",
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416696",
+   "sources": [
+    "game8",
+    "powerpyx",
+    "fandom"
+   ]
+  },
+  {
+   "id": 29,
+   "name": "Aruna",
+   "epithet": "The Angel of Death",
+   "rank": "C",
+   "level": 27,
+   "region": "Holy Empire of Sanbreque",
+   "mapArea": "Sanbreque",
+   "location": "Claireview",
+   "nearestObelisk": "Northreach",
+   "unlockCondition": "After unlocking Hunt Board during main quest Release.",
+   "rewards": {
+    "gil": 6200,
+    "renown": 10,
+    "exp": 350,
+    "ap": 40,
+    "drops": [
+     {
+      "item": "Clouded Eye",
+      "qty": 1
+     }
+    ]
+   },
+   "game8MapPinId": "883575",
+   "game8MapPinCoords": "115.34,146.9",
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416527",
+   "sources": [
+    "game8",
+    "powerpyx",
+    "fandom"
+   ]
+  },
+  {
+   "id": 30,
+   "name": "Soul Stingers",
+   "epithet": null,
+   "rank": "C",
+   "level": 32,
+   "region": "Dhalmekian Republic",
+   "mapArea": "Dhalmekian Republic",
+   "location": "The Fields of Corava",
+   "nearestObelisk": "Dravozd",
+   "unlockCondition": "After starting Out of the Shadow main quest",
+   "rewards": {
+    "gil": 7425,
+    "renown": 10,
+    "exp": 400,
+    "ap": 40,
+    "drops": [
+     {
+      "item": "Sharp Fang",
+      "qty": 50
+     },
+     {
+      "item": "Bloody Hide",
+      "qty": 20
+     },
+     {
+      "item": "Magicked Ash",
+      "qty": 10
+     }
+    ]
+   },
+   "game8MapPinId": "884931",
+   "game8MapPinCoords": "43.86,136.56",
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416572",
+   "sources": [
+    "game8",
+    "powerpyx",
+    "fandom"
+   ]
+  },
+  {
+   "id": 31,
+   "name": "Grimalkin",
+   "epithet": null,
+   "rank": "C",
+   "level": 32,
+   "region": "Dhalmekian Republic",
+   "mapArea": "Dhalmekian Republic",
+   "location": "The Cattery",
+   "nearestObelisk": "The Jaw",
+   "unlockCondition": "After starting Out of the Shadow main quest",
+   "rewards": {
+    "gil": 6100,
+    "renown": 10,
+    "exp": 500,
+    "ap": 45,
+    "drops": [
+     {
+      "item": "Grimalkin Hide",
+      "qty": 1
+     }
+    ]
+   },
+   "game8MapPinId": "884932",
+   "game8MapPinCoords": "21.36,55.88",
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416573",
+   "sources": [
+    "game8",
+    "powerpyx",
+    "fandom"
+   ]
+  },
+  {
+   "id": 32,
+   "name": "The Pack",
+   "epithet": null,
+   "rank": "C",
+   "level": 33,
+   "region": "Dhalmekian Republic",
+   "mapArea": "Dhalmekian Republic",
+   "location": "The Gilded Path",
+   "nearestObelisk": "Tabor",
+   "unlockCondition": "After completing Things Fall Apart main quest",
+   "rewards": {
+    "gil": 5800,
+    "renown": 10,
+    "exp": 700,
+    "ap": 50,
+    "drops": [
+     {
+      "item": "Sharp Fang",
+      "qty": 20
+     },
+     {
+      "item": "Bloody Hide",
+      "qty": 50
+     },
+     {
+      "item": "Magicked Ash",
+      "qty": 10
+     }
+    ]
+   },
+   "game8MapPinId": "884935",
+   "game8MapPinCoords": "59.28,188.96",
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416632",
+   "sources": [
+    "game8",
+    "powerpyx",
+    "fandom"
+   ]
+  }
+ ],
+ "sideQuests": [
+  {
+   "id": 1,
+   "name": "Food for Thought",
+   "region": "The Hideaway",
+   "location": "The Ale Hall",
+   "giver": "Kenneth, Kitchen Head",
+   "chapterOrMainQuest": "After talking with Tarja during Hide, Hideaway main quest",
+   "rewards": {
+    "exp": 5,
+    "ap": 0,
+    "gil": 625,
+    "renown": 0,
+    "items": [
+     {
+      "name": "Wyrrite",
+      "qty": 10
+     },
+     {
+      "name": "Salt Broth",
+      "qty": 1
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416020",
+   "notableUnlock": null
+  },
+  {
+   "id": 2,
+   "name": "Make Do and Mend",
+   "region": "The Hideaway",
+   "location": "The Furrows",
+   "giver": "Geoffroy, Head Carpenter",
+   "chapterOrMainQuest": "After talking with Tarja during Hide, Hideaway main quest",
+   "rewards": {
+    "exp": 5,
+    "ap": 0,
+    "gil": 0,
+    "renown": 0,
+    "items": [
+     {
+      "name": "Meteorite",
+      "qty": 1
+     },
+     {
+      "name": "Gil Bug",
+      "qty": 1
+     },
+     {
+      "name": "Wood Planks",
+      "qty": 1
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416016",
+   "notableUnlock": null
+  },
+  {
+   "id": 3,
+   "name": "Moving Heaven and Earth",
+   "region": "The Hideaway",
+   "location": "The Furrows",
+   "giver": "Bohumil, Chief Botanist",
+   "chapterOrMainQuest": "After talking with Jill Warrick during The Hunter and the Hunted main quest",
+   "rewards": {
+    "exp": 18,
+    "ap": 0,
+    "gil": 0,
+    "renown": 0,
+    "items": [
+     {
+      "name": "Sharp Fang",
+      "qty": 20
+     },
+     {
+      "name": "Bloody Hide",
+      "qty": 30
+     },
+     {
+      "name": "Valley Madder",
+      "qty": 10
+     },
+     {
+      "name": "Vineyard Soil Sample",
+      "qty": 1
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416116",
+   "notableUnlock": null
+  },
+  {
+   "id": 4,
+   "name": "A Place for Everyone",
+   "region": "The Hideaway",
+   "location": "The Ale Hall",
+   "giver": "Kenneth, Kitchen Head",
+   "chapterOrMainQuest": "After completing Food for Thought side quest and talking with Jill Warrick during The Hunter and the Hunted main quest",
+   "rewards": {
+    "exp": 20,
+    "ap": 100,
+    "gil": 0,
+    "renown": 0,
+    "items": [
+     {
+      "name": "Gil Bug",
+      "qty": 1
+     },
+     {
+      "name": "Hearty Meal",
+      "qty": 1
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416115",
+   "notableUnlock": null
+  },
+  {
+   "id": 5,
+   "name": "Needs of the Many",
+   "region": "The Hideaway",
+   "location": "Entrance",
+   "giver": "Alban, Postmaster",
+   "chapterOrMainQuest": "Start the Righting Wrongs main quest",
+   "rewards": {
+    "exp": 20,
+    "ap": 0,
+    "gil": 0,
+    "renown": 0,
+    "items": [
+     {
+      "name": "Wyrrite",
+      "qty": 30
+     },
+     {
+      "name": "Sharp Fang",
+      "qty": 30
+     },
+     {
+      "name": "Meteorite",
+      "qty": 1
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416192",
+   "notableUnlock": null
+  },
+  {
+   "id": 6,
+   "name": "Red Letter Day",
+   "region": "The Hideaway",
+   "location": "The Bunks",
+   "giver": "Glenn, Courier",
+   "chapterOrMainQuest": "Start the Righting Wrongs main quest",
+   "rewards": {
+    "exp": 20,
+    "ap": 0,
+    "gil": 0,
+    "renown": 0,
+    "items": [
+     {
+      "name": "Wyrrite",
+      "qty": 20
+     },
+     {
+      "name": "Sharp Fang",
+      "qty": 10
+     },
+     {
+      "name": "Lost Letter",
+      "qty": 1
+     },
+     {
+      "name": "Lost Supplies",
+      "qty": 1
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416191",
+   "notableUnlock": null
+  },
+  {
+   "id": 7,
+   "name": "Caulk and Bawl",
+   "region": "The Hideaway",
+   "location": "The Pier",
+   "giver": "Obolus, Boatman",
+   "chapterOrMainQuest": "Start the The Gathering Storm main quest",
+   "rewards": {
+    "exp": 250,
+    "ap": 250,
+    "gil": 0,
+    "renown": 10,
+    "items": [
+     {
+      "name": "Pitcher Wax",
+      "qty": 1
+     },
+     {
+      "name": "Badge of Might",
+      "qty": 1
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416315",
+   "notableUnlock": null
+  },
+  {
+   "id": 8,
+   "name": "The Fruits of Her Labors",
+   "region": "The Hideaway",
+   "location": "The Backyard",
+   "giver": "Cormac, Botanist",
+   "chapterOrMainQuest": "After the main quest The Gathering Storm and its subquest Release",
+   "rewards": {
+    "exp": 250,
+    "ap": 600,
+    "gil": 0,
+    "renown": 10,
+    "items": [
+     {
+      "name": "Martelle Apples",
+      "qty": 1
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416308",
+   "notableUnlock": null
+  },
+  {
+   "id": 9,
+   "name": "Blacksmith's Blues",
+   "region": "The Hideaway",
+   "location": "The Counter",
+   "giver": "August",
+   "chapterOrMainQuest": "Start the Here Be Monsters main quest",
+   "rewards": {
+    "exp": 250,
+    "ap": 0,
+    "gil": 0,
+    "renown": 10,
+    "items": [
+     {
+      "name": "Treated Leather",
+      "qty": 1
+     },
+     {
+      "name": "Drakeslayer's Belt Design Draft",
+      "qty": 1
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416491",
+   "notableUnlock": "Drakeslayer's Belt Design Draft (crafts Drakeslayer's Belt)",
+   "notableUnlockBasis": "game8-quest-rewards"
+  },
+  {
+   "id": 10,
+   "name": "A Culinary Pilgrimage",
+   "region": "The Hideaway",
+   "location": "The Ale Hall",
+   "giver": "Yvan, Kitchen Hand",
+   "chapterOrMainQuest": "Start the Here Be Monsters main quest",
+   "rewards": {
+    "exp": 130,
+    "ap": 0,
+    "gil": 0,
+    "renown": 10,
+    "items": [
+     {
+      "name": "Badge of Mettle",
+      "qty": 1
+     },
+     {
+      "name": "Unwonted Violet",
+      "qty": 1
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416558",
+   "notableUnlock": null
+  },
+  {
+   "id": 11,
+   "name": "The Root of the Problem",
+   "region": "The Hideaway",
+   "location": "The Backyard",
+   "giver": "Nigel, Head Botanist",
+   "chapterOrMainQuest": "Start the After the Storm main quest",
+   "rewards": {
+    "exp": 385,
+    "ap": 0,
+    "gil": 0,
+    "renown": 15,
+    "items": [
+     {
+      "name": "Black Blood",
+      "qty": 1
+     },
+     {
+      "name": "Morganbeard",
+      "qty": 1
+     },
+     {
+      "name": "Morganbeard Extract",
+      "qty": 1
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416564",
+   "notableUnlock": "Morganbeard Extract (increases potion potency)",
+   "notableUnlockBasis": "game8-useful-rewards"
+  },
+  {
+   "id": 12,
+   "name": "Cut from the Cloth",
+   "region": "The Hideaway",
+   "location": "Boarding Deck",
+   "giver": "Hortense, Keeper of the Stones",
+   "chapterOrMainQuest": "Start the After the Storm main quest",
+   "rewards": {
+    "exp": 350,
+    "ap": 500,
+    "gil": 800,
+    "renown": 15,
+    "items": [
+     {
+      "name": "Steelsilk",
+      "qty": 50
+     },
+     {
+      "name": "Handwritten Receipt",
+      "qty": 1
+     },
+     {
+      "name": "Bundle of Cloth",
+      "qty": 1
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416570",
+   "notableUnlock": "listed by Square Enix as a step to complete Priceless (DLC unlock chain)",
+   "notableUnlockBasis": "square-enix"
+  },
+  {
+   "id": 13,
+   "name": "Do No Harm",
+   "region": "The Hideaway",
+   "location": "The Infirmary",
+   "giver": "Rodrigue, Physicker",
+   "chapterOrMainQuest": "After completing the quest Getting to Work (sub quest of Bolts from Blue)",
+   "rewards": {
+    "exp": 200,
+    "ap": 0,
+    "gil": 0,
+    "renown": 15,
+    "items": [
+     {
+      "name": "Steelsilk",
+      "qty": 40
+     },
+     {
+      "name": "Sharp Fang",
+      "qty": 40
+     },
+     {
+      "name": "Errmonea Leaf",
+      "qty": 1
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416691",
+   "notableUnlock": null
+  },
+  {
+   "id": 14,
+   "name": "The Weight of Command",
+   "region": "The Hideaway",
+   "location": "Boarding Deck",
+   "giver": "Dorys",
+   "chapterOrMainQuest": "After completing the quest Getting to Work (sub quest of Bolts from Blue)",
+   "rewards": {
+    "exp": 350,
+    "ap": 0,
+    "gil": 0,
+    "renown": 15,
+    "items": [
+     {
+      "name": "Steelsilk",
+      "qty": 40
+     },
+     {
+      "name": "Sharp Fang",
+      "qty": 40
+     },
+     {
+      "name": "The Breath of Fire (Rising Flames)",
+      "qty": 1
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416692",
+   "notableUnlock": null
+  },
+  {
+   "id": 15,
+   "name": "Payback",
+   "region": "The Hideaway",
+   "location": "Clive's Chambers",
+   "giver": "Gaute (Reading Table)",
+   "chapterOrMainQuest": "Unlocked after Letting Off Steam III (sub quest of Out of the Shadow)",
+   "rewards": {
+    "exp": 130,
+    "ap": 0,
+    "gil": 0,
+    "renown": 20,
+    "items": [
+     {
+      "name": "Wyrrite",
+      "qty": 25
+     },
+     {
+      "name": "Sharp Fang",
+      "qty": 50
+     },
+     {
+      "name": "Meteorite",
+      "qty": 1
+     },
+     {
+      "name": "Star Ruby",
+      "qty": 1
+     },
+     {
+      "name": "Cid's Goblet",
+      "qty": 1
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416818",
+   "notableUnlock": null
+  },
+  {
+   "id": 16,
+   "name": "A Bone to Pick",
+   "region": "The Hideaway",
+   "location": "Clive's Chambers",
+   "giver": "Lady Charon (Reading Table)",
+   "chapterOrMainQuest": "Unlocked after Letting Off Steam III (sub quest of Out of the Shadow)",
+   "rewards": {
+    "exp": 500,
+    "ap": 0,
+    "gil": 800,
+    "renown": 20,
+    "items": [
+     {
+      "name": "Sharp Fang",
+      "qty": 50
+     },
+     {
+      "name": "Elder Antelope Femur",
+      "qty": 1
+     },
+     {
+      "name": "Cavall's Fang",
+      "qty": 1
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416812",
+   "notableUnlock": null
+  },
+  {
+   "id": 17,
+   "name": "Blacksmith's Blues II",
+   "region": "The Hideaway",
+   "location": "Clive's Chambers",
+   "giver": "August (Reading Table)",
+   "chapterOrMainQuest": "After completing the quest Letting Off Steam III and Blacksmith's Blues",
+   "rewards": {
+    "exp": 900,
+    "ap": 0,
+    "gil": 0,
+    "renown": 30,
+    "items": [
+     {
+      "name": "Meteorite",
+      "qty": 1
+     },
+     {
+      "name": "Excalibur Design Draft",
+      "qty": 1
+     },
+     {
+      "name": "Sundered Whetstone",
+      "qty": 1
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416790",
+   "notableUnlock": "Excalibur Design Draft (crafts Excalibur)",
+   "notableUnlockBasis": "game8-useful-rewards"
+  },
+  {
+   "id": 18,
+   "name": "Weird Science",
+   "region": "The Hideaway",
+   "location": "Mid's Dungeon",
+   "giver": "Owain, Engineer",
+   "chapterOrMainQuest": "After completing the quest Letting Off Steam III (sub quest of main quest Out of the Shadow)",
+   "rewards": {
+    "exp": 900,
+    "ap": 0,
+    "gil": 0,
+    "renown": 40,
+    "items": [
+     {
+      "name": "Black Blood",
+      "qty": 1
+     },
+     {
+      "name": "Bomb Ash",
+      "qty": 1
+     },
+     {
+      "name": "Treated Potion Satchel",
+      "qty": 1
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416791",
+   "notableUnlock": "Treated Potion Satchel (increases consumable carrying capacity); Bomb Ember",
+   "notableUnlockBasis": "game8-useful-rewards"
+  },
+  {
+   "id": 19,
+   "name": "Smooth Like Butler",
+   "region": "The Hideaway",
+   "location": "Clive's Chambers",
+   "giver": "Rutherford (Reading Table)",
+   "chapterOrMainQuest": "After completing Things Fall Apart main quest and its sub quests",
+   "rewards": {
+    "exp": 900,
+    "ap": 0,
+    "gil": 1000,
+    "renown": 35,
+    "items": [
+     {
+      "name": "Steelsilk",
+      "qty": 25
+     },
+     {
+      "name": "Bloody Hide",
+      "qty": 25
+     },
+     {
+      "name": "The Breath of Light (Flare Breath)",
+      "qty": 1
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416899",
+   "notableUnlock": null
+  },
+  {
+   "id": 20,
+   "name": "An Eye for an Eye",
+   "region": "The Hideaway",
+   "location": "The Rear Stacks",
+   "giver": "Goetz",
+   "chapterOrMainQuest": "After completing Things Fall Apart main quest and its sub quests",
+   "rewards": {
+    "exp": 900,
+    "ap": 0,
+    "gil": 0,
+    "renown": 35,
+    "items": [
+     {
+      "name": "Meteorite",
+      "qty": 1
+     },
+     {
+      "name": "Continental Censer",
+      "qty": 1
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416900",
+   "notableUnlock": null
+  },
+  {
+   "id": 21,
+   "name": "Not to Be Outdone",
+   "region": "The Hideaway",
+   "location": "The Ale Hall",
+   "giver": "Molly, Kitchen Head",
+   "chapterOrMainQuest": "After completing Things Fall Apart main quest and its sub quests",
+   "rewards": {
+    "exp": 700,
+    "ap": 0,
+    "gil": 0,
+    "renown": 25,
+    "items": [
+     {
+      "name": "Sharp Fang",
+      "qty": 25
+     },
+     {
+      "name": "Bloody Hide",
+      "qty": 75
+     },
+     {
+      "name": "Raptor Liver",
+      "qty": 1
+     },
+     {
+      "name": "Saint's Bonnet",
+      "qty": 1
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416901",
+   "notableUnlock": null
+  },
+  {
+   "id": 22,
+   "name": "On Balance",
+   "region": "The Hideaway",
+   "location": "The Shelves",
+   "giver": "Shirleigh, Tutor",
+   "chapterOrMainQuest": "After completing Things Fall Apart main quest and its sub quests",
+   "rewards": {
+    "exp": 900,
+    "ap": 0,
+    "gil": 800,
+    "renown": 25,
+    "items": [
+     {
+      "name": "Black Blood",
+      "qty": 1
+     },
+     {
+      "name": "Gil Bug",
+      "qty": 2
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416902",
+   "notableUnlock": null
+  },
+  {
+   "id": 23,
+   "name": "Tears of Mercy",
+   "region": "The Hideaway",
+   "location": "The Infirmary",
+   "giver": "Rodrigue, Physicker",
+   "chapterOrMainQuest": "After completing Like Father, Like Daughter (sub quest of A Song of Hope)",
+   "rewards": {
+    "exp": 400,
+    "ap": 0,
+    "gil": 1200,
+    "renown": 25,
+    "items": [
+     {
+      "name": "Magicked Ash",
+      "qty": 40
+     },
+     {
+      "name": "Sharp Fang",
+      "qty": 20
+     },
+     {
+      "name": "Medicine Chest",
+      "qty": 1
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416992",
+   "notableUnlock": null
+  },
+  {
+   "id": 24,
+   "name": "Blacksmith's Blues III",
+   "region": "The Hideaway",
+   "location": "The Counter",
+   "giver": "August",
+   "chapterOrMainQuest": "After completing A Song of Hope main quest and Blacksmith's Blues II",
+   "rewards": {
+    "exp": 900,
+    "ap": 0,
+    "gil": 0,
+    "renown": 35,
+    "items": [
+     {
+      "name": "Bloody Hide",
+      "qty": 100
+     },
+     {
+      "name": "Pit-coal Cinder",
+      "qty": 1
+     },
+     {
+      "name": "Ouroboros Design Draft",
+      "qty": 1
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416951",
+   "notableUnlock": "Ouroboros Design Draft (crafts Ouroboros)",
+   "notableUnlockBasis": "game8-useful-rewards"
+  },
+  {
+   "id": 25,
+   "name": "Please Sir, Can I Have Some Morbol",
+   "region": "The Hideaway",
+   "location": "The Backyard",
+   "giver": "Nigel, Head Botanist",
+   "chapterOrMainQuest": "After completing A Song of Hope main quest",
+   "rewards": {
+    "exp": 1200,
+    "ap": 0,
+    "gil": 0,
+    "renown": 45,
+    "items": [
+     {
+      "name": "Morbol Flower",
+      "qty": 1
+     },
+     {
+      "name": "Invigorated Morganbeard Extract",
+      "qty": 1
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416993",
+   "notableUnlock": "Invigorated Morganbeard Extract (increases consumable carrying capacity)",
+   "notableUnlockBasis": "game8-useful-rewards"
+  },
+  {
+   "id": 26,
+   "name": "Self-Determination",
+   "region": "The Hideaway",
+   "location": "Clive's Chambers",
+   "giver": "Cole (Reading Table)",
+   "chapterOrMainQuest": "After starting the Across the Narrow main quest",
+   "rewards": {
+    "exp": 1600,
+    "ap": 0,
+    "gil": 0,
+    "renown": 30,
+    "items": [
+     {
+      "name": "Wyrrite",
+      "qty": 100
+     },
+     {
+      "name": "Sharp Fang",
+      "qty": 25
+     },
+     {
+      "name": "Meteorite",
+      "qty": 1
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416994",
+   "notableUnlock": null
+  },
+  {
+   "id": 27,
+   "name": "Blacksmith's Blues IV",
+   "region": "The Hideaway",
+   "location": "The Counter",
+   "giver": "August",
+   "chapterOrMainQuest": "After starting the Across the Narrow Main Quest and after completing Blacksmith's Blues III",
+   "rewards": {
+    "exp": 4800,
+    "ap": 0,
+    "gil": 0,
+    "renown": 50,
+    "items": [
+     {
+      "name": "Gotterdammerung Design Draft",
+      "qty": 1
+     },
+     {
+      "name": "The Cracked Anvil",
+      "qty": 1
+     },
+     {
+      "name": "Ragnarok",
+      "qty": 1
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416952",
+   "notableUnlock": "Gotterdammerung Design Draft (crafts Gotterdammerung); The Cracked Anvil",
+   "notableUnlockBasis": "game8-useful-rewards"
+  },
+  {
+   "id": 28,
+   "name": "Even Weirder Science",
+   "region": "The Hideaway",
+   "location": "Mid's Dungeon",
+   "giver": "Owain, Engineer",
+   "chapterOrMainQuest": "After starting the Across the Narrow main quest and after completing Weird Science side quest",
+   "rewards": {
+    "exp": 4800,
+    "ap": 0,
+    "gil": 0,
+    "renown": 50,
+    "items": [
+     {
+      "name": "Goblin Coin",
+      "qty": 1
+     },
+     {
+      "name": "Spherical Echo",
+      "qty": 1
+     },
+     {
+      "name": "Expanded Potion Satchel",
+      "qty": 1
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416995",
+   "notableUnlock": "Expanded Potion Satchel (increases consumable carrying capacity)",
+   "notableUnlockBasis": "game8-useful-rewards"
+  },
+  {
+   "id": 29,
+   "name": "Phoenix, Heal Thyself",
+   "region": "The Hideaway",
+   "location": "The Infirmary",
+   "giver": "Jote",
+   "chapterOrMainQuest": "After visiting the Infirmary during the Across the Narrow main quest",
+   "rewards": {
+    "exp": 3600,
+    "ap": 500,
+    "gil": 0,
+    "renown": 30,
+    "items": [
+     {
+      "name": "Magicked Ash",
+      "qty": 150
+     },
+     {
+      "name": "Meteorite",
+      "qty": 1
+     },
+     {
+      "name": "Stonawort",
+      "qty": 1
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/417000",
+   "notableUnlock": null
+  },
+  {
+   "id": 30,
+   "name": "More than Words",
+   "region": "The Hideaway",
+   "location": "Clive's Chambers",
+   "giver": "Charon (Reading Table)",
+   "chapterOrMainQuest": "After starting the Back to Their Origin main quest",
+   "rewards": {
+    "exp": 5600,
+    "ap": 0,
+    "gil": 0,
+    "renown": 30,
+    "items": [
+     {
+      "name": "Cavall's Fang",
+      "qty": 1
+     },
+     {
+      "name": "Charred Sparring Sword",
+      "qty": 1
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/417068",
+   "notableUnlock": null
+  },
+  {
+   "id": 31,
+   "name": "An Inconvenient Truth",
+   "region": "The Hideaway",
+   "location": "Clive's Chambers",
+   "giver": "Vivian (Reading Table)",
+   "chapterOrMainQuest": "After starting the Back to Their Origin main quest",
+   "rewards": {
+    "exp": 5600,
+    "ap": 0,
+    "gil": 0,
+    "renown": 30,
+    "items": [
+     {
+      "name": "Scholar's Bonnet",
+      "qty": null
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/417071",
+   "notableUnlock": "spawns the Gizamaluk hunt (A rank)",
+   "notableUnlockBasis": "powerpyx+fandom"
+  },
+  {
+   "id": 32,
+   "name": "A Tail to Tell",
+   "region": "The Hideaway",
+   "location": "Clive's Chambers",
+   "giver": "Harpocrates (Reading Table)",
+   "chapterOrMainQuest": "After starting the Back to Their Origin main quest; after side quest An Inconvenient Truth",
+   "rewards": {
+    "exp": 9600,
+    "ap": 0,
+    "gil": 0,
+    "renown": 30,
+    "items": [
+     {
+      "name": "Stolas Quill",
+      "qty": 1
+     },
+     {
+      "name": "Wild Wyvern Tail",
+      "qty": 1
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/417072",
+   "notableUnlock": null
+  },
+  {
+   "id": 33,
+   "name": "Litany of Errors",
+   "region": "The Hideaway",
+   "location": "The Atrium",
+   "giver": "Herman, Cursebreaker",
+   "chapterOrMainQuest": "After starting the Back to Their Origin main quest",
+   "rewards": {
+    "exp": 9600,
+    "ap": 1000,
+    "gil": 0,
+    "renown": 40,
+    "items": [
+     {
+      "name": "The Breath of Ice (Mesmerize)",
+      "qty": 1
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/417073",
+   "notableUnlock": null
+  },
+  {
+   "id": 34,
+   "name": "Aiming High",
+   "region": "The Hideaway",
+   "location": "The Atrium",
+   "giver": "Josselin",
+   "chapterOrMainQuest": "After starting the Back to Their Origin main quest",
+   "rewards": {
+    "exp": 5600,
+    "ap": 500,
+    "gil": 0,
+    "renown": 30,
+    "items": [
+     {
+      "name": "Model Airship",
+      "qty": 1
+     },
+     {
+      "name": "Adamantoise Shell",
+      "qty": 1
+     },
+     {
+      "name": "Shipwright's Tallow",
+      "qty": 1
+     },
+     {
+      "name": "Brass Cogwheel",
+      "qty": 1
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/417074",
+   "notableUnlock": null
+  },
+  {
+   "id": 35,
+   "name": "Trial and Error",
+   "region": "The Hideaway",
+   "location": "Boarding Deck",
+   "giver": "Nazaire, Cursebreaker",
+   "chapterOrMainQuest": "After starting the Back to Their Origin main quest",
+   "rewards": {
+    "exp": 7200,
+    "ap": 0,
+    "gil": 800,
+    "renown": 40,
+    "items": [
+     {
+      "name": "The Breath of Lightning (Pile Drive)",
+      "qty": 1
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/417075",
+   "notableUnlock": null
+  },
+  {
+   "id": 36,
+   "name": "Silver Linings",
+   "region": "The Hideaway",
+   "location": "The Ale Hall",
+   "giver": "Gav",
+   "chapterOrMainQuest": "After starting the Back to Their Origin main quest",
+   "rewards": {
+    "exp": 5600,
+    "ap": 0,
+    "gil": 0,
+    "renown": 30,
+    "items": [
+     {
+      "name": "Winter Mead",
+      "qty": 1
+     },
+     {
+      "name": "Silver Chocobo Feather",
+      "qty": 1
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/417076",
+   "notableUnlock": null
+  },
+  {
+   "id": 37,
+   "name": "Nobody's Tool",
+   "region": "The Hideaway",
+   "location": "Boarding Deck",
+   "giver": "Dorys",
+   "chapterOrMainQuest": "After starting the Back to Their Origin main quest",
+   "rewards": {
+    "exp": 9600,
+    "ap": 0,
+    "gil": 0,
+    "renown": 50,
+    "items": [
+     {
+      "name": "Meteorite",
+      "qty": 1
+     },
+     {
+      "name": "Gaoler's Key",
+      "qty": 1
+     },
+     {
+      "name": "The Breath of Darkness (Gungnir)",
+      "qty": 1
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/417081",
+   "notableUnlock": "Gaoler's Key; spawns the Kuza Beast hunt (A rank)",
+   "notableUnlockBasis": "powerpyx+fandom"
+  },
+  {
+   "id": 38,
+   "name": "Where There's a Will",
+   "region": "The Hideaway",
+   "location": "Boarding Deck",
+   "giver": "Joshua",
+   "chapterOrMainQuest": "After starting the Back to Their Origin main quest",
+   "rewards": {
+    "exp": 7200,
+    "ap": 0,
+    "gil": 0,
+    "renown": 40,
+    "items": [
+     {
+      "name": "Rusted Battehelm",
+      "qty": 1
+     },
+     {
+      "name": "Archduke Elwin's Testament",
+      "qty": 1
+     },
+     {
+      "name": "Heartstone",
+      "qty": 1
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/417082",
+   "notableUnlock": "required (with Priceless) to unlock the Echoes of the Fallen and The Rising Tide DLCs",
+   "notableUnlockBasis": "square-enix"
+  },
+  {
+   "id": 39,
+   "name": "Priceless",
+   "region": "The Hideaway",
+   "location": "Clive's Chambers",
+   "giver": "Joshua (Reading Table)",
+   "chapterOrMainQuest": "After starting the Back to Their Origin main quest",
+   "rewards": {
+    "exp": 7200,
+    "ap": 0,
+    "gil": 0,
+    "renown": 40,
+    "items": [
+     {
+      "name": "Snow Daisy Garland",
+      "qty": 1
+     },
+     {
+      "name": "Shiva’s Kiss",
+      "qty": 1
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/417083",
+   "notableUnlock": "required (with Where There's a Will) to unlock the Echoes of the Fallen and The Rising Tide DLCs",
+   "notableUnlockBasis": "square-enix"
+  },
+  {
+   "id": 40,
+   "name": "Three's Company",
+   "region": "The Hideaway",
+   "location": "The Ale Hall",
+   "giver": "Byron",
+   "chapterOrMainQuest": "After starting the Back to Their Origin main quest",
+   "rewards": {
+    "exp": 9600,
+    "ap": 0,
+    "gil": 0,
+    "renown": 50,
+    "items": [
+     {
+      "name": "The Triunity Accord",
+      "qty": 1
+     },
+     {
+      "name": "The Breath of Darkness (Heaven’s Cloud)",
+      "qty": 1
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/417208",
+   "notableUnlock": null
+  },
+  {
+   "id": 41,
+   "name": "False Friends",
+   "region": "Grand Duchy of Rosaria",
+   "location": "Martha's Rest",
+   "giver": "Brennan, Sellsword",
+   "chapterOrMainQuest": "Start the Holding On main quest",
+   "rewards": {
+    "exp": 20,
+    "ap": 100,
+    "gil": 0,
+    "renown": 0,
+    "items": [
+     {
+      "name": "Magicked Ash",
+      "qty": 10
+     },
+     {
+      "name": "Meteorite",
+      "qty": 1
+     },
+     {
+      "name": "Iron Lantern",
+      "qty": 1
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416161",
+   "notableUnlock": null
+  },
+  {
+   "id": 42,
+   "name": "What a Bird Wants",
+   "region": "Grand Duchy of Rosaria",
+   "location": "The Trans-Rosarian Aqueduct",
+   "giver": "Rowan, Traveling Trader",
+   "chapterOrMainQuest": "Start the Homecoming main quest",
+   "rewards": {
+    "exp": 18,
+    "ap": 0,
+    "gil": 0,
+    "renown": 0,
+    "items": [
+     {
+      "name": "Sharp Fang",
+      "qty": 10
+     },
+     {
+      "name": "Bloody Hide",
+      "qty": 5
+     },
+     {
+      "name": "Sealed Crate",
+      "qty": 1
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416132",
+   "notableUnlock": null
+  },
+  {
+   "id": 43,
+   "name": "Beast Against Beast",
+   "region": "Grand Duchy of Rosaria",
+   "location": "Greensheaves",
+   "giver": "Fredric, Hunter",
+   "chapterOrMainQuest": "Start the Holding On main quest",
+   "rewards": {
+    "exp": 20,
+    "ap": 0,
+    "gil": 1000,
+    "renown": 0,
+    "items": [
+     {
+      "name": "Wyrrite",
+      "qty": 10
+     },
+     {
+      "name": "Meteorite",
+      "qty": 1
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416186",
+   "notableUnlock": null
+  },
+  {
+   "id": 44,
+   "name": "Crystalline Lifeline",
+   "region": "Grand Duchy of Rosaria",
+   "location": "Martha's Rest",
+   "giver": "Clarke, Fishmonger",
+   "chapterOrMainQuest": "Start the Holding On main quest",
+   "rewards": {
+    "exp": 18,
+    "ap": 0,
+    "gil": 1000,
+    "renown": 0,
+    "items": [
+     {
+      "name": "Magicked Ash",
+      "qty": 10
+     },
+     {
+      "name": "Wyrrite",
+      "qty": 10
+     },
+     {
+      "name": "Foul Crystal",
+      "qty": 1
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416184",
+   "notableUnlock": null
+  },
+  {
+   "id": 45,
+   "name": "While the Cat's Away",
+   "region": "Grand Duchy of Rosaria",
+   "location": "Martha's Rest",
+   "giver": "Inn Hand",
+   "chapterOrMainQuest": "After speaking with Otto during the Righting Wrongs main quest",
+   "rewards": {
+    "exp": 20,
+    "ap": 0,
+    "gil": 0,
+    "renown": 0,
+    "items": [
+     {
+      "name": "Wyrrite",
+      "qty": 10
+     },
+     {
+      "name": "Steelsilk",
+      "qty": 5
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416216",
+   "notableUnlock": null
+  },
+  {
+   "id": 46,
+   "name": "The White-Winged Wonder",
+   "region": "Grand Duchy of Rosaria",
+   "location": "Martha's Rest",
+   "giver": "Rowan, Traveling Trader",
+   "chapterOrMainQuest": "After the main quest The Gathering Storm and its subquest Release",
+   "rewards": {
+    "exp": 250,
+    "ap": 0,
+    "gil": 0,
+    "renown": 20,
+    "items": [
+     {
+      "name": "Sharp Fang",
+      "qty": 60
+     },
+     {
+      "name": "White Chocobo Pinion",
+      "qty": 1
+     },
+     {
+      "name": "Ambrosia's Tack",
+      "qty": 1
+     },
+     {
+      "name": "Chocobo",
+      "qty": null
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416307",
+   "notableUnlock": "Chocobo mount (Ambrosia) and Ambrosia's Tack",
+   "notableUnlockBasis": "game8-useful-rewards"
+  },
+  {
+   "id": 47,
+   "name": "Rekindling the Flame",
+   "region": "Grand Duchy of Rosaria",
+   "location": "Martha's Rest",
+   "giver": "Martha",
+   "chapterOrMainQuest": "After completing Cloak and Dagger main quest",
+   "rewards": {
+    "exp": 700,
+    "ap": 0,
+    "gil": 800,
+    "renown": 25,
+    "items": [
+     {
+      "name": "Steelsilk",
+      "qty": 40
+     },
+     {
+      "name": "Meteorite",
+      "qty": 1
+     },
+     {
+      "name": "Bloody Hide",
+      "qty": 80
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416914",
+   "notableUnlock": null
+  },
+  {
+   "id": 48,
+   "name": "Rekindling the Flame II",
+   "region": "Grand Duchy of Rosaria",
+   "location": "Martha's Rest",
+   "giver": "Martha",
+   "chapterOrMainQuest": "After starting the Across the Narrow main quest and after completing the first Rekindling the Flame side quest",
+   "rewards": {
+    "exp": 4800,
+    "ap": 0,
+    "gil": 1200,
+    "renown": 50,
+    "items": [
+     {
+      "name": "Wyrrite",
+      "qty": 100
+     },
+     {
+      "name": "Meteorite",
+      "qty": 1
+     },
+     {
+      "name": "Martha's Rest Signboard",
+      "qty": 1
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416997",
+   "notableUnlock": null
+  },
+  {
+   "id": 49,
+   "name": "Welcoming Committee",
+   "region": "Holy Empire of Sanbreque",
+   "location": "Lostwing",
+   "giver": "Alain",
+   "chapterOrMainQuest": "After speaking with Otto during the Righting Wrongs main quest",
+   "rewards": {
+    "exp": 15,
+    "ap": 0,
+    "gil": 0,
+    "renown": 0,
+    "items": [
+     {
+      "name": "Gil Bug",
+      "qty": 1
+     },
+     {
+      "name": "Bread and Wine",
+      "qty": 1
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416198",
+   "notableUnlock": null
+  },
+  {
+   "id": 50,
+   "name": "Dying on the Vine",
+   "region": "Holy Empire of Sanbreque",
+   "location": "Lostwing",
+   "giver": "Emile",
+   "chapterOrMainQuest": "After speaking with Otto during the Righting Wrongs main quest",
+   "rewards": {
+    "exp": 15,
+    "ap": 0,
+    "gil": 0,
+    "renown": 0,
+    "items": [
+     {
+      "name": "Sharp Fang",
+      "qty": 10
+     },
+     {
+      "name": "Black Blood",
+      "qty": 1
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416202",
+   "notableUnlock": null
+  },
+  {
+   "id": 51,
+   "name": "The Want Beyond the Wall",
+   "region": "Holy Empire of Sanbreque",
+   "location": "Northreach",
+   "giver": "Etienne, Merchant",
+   "chapterOrMainQuest": "Start the The Dame main quest",
+   "rewards": {
+    "exp": 18,
+    "ap": 0,
+    "gil": 1000,
+    "renown": 0,
+    "items": [
+     {
+      "name": "Steelsilk",
+      "qty": 20
+     },
+     {
+      "name": "Bloody Hide",
+      "qty": 20
+     },
+     {
+      "name": "The Essence of Rose",
+      "qty": 1
+     },
+     {
+      "name": "Box of Cigars",
+      "qty": 1
+     },
+     {
+      "name": "Brandywine",
+      "qty": 1
+     },
+     {
+      "name": "Heavy Purse",
+      "qty": 1
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416224",
+   "notableUnlock": null
+  },
+  {
+   "id": 52,
+   "name": "Pride Comes Before a Fall",
+   "region": "Holy Empire of Sanbreque",
+   "location": "Northreach",
+   "giver": "Leon, Garrison Soldier",
+   "chapterOrMainQuest": "Start the The Dame main quest",
+   "rewards": {
+    "exp": 20,
+    "ap": 0,
+    "gil": 1100,
+    "renown": 0,
+    "items": [
+     {
+      "name": "Meteorite",
+      "qty": 1
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416255",
+   "notableUnlock": null
+  },
+  {
+   "id": 53,
+   "name": "Friend of the People",
+   "region": "Holy Empire of Sanbreque",
+   "location": "Northreach",
+   "giver": "Mathieu, Oriflamme Official",
+   "chapterOrMainQuest": "Start the The Dame main quest",
+   "rewards": {
+    "exp": 18,
+    "ap": 0,
+    "gil": 1000,
+    "renown": 0,
+    "items": [
+     {
+      "name": "Magicked Ash",
+      "qty": 25
+     },
+     {
+      "name": "Bearer Comestibles",
+      "qty": 1
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416256",
+   "notableUnlock": null
+  },
+  {
+   "id": 54,
+   "name": "All Bark",
+   "region": "Holy Empire of Sanbreque",
+   "location": "Royal Meadows",
+   "giver": "Benoit, Oriflamme Grandee",
+   "chapterOrMainQuest": "Start the The Dame main quest",
+   "rewards": {
+    "exp": 20,
+    "ap": 150,
+    "gil": 0,
+    "renown": 0,
+    "items": [
+     {
+      "name": "Magicked Ash",
+      "qty": null
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416265",
+   "notableUnlock": null
+  },
+  {
+   "id": 55,
+   "name": "Playthings",
+   "region": "Holy Empire of Sanbreque",
+   "location": "Moore",
+   "giver": "Lisette",
+   "chapterOrMainQuest": "Start the The Dame main quest",
+   "rewards": {
+    "exp": 18,
+    "ap": 0,
+    "gil": 0,
+    "renown": 0,
+    "items": [
+     {
+      "name": "Magicked Ash",
+      "qty": 20
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416262",
+   "notableUnlock": null
+  },
+  {
+   "id": 56,
+   "name": "For Great Justice",
+   "region": "Holy Empire of Sanbreque",
+   "location": "Lostwing",
+   "giver": "Quinten",
+   "chapterOrMainQuest": "After starting Out of the Shadow main quest",
+   "rewards": {
+    "exp": 500,
+    "ap": 260,
+    "gil": 0,
+    "renown": 20,
+    "items": [
+     {
+      "name": "Wyrrite",
+      "qty": 50
+     },
+     {
+      "name": "Sharp Fang",
+      "qty": 50
+     },
+     {
+      "name": "Black Blood",
+      "qty": 1
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416788",
+   "notableUnlock": null
+  },
+  {
+   "id": 57,
+   "name": "For Great Justice II",
+   "region": "Holy Empire of Sanbreque",
+   "location": "Lostwing",
+   "giver": "Quinten",
+   "chapterOrMainQuest": "After completing Cloak and Dagger main quest and the For Great Justice side quest",
+   "rewards": {
+    "exp": 1200,
+    "ap": 0,
+    "gil": 0,
+    "renown": 45,
+    "items": [
+     {
+      "name": "Meteorite",
+      "qty": 1
+     },
+     {
+      "name": "Hanged Man Signboard",
+      "qty": 1
+     },
+     {
+      "name": "The Breath of Wind (Wicked Wheel)",
+      "qty": 1
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416913",
+   "notableUnlock": "spawns the Holy Trumpitour hunt (B rank)",
+   "notableUnlockBasis": "powerpyx+fandom"
+  },
+  {
+   "id": 58,
+   "name": "Under New Management",
+   "region": "Holy Empire of Sanbreque",
+   "location": "Northreach",
+   "giver": "Isabelle",
+   "chapterOrMainQuest": "After starting the Across the Narrow main quest",
+   "rewards": {
+    "exp": 2800,
+    "ap": 0,
+    "gil": 1500,
+    "renown": 30,
+    "items": [
+     {
+      "name": "Steelsilk",
+      "qty": 15
+     },
+     {
+      "name": "Meteorite",
+      "qty": 1
+     },
+     {
+      "name": "Bloody Hide",
+      "qty": 15
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416996",
+   "notableUnlock": null
+  },
+  {
+   "id": 59,
+   "name": "Under New Management II",
+   "region": "Holy Empire of Sanbreque",
+   "location": "Northreach",
+   "giver": "Isabelle",
+   "chapterOrMainQuest": "After starting the Back to Their Origin main quest and completing the first Under New Management quest",
+   "rewards": {
+    "exp": 7200,
+    "ap": 0,
+    "gil": 0,
+    "renown": 40,
+    "items": [
+     {
+      "name": "Meteorite",
+      "qty": 1
+     },
+     {
+      "name": "Orichalcum",
+      "qty": 1
+     },
+     {
+      "name": "Veil Signboard",
+      "qty": 1
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/417211",
+   "notableUnlock": "spawns the Knight of the Splendent Heart (and Prince of Death) hunts",
+   "notableUnlockBasis": "powerpyx"
+  },
+  {
+   "id": 60,
+   "name": "Carving Out a Niche",
+   "region": "Dhalmekian Republic",
+   "location": "The Dalimil Inn",
+   "giver": "Sava, Apprentice Smith",
+   "chapterOrMainQuest": "After completing the quest Follow the Crystals (sub quest of Riddle of the Sands)",
+   "rewards": {
+    "exp": 200,
+    "ap": 0,
+    "gil": 800,
+    "renown": 10,
+    "items": [
+     {
+      "name": "Goblin Coin",
+      "qty": 1
+     },
+     {
+      "name": "Spring Lime",
+      "qty": 1
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416693",
+   "notableUnlock": null
+  },
+  {
+   "id": 61,
+   "name": "Hot Water",
+   "region": "Dhalmekian Republic",
+   "location": "The Dalimil Inn",
+   "giver": "Xaver, Bathhouse Owner",
+   "chapterOrMainQuest": "After completing the quest Follow the Crystals (sub quest of Riddle of the Sands)",
+   "rewards": {
+    "exp": 700,
+    "ap": 270,
+    "gil": 0,
+    "renown": 25,
+    "items": [
+     {
+      "name": "Scarletite",
+      "qty": 1
+     },
+     {
+      "name": "The Breath of the Inferno (Ignition)",
+      "qty": 1
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416694",
+   "notableUnlock": null
+  },
+  {
+   "id": 62,
+   "name": "Use Your Loaf",
+   "region": "Dhalmekian Republic",
+   "location": "The Dalimil Inn",
+   "giver": "Matej, Master Baker",
+   "chapterOrMainQuest": "After starting Out of the Shadow main quest",
+   "rewards": {
+    "exp": 300,
+    "ap": 0,
+    "gil": 800,
+    "renown": 10,
+    "items": [
+     {
+      "name": "Goblin Coin",
+      "qty": 1
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416789",
+   "notableUnlock": null
+  },
+  {
+   "id": 63,
+   "name": "Get Cart",
+   "region": "Dhalmekian Republic",
+   "location": "Laetny's Cleft",
+   "giver": "Jonasz, Sellsword",
+   "chapterOrMainQuest": "Unlocked along with main quest Onward",
+   "rewards": {
+    "exp": 500,
+    "ap": 0,
+    "gil": 800,
+    "renown": 20,
+    "items": [
+     {
+      "name": "Wyrrite",
+      "qty": 80
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416820",
+   "notableUnlock": null
+  },
+  {
+   "id": 64,
+   "name": "Onward to Discovery",
+   "region": "Dhalmekian Republic",
+   "location": "The Boklad Markets",
+   "giver": "Jachym, Scholar",
+   "chapterOrMainQuest": "Unlocked after Blood from the Stones (sub quest of Onward)",
+   "rewards": {
+    "exp": 900,
+    "ap": 280,
+    "gil": 0,
+    "renown": 30,
+    "items": [
+     {
+      "name": "Wyrrite",
+      "qty": 20
+     },
+     {
+      "name": "The Breath of Earth (Upheaval)",
+      "qty": 1
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416823",
+   "notableUnlock": null
+  },
+  {
+   "id": 65,
+   "name": "Live and Let Live",
+   "region": "Dhalmekian Republic",
+   "location": "The Boklad Markets",
+   "giver": "Kveta, Porter",
+   "chapterOrMainQuest": "Unlocked after Blood from the Stones (sub quest of Onward)",
+   "rewards": {
+    "exp": 900,
+    "ap": 0,
+    "gil": 800,
+    "renown": 30,
+    "items": [
+     {
+      "name": "Wyrrite",
+      "qty": 20
+     },
+     {
+      "name": "Meteorite",
+      "qty": 1
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416837",
+   "notableUnlock": null
+  },
+  {
+   "id": 66,
+   "name": "Bearer of Good News",
+   "region": "Dhalmekian Republic",
+   "location": "The Boklad Markets",
+   "giver": "Ondrej, Tavernkeeper",
+   "chapterOrMainQuest": "After completing Blood from the Stones (sub quest of Onward)",
+   "rewards": {
+    "exp": 300,
+    "ap": 0,
+    "gil": 0,
+    "renown": 15,
+    "items": [
+     {
+      "name": "Wyrrite",
+      "qty": 40
+     },
+     {
+      "name": "Black Blood",
+      "qty": 1
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416898",
+   "notableUnlock": null
+  },
+  {
+   "id": 67,
+   "name": "Bad Blood",
+   "region": "Dhalmekian Republic",
+   "location": "Rymasov Flat",
+   "giver": "Wounded Republican Soldier",
+   "chapterOrMainQuest": "Start Cloak and Dagger main quest",
+   "rewards": {
+    "exp": 900,
+    "ap": 0,
+    "gil": 0,
+    "renown": 25,
+    "items": [
+     {
+      "name": "Magicked Ash",
+      "qty": 100
+     },
+     {
+      "name": "Meteorite",
+      "qty": 1
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416903",
+   "notableUnlock": null
+  },
+  {
+   "id": 68,
+   "name": "Skin Trade",
+   "region": "Dhalmekian Republic",
+   "location": "Tabor",
+   "giver": "Karel, Tanner",
+   "chapterOrMainQuest": "Start Cloak and Dagger main quest",
+   "rewards": {
+    "exp": 900,
+    "ap": 0,
+    "gil": 0,
+    "renown": 25,
+    "items": [
+     {
+      "name": "Meteorite",
+      "qty": 1
+     },
+     {
+      "name": "Bloody Hide",
+      "qty": 100
+     },
+     {
+      "name": "Aevis Skin",
+      "qty": 1
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416991",
+   "notableUnlock": null
+  },
+  {
+   "id": 69,
+   "name": "Carved in Stone",
+   "region": "Dhalmekian Republic",
+   "location": "Tabor",
+   "giver": "Milos, Antiquarian",
+   "chapterOrMainQuest": "Start Cloak and Dagger main quest",
+   "rewards": {
+    "exp": 400,
+    "ap": 0,
+    "gil": 1000,
+    "renown": 20,
+    "items": [
+     {
+      "name": "Goblin Coin",
+      "qty": 1
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416904",
+   "notableUnlock": null
+  },
+  {
+   "id": 70,
+   "name": "Trading Places",
+   "region": "Dhalmekian Republic",
+   "location": "The Boklad Markets",
+   "giver": "Eloise",
+   "chapterOrMainQuest": "After completing Cloak and Dagger main quest",
+   "rewards": {
+    "exp": 700,
+    "ap": 0,
+    "gil": 1200,
+    "renown": 50,
+    "items": [
+     {
+      "name": "Wyrrite",
+      "qty": 50
+     },
+     {
+      "name": "Meteorite",
+      "qty": 1
+     },
+     {
+      "name": "Black Blood",
+      "qty": 1
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416915",
+   "notableUnlock": null
+  },
+  {
+   "id": 71,
+   "name": "Lines in the Sand",
+   "region": "Dhalmekian Republic",
+   "location": "The Dalimil Inn",
+   "giver": "L'ubor",
+   "chapterOrMainQuest": "After starting the Across the Narrow main quest",
+   "rewards": {
+    "exp": 2800,
+    "ap": 0,
+    "gil": 0,
+    "renown": 30,
+    "items": [
+     {
+      "name": "Magicked Ash",
+      "qty": 120
+     },
+     {
+      "name": "Meteorite",
+      "qty": 1
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416998",
+   "notableUnlock": null
+  },
+  {
+   "id": 72,
+   "name": "Trading Places II",
+   "region": "Dhalmekian Republic",
+   "location": "The Boklad Markets",
+   "giver": "Theodore",
+   "chapterOrMainQuest": "After starting the Across the Narrow main quest and after completing the first Trading Places side quest",
+   "rewards": {
+    "exp": 4800,
+    "ap": 400,
+    "gil": 1500,
+    "renown": 50,
+    "items": [
+     {
+      "name": "Gysahl Greens Seeds",
+      "qty": 1
+     },
+     {
+      "name": "Crimson Caravans Signboard",
+      "qty": 1
+     },
+     {
+      "name": "The Breath of Fire (Scarlet Cyclone)",
+      "qty": 1
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/416999",
+   "notableUnlock": null
+  },
+  {
+   "id": 73,
+   "name": "Duty Undying",
+   "region": "Dhalmekian Republic",
+   "location": "Tabor",
+   "giver": "Cyril",
+   "chapterOrMainQuest": "After starting the Across the Narrow main quest",
+   "rewards": {
+    "exp": 2800,
+    "ap": 0,
+    "gil": 0,
+    "renown": 30,
+    "items": [
+     {
+      "name": "Kretov Report",
+      "qty": 1
+     },
+     {
+      "name": "The Breath of Ice (Ice Age)",
+      "qty": 1
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/417001",
+   "notableUnlock": null
+  },
+  {
+   "id": 74,
+   "name": "Lines in the Sand II",
+   "region": "Dhalmekian Republic",
+   "location": "The Dalimil Inn",
+   "giver": "L'ubor",
+   "chapterOrMainQuest": "After starting the Back to Their Origin main quest and completing the first Lines in the Sand quest",
+   "rewards": {
+    "exp": 7200,
+    "ap": 0,
+    "gil": 0,
+    "renown": 40,
+    "items": [
+     {
+      "name": "Meteorite",
+      "qty": 1
+     },
+     {
+      "name": "Briar's Kiss Signboard",
+      "qty": 1
+     },
+     {
+      "name": "The Breath of Light (Impulse)",
+      "qty": 1
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/417209",
+   "notableUnlock": null
+  },
+  {
+   "id": 75,
+   "name": "Duty Undying II",
+   "region": "Dhalmekian Republic",
+   "location": "Tabor",
+   "giver": "Cyril",
+   "chapterOrMainQuest": "After starting the Back to Their Origin main quest and completing the first Duty Undying quest",
+   "rewards": {
+    "exp": 9600,
+    "ap": 1000,
+    "gil": 1500,
+    "renown": 50,
+    "items": [
+     {
+      "name": "Orichalcum",
+      "qty": 1
+     },
+     {
+      "name": "Clayhearth Signboard",
+      "qty": 1
+     },
+     {
+      "name": "Mikkelburg Report",
+      "qty": 1
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/417210",
+   "notableUnlock": null
+  },
+  {
+   "id": 76,
+   "name": "Laid to Rest",
+   "region": "Kingdom of Waloed",
+   "location": "The Mothers' Mines",
+   "giver": "Wounded Royalist",
+   "chapterOrMainQuest": "Start Brotherhood main quest",
+   "rewards": {
+    "exp": 2800,
+    "ap": 0,
+    "gil": 1200,
+    "renown": 30,
+    "items": [
+     {
+      "name": "Meteorite",
+      "qty": 1
+     },
+     {
+      "name": "Clutchmine",
+      "qty": 20
+     }
+    ]
+   },
+   "isDlc": false,
+   "game8Url": "https://game8.co/games/Final-Fantasy-XVI/archives/417041",
+   "notableUnlock": null
+  },
+  {
+   "id": 77,
+   "name": "It's the Thought that Counts",
+   "region": "Mysidia",
+   "location": "Haven, Mysidia",
+   "giver": "Wyrda",
+   "chapterOrMainQuest": "After entering Mysidia and receiving The Ceaseless Rill from Shula: speak with Wyrda outside the Witanhall (first visit to the Witanhall)",
+   "rewards": {
+    "exp": null,
+    "ap": null,
+    "gil": null,
+    "renown": null,
+    "items": [
+     {
+      "name": "Reflection of Earth",
+      "qty": null
+     }
+    ]
+   },
+   "notableUnlock": "Unlocks the Haven Foundry (Mysidia blacksmith/forge)",
+   "notableUnlockBasis": "rpgsite+psnprofiles",
+   "isDlc": true,
+   "dlc": "The Rising Tide",
+   "sourceUrl": "https://www.rpgsite.net/feature/14424-final-fantasy-xvi-quest-guide-all-side-quests-how-to-complete-them-including-the-rising-tide",
+   "alsoConfirmedBy": "https://www.pushsquare.com/guides/final-fantasy-16-all-quests",
+   "game8Url": null
+  },
+  {
+   "id": 78,
+   "name": "The Pursuit of Knowledge",
+   "region": "Mysidia",
+   "location": "Haven, Mysidia",
+   "giver": "Bilos",
+   "chapterOrMainQuest": "After entering Mysidia and receiving The Ceaseless Rill from Shula: speak with Bilos outside the Witanhall",
+   "rewards": {
+    "exp": null,
+    "ap": null,
+    "gil": null,
+    "renown": null,
+    "items": [
+     {
+      "name": "Ageless Tallow",
+      "qty": 1
+     },
+     {
+      "name": "Bloody Hide",
+      "qty": 25
+     }
+    ]
+   },
+   "notableUnlock": "Unlocks the Mysidia store",
+   "notableUnlockBasis": "rpgsite+psnprofiles",
+   "isDlc": true,
+   "dlc": "The Rising Tide",
+   "sourceUrl": "https://www.rpgsite.net/feature/14424-final-fantasy-xvi-quest-guide-all-side-quests-how-to-complete-them-including-the-rising-tide",
+   "alsoConfirmedBy": "https://www.pushsquare.com/guides/final-fantasy-16-all-quests",
+   "game8Url": null
+  },
+  {
+   "id": 79,
+   "name": "Bird of Passage",
+   "region": "Mysidia",
+   "location": "Haven, Mysidia",
+   "giver": "Manda",
+   "chapterOrMainQuest": "After returning to Haven from the Surge (second visit to the Witanhall)",
+   "rewards": {
+    "exp": null,
+    "ap": null,
+    "gil": null,
+    "renown": null,
+    "items": [
+     {
+      "name": "Wyrrite",
+      "qty": 25
+     }
+    ]
+   },
+   "notableUnlock": "Allows summoning Ambrosia (Chocobo) in Mysidia",
+   "notableUnlockBasis": "rpgsite+tigorestips+game8",
+   "isDlc": true,
+   "dlc": "The Rising Tide",
+   "sourceUrl": "https://www.rpgsite.net/feature/14424-final-fantasy-xvi-quest-guide-all-side-quests-how-to-complete-them-including-the-rising-tide",
+   "alsoConfirmedBy": "https://www.pushsquare.com/guides/final-fantasy-16-all-quests",
+   "game8Url": null
+  },
+  {
+   "id": 80,
+   "name": "What Ails You",
+   "region": "Mysidia",
+   "location": "Haven, Mysidia",
+   "giver": "Fanet and Talor",
+   "chapterOrMainQuest": "After returning to Haven from the Surge: speak with Fanet and Talor near the foundry",
+   "rewards": {
+    "exp": null,
+    "ap": null,
+    "gil": null,
+    "renown": null,
+    "items": [
+     {
+      "name": "Serpent Ring Design Draft",
+      "qty": null
+     },
+     {
+      "name": "Adder Stone",
+      "qty": null
+     }
+    ]
+   },
+   "notableUnlock": "Adder Stone; unlocks locating Aquamarines (rare-resource tracking) in Mysidia",
+   "notableUnlockBasis": "rpgsite+tigorestips+game8",
+   "isDlc": true,
+   "dlc": "The Rising Tide",
+   "sourceUrl": "https://www.rpgsite.net/feature/14424-final-fantasy-xvi-quest-guide-all-side-quests-how-to-complete-them-including-the-rising-tide",
+   "alsoConfirmedBy": "https://www.pushsquare.com/guides/final-fantasy-16-all-quests",
+   "game8Url": null
+  },
+  {
+   "id": 81,
+   "name": "Roles of Honor",
+   "region": "Mysidia",
+   "location": "Haven, Mysidia",
+   "giver": "Qatav",
+   "chapterOrMainQuest": "After returning to Haven from the Surge: speak with Qatav on the east side of Haven (second visit to the Witanhall)",
+   "rewards": {
+    "exp": null,
+    "ap": null,
+    "gil": null,
+    "renown": null,
+    "items": [
+     {
+      "name": "Gold Penning",
+      "qty": null
+     }
+    ]
+   },
+   "notableUnlock": null,
+   "isDlc": true,
+   "dlc": "The Rising Tide",
+   "sourceUrl": "https://www.rpgsite.net/feature/14424-final-fantasy-xvi-quest-guide-all-side-quests-how-to-complete-them-including-the-rising-tide",
+   "alsoConfirmedBy": "https://www.pushsquare.com/guides/final-fantasy-16-all-quests",
+   "game8Url": null
+  },
+  {
+   "id": 82,
+   "name": "The Uninvited Guest",
+   "region": "Mysidia",
+   "location": "Haven, Mysidia",
+   "giver": "Jamila",
+   "chapterOrMainQuest": "After returning to Haven from the Surge: speak with Jamila on the west side of Haven (second visit to the Witanhall)",
+   "rewards": {
+    "exp": null,
+    "ap": null,
+    "gil": null,
+    "renown": null,
+    "items": [
+     {
+      "name": "Ageless Millet",
+      "qty": 2
+     }
+    ]
+   },
+   "notableUnlock": "Crafting materials for The Serpent's Watch (Game8)",
+   "notableUnlockBasis": "game8",
+   "isDlc": true,
+   "dlc": "The Rising Tide",
+   "sourceUrl": "https://www.rpgsite.net/feature/14424-final-fantasy-xvi-quest-guide-all-side-quests-how-to-complete-them-including-the-rising-tide",
+   "alsoConfirmedBy": "https://www.pushsquare.com/guides/final-fantasy-16-all-quests",
+   "game8Url": null
+  },
+  {
+   "id": 83,
+   "name": "Reign of Pain",
+   "region": "Mysidia",
+   "location": "Haven, Mysidia",
+   "giver": "Fanet",
+   "chapterOrMainQuest": "After completing the Main DLC Quest 'The Rising Tide'",
+   "rewards": {
+    "exp": null,
+    "ap": null,
+    "gil": null,
+    "renown": null,
+    "items": [
+     {
+      "name": "Flawless Tang",
+      "qty": null
+     },
+     {
+      "name": "Orichalcum",
+      "qty": null
+     }
+    ]
+   },
+   "notableUnlock": "Leads to the Tonberry King encounter (unranked DLC 'mark', not a hunt-board hunt)",
+   "notableUnlockBasis": "rpgsite+fandom",
+   "isDlc": true,
+   "dlc": "The Rising Tide",
+   "sourceUrl": "https://www.rpgsite.net/feature/14424-final-fantasy-xvi-quest-guide-all-side-quests-how-to-complete-them-including-the-rising-tide",
+   "alsoConfirmedBy": "https://www.pushsquare.com/guides/final-fantasy-16-all-quests",
+   "game8Url": null
+  },
+  {
+   "id": 84,
+   "name": "Lost in the Woods",
+   "region": "Mysidia",
+   "location": "Haven, Mysidia",
+   "giver": "Ayrik",
+   "chapterOrMainQuest": "After completing the Main DLC Quest 'The Rising Tide'",
+   "rewards": {
+    "exp": null,
+    "ap": null,
+    "gil": null,
+    "renown": null,
+    "items": [
+     {
+      "name": "Orichalcum",
+      "qty": null
+     }
+    ]
+   },
+   "notableUnlock": "Leads to the Thalaos encounter (unranked DLC 'mark', not a hunt-board hunt)",
+   "notableUnlockBasis": "rpgsite+fandom",
+   "isDlc": true,
+   "dlc": "The Rising Tide",
+   "sourceUrl": "https://www.rpgsite.net/feature/14424-final-fantasy-xvi-quest-guide-all-side-quests-how-to-complete-them-including-the-rising-tide",
+   "alsoConfirmedBy": "https://www.pushsquare.com/guides/final-fantasy-16-all-quests",
+   "game8Url": null
+  },
+  {
+   "id": 85,
+   "name": "Beyond the Grave",
+   "region": "Mysidia",
+   "location": "Haven, Mysidia",
+   "giver": "Dalina",
+   "chapterOrMainQuest": "After completing the Main DLC Quest 'The Rising Tide'",
+   "rewards": {
+    "exp": null,
+    "ap": null,
+    "gil": null,
+    "renown": null,
+    "items": [
+     {
+      "name": "Magicked Ash",
+      "qty": 25
+     },
+     {
+      "name": "Gold Penning",
+      "qty": null
+     }
+    ]
+   },
+   "notableUnlock": null,
+   "isDlc": true,
+   "dlc": "The Rising Tide",
+   "sourceUrl": "https://www.rpgsite.net/feature/14424-final-fantasy-xvi-quest-guide-all-side-quests-how-to-complete-them-including-the-rising-tide",
+   "alsoConfirmedBy": "https://www.pushsquare.com/guides/final-fantasy-16-all-quests",
+   "game8Url": null
+  },
+  {
+   "id": 86,
+   "name": "Last Licks",
+   "region": "Mysidia",
+   "location": "Haven, Mysidia",
+   "giver": "Shula",
+   "chapterOrMainQuest": "After completing the Main DLC Quest 'The Rising Tide'",
+   "rewards": {
+    "exp": null,
+    "ap": null,
+    "gil": null,
+    "renown": null,
+    "items": [
+     {
+      "name": "Reflection of Darkness (Arm of Darkness)",
+      "qty": null
+     }
+    ]
+   },
+   "notableUnlock": "Unlocks The Water of Life",
+   "notableUnlockBasis": "rpgsite+tigorestips",
+   "isDlc": true,
+   "dlc": "The Rising Tide",
+   "sourceUrl": "https://www.rpgsite.net/feature/14424-final-fantasy-xvi-quest-guide-all-side-quests-how-to-complete-them-including-the-rising-tide",
+   "alsoConfirmedBy": "https://www.pushsquare.com/guides/final-fantasy-16-all-quests",
+   "game8Url": null
+  },
+  {
+   "id": 87,
+   "name": "The Water of Life",
+   "region": "Mysidia",
+   "location": "Haven, Mysidia",
+   "giver": "Shula",
+   "chapterOrMainQuest": "After completing all other Mysidia side quests",
+   "rewards": {
+    "exp": null,
+    "ap": null,
+    "gil": null,
+    "renown": null,
+    "items": [
+     {
+      "name": "First Rain Talisman",
+      "qty": null
+     }
+    ]
+   },
+   "notableUnlock": "Unlocks the area south of Tailwind Bay",
+   "notableUnlockBasis": "rpgsite",
+   "isDlc": true,
+   "dlc": "The Rising Tide",
+   "sourceUrl": "https://www.rpgsite.net/feature/14424-final-fantasy-xvi-quest-guide-all-side-quests-how-to-complete-them-including-the-rising-tide",
+   "alsoConfirmedBy": "https://www.pushsquare.com/guides/final-fantasy-16-all-quests",
+   "game8Url": null
+  }
+ ],
+ "contradictions": [
+  {
+   "topic": "Gil reward — 11 marks (Fandom = 1.35× Game8)",
+   "game8Says": "Atlas 20,000; Flan Prince 12,000; Belphegor 8,000; Dozmare 8,500; Sekhret 8,200; Severian 8,500; Fastitocalon 10,000; Ahriman 5,000; Aruna 6,200; Grimalkin 6,100; The Nine of Knives 10,500 gil",
+   "otherSourceSays": "Fandom lists 27,000; 16,200; 10,800; 11,475; 11,070; 11,475; 13,500; 6,750; 8,370; 8,235; 14,175 gil — each exactly 1.35× the Game8 value",
+   "otherSourceUrl": "https://finalfantasy.fandom.com/wiki/Notorious_mark",
+   "notes": "PowerPyx agrees with Game8 on all 11 marks. Cause of the 1.35× factor is not stated by any source (could be a difficulty/NG+/accessory/version effect or a wiki error). Fandom's other 18 parseable marks match Game8. Dataset keeps Game8 values."
+  },
+  {
+   "topic": "Gil reward — Bomb King, Soul Stingers, The Ten of Clubs (Game8 = 1.35× PowerPyx)",
+   "game8Says": "Bomb King 12,150; Soul Stingers 7,425; The Ten of Clubs 12,420 gil",
+   "otherSourceSays": "PowerPyx: Bomb King 9,000; Soul Stingers 5,500; The Ten of Clubs 9,200 gil",
+   "otherSourceUrl": "https://www.powerpyx.com/final-fantasy-16-xvi-all-hunt-board-quest-locations-notorious-marks/",
+   "notes": "Same 1.35× ratio as the Fandom differences above, but here Game8 is the high side. Fandom matches Game8 for Bomb King (12,150) and Soul Stingers (7,425) but matches PowerPyx for The Ten of Clubs (9,200). Unresolved; dataset keeps Game8 values."
+  },
+  {
+   "topic": "EXP reward — The Ten of Clubs",
+   "game8Says": "EXP 2,530",
+   "otherSourceSays": "PowerPyx: 2,200 XP",
+   "otherSourceUrl": "https://www.powerpyx.com/final-fantasy-16-xvi-all-hunt-board-quest-locations-notorious-marks/",
+   "notes": "Game8/ PowerPyx EXP matches for the other 31 marks. 2,530 = 2,200 × 1.15; no source explains the multiplier."
+  },
+  {
+   "topic": "Unlock condition — Behemoth King",
+   "game8Says": "After completing Back to Their Origin main quest (both Game8 list table and the mark's own page)",
+   "otherSourceSays": "PowerPyx: only spawns after completing Side Quest: Nobody's Tool. Fandom: after clearing side quest 'Nobody's Tool'. Polygon: unlocked after completing the 'Nobody's Tool' side quest",
+   "otherSourceUrl": "https://www.powerpyx.com/final-fantasy-16-xvi-all-hunt-board-quest-locations-notorious-marks/",
+   "notes": "Game8 is the outlier: three other sources tie this S-rank's spawn to the Nobody's Tool side quest. Dataset keeps Game8's wording in unlockCondition."
+  },
+  {
+   "topic": "Unlock condition — Knight of the Splendent Heart",
+   "game8Says": "After completing Back to Their Origin main quest",
+   "otherSourceSays": "PowerPyx: spawns after completing Side Quest: Under New Management II",
+   "otherSourceUrl": "https://www.powerpyx.com/final-fantasy-16-xvi-all-hunt-board-quest-locations-notorious-marks/",
+   "notes": "Under New Management II is available in Northreach during Back to Their Origin; Game8's version omits the side quest requirement. Dataset keeps Game8's wording."
+  },
+  {
+   "topic": "Unlock condition — Carrot",
+   "game8Says": "After completing A Song of Hope main quest (both list table and mark page)",
+   "otherSourceSays": "PowerPyx: appears on the board as part of Side Quest: Please Sir, Can I Have Some Morbol. Fandom: from side quest 'Please Sir, Can I Have Some Morbol'",
+   "otherSourceUrl": "https://www.powerpyx.com/final-fantasy-16-xvi-all-hunt-board-quest-locations-notorious-marks/",
+   "notes": "Both can be true sequentially (the side quest unlocks after A Song of Hope), but Game8's stated condition differs from the other two sources' condition."
+  },
+  {
+   "topic": "Unlock condition — Gorgimera",
+   "game8Says": "After completing Across the Narrow main quest",
+   "otherSourceSays": "Fandom: after clearing side quest 'Blacksmith Blues IV' after acquiring Shiva",
+   "otherSourceUrl": "https://finalfantasy.fandom.com/wiki/Notorious_mark",
+   "notes": "PowerPyx lists Gorgimera under Main Quest #62 Across the Narrow, agreeing with Game8. Fandom is the outlier; note Blacksmith's Blues IV itself unlocks after Across the Narrow."
+  },
+  {
+   "topic": "Unlock condition — Pandemonium",
+   "game8Says": "After completing Footfalls in Ash main quest",
+   "otherSourceSays": "Fandom: from main quest 'Back to their Origin'",
+   "otherSourceUrl": "https://finalfantasy.fandom.com/wiki/Notorious_mark",
+   "notes": "PowerPyx agrees with Game8 (listed under Main Quest #63 Footfalls in Ash). Fandom is the outlier."
+  },
+  {
+   "topic": "Unlock condition — Terminus",
+   "game8Says": "After completing Brotherhood main quest",
+   "otherSourceSays": "Fandom: from main quest 'Back to their Origin'",
+   "otherSourceUrl": "https://finalfantasy.fandom.com/wiki/Notorious_mark",
+   "notes": "PowerPyx agrees with Game8 (listed under Main Quest #65 Brotherhood). Fandom is the outlier."
+  },
+  {
+   "topic": "Unlock condition — The Pack",
+   "game8Says": "After completing Things Fall Apart main quest",
+   "otherSourceSays": "PowerPyx lists it under Main Quest #56 Cloak and Dagger; Fandom: Things Fall Apart (after talking to Joshua at the hideout)",
+   "otherSourceUrl": "https://www.powerpyx.com/final-fantasy-16-xvi-all-hunt-board-quest-locations-notorious-marks/",
+   "notes": "Minor sequencing/granularity difference (Things Fall Apart precedes Cloak and Dagger)."
+  },
+  {
+   "topic": "Unlock condition — Flan Prince (Game8 internal disagreement)",
+   "game8Says": "List table: 'After starting Bolts from the Blue main quest'; mark page: 'After starting Riddle of the Sands main quest'",
+   "otherSourceSays": "Game8's own mark page gives Riddle of the Sands; PowerPyx lists the mark under Main Quest #39 Bolts from the Blue",
+   "otherSourceUrl": "https://game8.co/games/Final-Fantasy-XVI/archives/416575",
+   "notes": "Dataset uses the list-table value (Bolts from the Blue), which PowerPyx supports."
+  },
+  {
+   "topic": "Unlock condition — Gizamaluk (Game8 internal disagreement)",
+   "game8Says": "List table: 'After completing Back to Their Origin main quest and An Inconvenient Truth Side Quest'; mark page: 'After completing Back to Their Origin main quest' (no side quest mentioned)",
+   "otherSourceSays": "PowerPyx: spawns after completing Side Quest: An Inconvenient Truth; Fandom: mentions the same side quest requirement",
+   "otherSourceUrl": "https://www.powerpyx.com/final-fantasy-16-xvi-all-hunt-board-quest-locations-notorious-marks/",
+   "notes": "Dataset uses the list-table value (includes An Inconvenient Truth), which PowerPyx supports."
+  },
+  {
+   "topic": "Unlock condition — Holy Trumpitour (Game8 internal disagreement)",
+   "game8Says": "List table: 'After completing Cloak and Dagger main quest'; mark page: 'After completing Cloak and Dagger main quest and For Great Justice side quest chain'",
+   "otherSourceSays": "PowerPyx: must have finished Side Quest: For Great Justice II; Fandom: after clearing side quest 'For Great Justice II'",
+   "otherSourceUrl": "https://www.powerpyx.com/final-fantasy-16-xvi-all-hunt-board-quest-locations-notorious-marks/",
+   "notes": "Dataset uses the fuller mark-page wording (Cloak and Dagger + For Great Justice chain), which the other two sources support."
+  },
+  {
+   "topic": "Side quest total — DLC (Mysidia) coverage",
+   "game8Says": "Game8's side quest list states 'There are 76 Side Quests' and has no Mysidia/DLC entries; the page was last updated 2023-07-07 (before the DLCs). Game8's DLC walkthroughs mention the Mysidia quests but Game8 has no per-quest pages/list for them",
+   "otherSourceSays": "The Rising Tide adds 11 Mysidia side quests (RPG Site, Push Square, Tigore's Tips: It's the Thought that Counts, The Pursuit of Knowledge, Bird of Passage, What Ails You, Roles of Honor, The Uninvited Guest, Reign of Pain, Lost in the Woods, Beyond the Grave, Last Licks, The Water of Life)",
+   "otherSourceUrl": "https://www.rpgsite.net/feature/14424-final-fantasy-xvi-quest-guide-all-side-quests-how-to-complete-them-including-the-rising-tide",
+   "notes": "Not strictly a value contradiction: Game8's 76 is the base-game count. Dataset lists 76 base (isDlc=false) + 11 Rising Tide (isDlc=true)."
+  },
+  {
+   "topic": "Number of Rising Tide side quests (10 vs 11)",
+   "game8Says": "(Game8 does not give a Mysidia side quest count)",
+   "otherSourceSays": "TrueTrophies: 'ten new side quests to beat (eleven if you own Echoes of the Fallen)'. RPG Site, Push Square and Tigore's Tips list 11 named Rising Tide side quests, the 11th being The Water of Life",
+   "otherSourceUrl": "https://www.truetrophies.com/news/final-fantasy-xvi-the-rising-tide-review",
+   "notes": "The difference is likely whether The Water of Life (unlocked after the other 10) counts; the trophy 'The End Can Wait' requires 10 Mysidian quests. Dataset includes all 11."
+  },
+  {
+   "topic": "Echoes of the Fallen — side quests",
+   "game8Says": "Game8's Echoes of the Fallen walkthrough lists no new side quests (only the 3 base-game prerequisites: Phoenix, Heal Thyself; Where There's a Will; Priceless)",
+   "otherSourceSays": "PowerPyx Echoes of the Fallen guide and Push Square describe the DLC as one new quest, no new side quests. TrueTrophies implies one extra side quest exists if you own Echoes of the Fallen ('eleven if you own Echoes of the Fallen')",
+   "otherSourceUrl": "https://www.truetrophies.com/news/final-fantasy-xvi-the-rising-tide-review",
+   "notes": "Unresolved minor discrepancy from a single source; dataset records 0 Echoes of the Fallen side quests."
+  },
+  {
+   "topic": "DLC 'marks' in The Rising Tide",
+   "game8Says": "Game8's hunt list = 32 marks, all in the four base regions; the Game8 map JSON has 0 Notorious Mark pins in its Mysidia area",
+   "otherSourceSays": "Fandom: The Rising Tide introduces unranked marks (Tonberry King, Thalaos) met during Mysidia side quests, with no bills; the Kairos Gate shows 8 additional S-rank 'marks' on its preview screens",
+   "otherSourceUrl": "https://finalfantasy.fandom.com/wiki/Notorious_mark",
+   "notes": "No conflict with the 32 hunt-board marks; DLC marks are not hunt-board hunts. Consistent with the map JSON (no Mysidia mark pins)."
+  },
+  {
+   "topic": "Side quest title — 'Pride Comes Before a Fall'",
+   "game8Says": "'Pride Comes Before a Fall'",
+   "otherSourceSays": "PowerPyx: 'Pride Comes Before the Fall'; Push Square and RPG Site: 'Pride Comes Before a Fall'",
+   "otherSourceUrl": "https://www.powerpyx.com/final-fantasy-16-xvi-all-hunt-board-quest-locations-notorious-marks/",
+   "notes": "Title variant only; dataset uses Game8's spelling (majority of sources agree)."
+  },
+  {
+   "topic": "The White-Winged Wonder — Ability Points (Game8 internal disagreement)",
+   "game8Says": "Quest page rewards: 'Ability Points: 0'; Game8's 'Side Quests with Useful Rewards' table: '600 Ability Points'",
+   "otherSourceSays": "RPG Site reward list: Ambrosia's Tack, Sharp Fang (60), Chocobo Travel — no Ability Points mentioned",
+   "otherSourceUrl": "https://www.rpgsite.net/feature/14424-final-fantasy-xvi-quest-guide-all-side-quests-how-to-complete-them-including-the-rising-tide",
+   "notes": "Dataset records 0 AP from the quest page; the 600 AP figure appears only in Game8's summary table."
+  }
+ ]
+}

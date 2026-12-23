@@ -1,0 +1,40 @@
+{
+  "name": "game-maps",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A companion atlas for Fire Emblem: Fortune's Weave, Final Fantasy Resonance and Final Fantasy XVI: Game8 maps, side-quest ledgers, a hunt board and a plain record of every guide disagreement.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "data": "node scripts/prepare-data.mjs",
+    "thumbs": "python3 scripts/make-thumbs.py",
+    "verify": "node scripts/verify-build.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/priestkos/game-maps.git"
+  },
+  "homepage": "https://priestkos.github.io/game-maps/",
+  "dependencies": {
+    "@fontsource/cinzel": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/plus-jakarta-sans": "^5.3.1",
+    "leaflet": "^1.9.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/leaflet": "^1.9.23",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5"
+  }
+}
