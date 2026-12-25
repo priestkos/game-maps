@@ -18,9 +18,16 @@ Secondary:
   * RPG Site https://www.rpgsite.net/guide/21387-...  (paralogues, 2026-09-17)
   * FE Wiki paralogue table + Serenes/RPG for reward and window cross-check
 
-Cached HTML is needed to re-run; all parsing is regex-only (no bs4 in this env).
+Cached HTML is needed to re-run; table/structure parsing is regex-based (no bs4); plain-text
+cells use html.parser for tag stripping.
 """
-import json, os, re, unicodedata, datetime
+import html
+import json
+import os
+import re
+import unicodedata
+import datetime
+from html.parser import HTMLParser
 
 SCRATCH = "/opt/data/profiles/researcher/cache/scratch"
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -30,22 +37,83 @@ AS_OF = "2026-12-23"
 
 # --------------------------------------------------------------------------- utils
 
+_ENTITY_REPLACEMENTS = (
+    ("&nbsp;", " "),
+    ("&amp;", "&"),
+    ("&#39;", "'"),
+    ("&quot;", '"'),
+    ("&gt;", ">"),
+    ("&lt;", "<"),
+    ("&#8217;", "'"),
+    ("&#8211;", "-"),
+    ("&#8212;", "-"),
+    ("&#8220;", '"'),
+    ("&#8221;", '"'),
+)
+
+
+class _StripTagsParser(HTMLParser):
+    """Extract plain text from HTML fragments (case-insensitive tags, no regex tag filters)."""
+
+    _BLOCK_END = frozenset({"p", "div", "tr", "li"})
+    _SKIP_ROOT = frozenset({"script", "style", "svg"})
+
+    def __init__(self):
+        super().__init__(convert_charrefs=False)
+        self._parts = []
+        self._skip_depth = 0
+
+    def handle_starttag(self, tag, attrs):
+        if self._skip_depth:
+            return
+        tag_l = tag.lower()
+        if tag_l in self._SKIP_ROOT:
+            self._skip_depth += 1
+        elif tag_l == "br":
+            self._parts.append("\n")
+
+    def handle_startendtag(self, tag, attrs):
+        if self._skip_depth:
+            return
+        if tag.lower() == "br":
+            self._parts.append("\n")
+
+    def handle_endtag(self, tag):
+        tag_l = tag.lower()
+        if tag_l in self._SKIP_ROOT:
+            if self._skip_depth:
+                self._skip_depth -= 1
+            return
+        if self._skip_depth:
+            return
+        if tag_l in self._BLOCK_END:
+            self._parts.append("\n")
+        elif tag_l in ("td", "th"):
+            self._parts.append("\t")
+
+    def handle_data(self, data):
+        if not self._skip_depth:
+            self._parts.append(data)
+
+    def handle_entityref(self, name):
+        if not self._skip_depth:
+            self._parts.append(f"&{name};")
+
+    def handle_charref(self, name):
+        if not self._skip_depth:
+            self._parts.append(f"&#{name};")
+
 
 def strip_tags(x):
-    x = re.sub(r"<script.*?</script>", "", x, flags=re.S)
-    x = re.sub(r"<style.*?</style>", "", x, flags=re.S)
-    x = re.sub(r"<svg.*?</svg>", "", x, flags=re.S)
-    x = re.sub(r"<br\s*/?>", "\n", x)
-    x = re.sub(r"</(p|div|tr|li)>", "\n", x)
-    x = re.sub(r"</t[dh]>", "\t", x)
-    x = re.sub(r"<[^>]+>", "", x)
-    for a, b in [("&nbsp;", " "), ("&amp;", "&"), ("&#39;", "'"), ("&quot;", '"'),
-                 ("&gt;", ">"), ("&lt;", "<"), ("&#8217;", "'"), ("&#8211;", "-"),
-                 ("&#8212;", "-"), ("&#8220;", '"'), ("&#8221;", '"')]:
-        x = x.replace(a, b)
-    x = re.sub(r"[ \t]+", " ", x)
-    x = re.sub(r"\n\s*\n+", "\n", x)
-    return x.strip()
+    parser = _StripTagsParser()
+    parser.feed(x)
+    parser.close()
+    out = "".join(parser._parts)
+    for a, b in _ENTITY_REPLACEMENTS:
+        out = out.replace(a, b)
+    out = re.sub(r"[ \t]+", " ", out)
+    out = re.sub(r"\n\s*\n+", "\n", out)
+    return out.strip()
 
 
 def slug(s):
@@ -177,7 +245,7 @@ def parse_perform_page():
 # --------------------------------------------------------------------------- Fire Emblem Wiki rows
 def parse_fewiki():
     h = open(f"{SCRATCH}/sec_fwiki_quests.html", encoding="utf-8", errors="replace").read()
-    heads = [(m.start(), re.sub(r"<[^>]+>", "", m.group(1)).strip())
+    heads = [(m.start(), strip_tags(m.group(1)))
              for m in re.finditer(r"<h3[^>]*>(.*?)</h3>", h, re.S)]
     rows = []
     for m in re.finditer(r"<table.*?</table>", h, re.S):
