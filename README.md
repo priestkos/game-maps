@@ -8,7 +8,14 @@ Interactive Game8 maps, side-quest ledgers and a hunt board for three RPGs, buil
 
 **Live site:** <https://priestkos.github.io/game-maps/>
 
-Everything you tick is stored in this browser's `localStorage` under `game-maps:progress:v1`. Export and import it as JSON from the **Progress** button in the header. Nothing is sent anywhere.
+## Save or restore progress
+
+Open **Progress → Export progress** to download a JSON backup. Your marks stay in this browser, under `game-maps:progress:v1` in `localStorage`. They do not sync across devices.
+
+- **Import file** shows the current and incoming totals before you decide. Confirming replaces all three games. Missing lists clear their marks, and an empty backup clears everything. Export first if you might want to go back.
+- Version 1 exports and older lists such as `{"ff16":{"hunts":["1"]}}` work. Each list must contain IDs as strings. A malformed list stops the whole import. Loading or importing either half of a linked FFXVI hunt restores both the hunt and its pin.
+- Tabs share changes using Web Locks and storage events. If another tab changes progress while you review a reset or import, check the updated list and try again. A reset or import also blocks pending edits from the old list.
+- **If you see a save warning, export before leaving.** If storage is blocked, full or unreadable, or Web Locks are unavailable, new marks stay in that tab only. The atlas won’t replace the list with a reset or import in that mode.
 
 ---
 
@@ -88,19 +95,21 @@ src/
   context/             ProgressContext (localStorage, export/import/reset, pin-hunt sync)
   lib/                 map constants, palette, progress serialization
   data/manifest.json   landing manifest (generated)
+  data/huntPins.json   FFXVI hunt IDs and matching pins (generated)
 .github/workflows/deploy.yml
 ```
 
 ## Commands
 
 ```bash
+node --test --test-isolation=none tests/*.test.mjs  # Node 26, no install needed
 npm install
 npm run dev        # Vite dev server at http://localhost:5173/game-maps/
 npm run build      # tsc --noEmit && vite build
 npm run preview    # serve dist/ at http://localhost:4173/game-maps/
 npm run typecheck  # tsc --noEmit
 npm run verify     # checks the built dist/ (run after build)
-npm run data       # regenerate public/data + manifest from raw-data/ and research/
+npm run data       # regenerate public/data, manifest and hunt pins from raw-data/ and research/
 npm run thumbs     # regenerate public/maps/thumbs WebP previews (needs Python + Pillow)
 ```
 
