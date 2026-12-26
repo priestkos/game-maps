@@ -221,6 +221,22 @@
   opacity: 0.55;
 }
 
+.dagda-point {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border: 2px solid #211914;
+  box-shadow: 0 0 0 1px #fff2cf, 0 1px 4px #000b;
+  color: #201911;
+  line-height: 1;
+}
+.point-town, .point-base { border-radius: 50%; }
+.point-region { rotate: 45deg; }
+.point-sea { background: #7fc6e3 !important; }
+.dagda-marker:is(.chosen,:hover,:focus-visible) .dagda-point { outline: 3px solid white; scale: 1.2; }
+.atlas-pin img { object-fit: contain; }
+
 /* Pin markers */
 .atlas-pin-wrap {
   background: transparent;

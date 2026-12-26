@@ -7,6 +7,7 @@ export interface Area {
 }
 
 export interface Pin {
+  facts?: { label: string; value: string }[];
   id: string;
   title: string;
   description: string;

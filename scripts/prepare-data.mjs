@@ -16,6 +16,7 @@
  * Run: npm run data   (node scripts/prepare-data.mjs)
  */
 import fs from 'node:fs';
+import { addDagdaReferences } from './dagda.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -286,6 +287,7 @@ function prepareFefw(imageMap) {
     })),
   ];
 
+  addDagdaReferences(pins, sources);
   return {
     game: 'fefw',
     title: "Fire Emblem: Fortune's Weave",

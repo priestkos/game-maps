@@ -22,10 +22,15 @@ import {
 import { ContradictionPolicy, ContradictionsList, DefectsList } from '../components/Contradictions';
 import { ArrowUpRightIcon, ChevronDownIcon } from '../components/icons';
 
+import { DagdaArchive, DagdaAtlas } from '../components/Dagda';
+import dagda from '../data/dagda.json';
+import { mapImageUrl } from '../lib/map';
+
+const categories = new Map(Object.entries(dagda.classes));
 const manifest = manifestJson as Manifest;
 const summary = manifest.games.find((g) => g.id === 'fefw') as GameSummary;
 const ALL_ROUTES = ['Cai', 'Dietrich', 'Theodora', 'Leda'];
-const TABS = ['map', 'requests', 'contradictions'];
+const TABS = ['map', 'atlas', 'archive', 'requests', 'contradictions'];
 
 const TYPE_COLORS: Record<string, string> = {
   Subquest: '#D4AF6A',
@@ -518,6 +523,7 @@ function ContradictionsPanel({ data }: { data: FefwData }) {
 function MapPanel({ data }: { data: FefwData }) {
   const { state, isPinDone, togglePin } = useProgress();
   const [activeAreaId, setActiveAreaId] = useState(data.areas[0]?.id ?? 'cai');
+  const [explorer, setExplorer] = useState(false);
   const [pinSearch, setPinSearch] = useState('');
   const [enabledCats, setEnabledCats] = useState<Set<string> | null>(null);
   const [hideFound, setHideFound] = useState(false);
@@ -542,7 +548,7 @@ function MapPanel({ data }: { data: FefwData }) {
     return areaPins.filter((pin) => {
       if (enabledCats !== null && !enabledCats.has(pin.classification)) return false;
       if (q) {
-        const haystack = `${pin.title} ${pin.description} ${pin.classification} ${pin.region ?? ''}`.toLowerCase();
+        const haystack = `${pin.title} ${pin.description} ${pin.classification} ${pin.region ?? ''} ${pin.facts?.map(f => `${f.label} ${f.value}`).join(' ') ?? ''}`.toLowerCase();
         if (!haystack.includes(q)) return false;
       }
       if (hiddenPins && hiddenPins.has(pin.id)) return false;
@@ -629,11 +635,15 @@ function MapPanel({ data }: { data: FefwData }) {
 
       <div className="grid lg:grid-cols-[minmax(0,1fr)_400px] xl:grid-cols-[minmax(0,1fr)_430px]">
         <div className="relative h-[54vh] min-h-[360px] border-b border-line lg:sticky lg:top-14 lg:h-[calc(100vh-56px)] lg:border-b-0">
+          <label className="absolute right-3 top-3 z-10 flex cursor-pointer items-center gap-2 rounded border border-line bg-obsidian/95 px-3 py-2 text-xs text-ivory">
+            <input type="checkbox" checked={explorer} onChange={e => { setFocus(null); setExplorer(e.target.checked); }} /> Game8 Explorer
+          </label>
           <MapCanvas
             game="fefw"
             image={area.image}
             areaTitle={area.title}
             pins={filteredPins}
+            markerIcons={explorer ? categories : undefined}
             doneIds={state.fefw.pins}
             onTogglePin={(pin: Pin) => togglePin('fefw', pin.id)}
             focus={focus}
@@ -641,7 +651,8 @@ function MapPanel({ data }: { data: FefwData }) {
         </div>
 
         <aside className="flex flex-col border-line bg-panel lg:sticky lg:top-14 lg:h-[calc(100vh-56px)] lg:border-l">
-          <div className="shrink-0 border-b border-line p-4 lg:p-5">
+          <div className="shrink-0 border-b border-line p-4 lg:p-5 lg:max-h-[68vh] lg:overflow-auto">
+            {explorer && <p className="kicker mb-2">{dagda.routes.find(r => r.id === area.title)?.note}</p>}
             <div className="flex items-baseline justify-between gap-3">
               <h2 className="text-[17px] font-semibold leading-tight text-ivory">{area.title} pins</h2>
               <span className="font-mono text-[11.5px] text-faint tabular">
@@ -672,6 +683,9 @@ function MapPanel({ data }: { data: FefwData }) {
             </div>
 
             <div className="mt-1.5">
+                {explorer && <div className="flex flex-wrap gap-2 text-xs text-brasslight">
+                  {dagda.groups.map(group => <button key={group.id} title={group.hint} onClick={() => setEnabledCats(new Set(areaCats.filter(cat => categories.get(cat)?.group === group.id)))}>{group.name}</button>)}
+                </div>}
               {groupedCats.map((group) => (
                 <div key={group.title} className="mt-2.5">
                   <p className="text-[11.5px] text-faint">{group.title}</p>
@@ -688,6 +702,7 @@ function MapPanel({ data }: { data: FefwData }) {
                           style={{ backgroundColor: categoryColor('fefw', cat) }}
                           aria-hidden="true"
                         />
+                        {explorer && <img alt="" width="18" height="18" src={mapImageUrl(`dagda/${categories.get(cat)?.icon}`)} />}
                         {cat}
                       </ChipButton>
                     ))}
@@ -800,11 +815,15 @@ export function FefwPage() {
         onChange={setTab}
         tabs={[
           { id: 'map', label: 'Map and pins', count: data.pins.length },
+          { id: 'atlas', label: 'Atlas', count: dagda.places.length },
+          { id: 'archive', label: 'Image archive', count: dagda.plates.length },
           { id: 'requests', label: 'Requests', count: data.quests.length },
           { id: 'contradictions', label: 'Conflicts', count: data.contradictions.length },
         ]}
       />
       {tab === 'map' && <MapPanel data={data} />}
+      {tab === 'atlas' && <DagdaAtlas />}
+      {tab === 'archive' && <DagdaArchive />}
       {tab === 'requests' && <RequestsPanel data={data} />}
       {tab === 'contradictions' && <ContradictionsPanel data={data} />}
       {loading && (

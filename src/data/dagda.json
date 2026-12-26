@@ -1,0 +1,1819 @@
+{
+  "plates": [
+    {
+      "src": "official-painted.webp",
+      "alt": "Painted world map of Dagda",
+      "tag": "Official artwork",
+      "title": "Painted world map of Dagda",
+      "desc": "The full-colour world artwork. It shows the continent in one sweep, from Brigid and the Lir Sea to Mosa and the Danann Sea, with no interface in the way.",
+      "sourceName": "Fire Emblem Wiki",
+      "sourceUrl": "https://fireemblemwiki.org/wiki/File:FEFW_world_map.png"
+    },
+    {
+      "src": "game8-world.webp",
+      "alt": "Square Game8 world map of Dagda",
+      "tag": "Game8",
+      "title": "Game8 world map",
+      "desc": "The clean square map image behind Game8's interactive map. This atlas uses it as the base for the route explorer, with all five pin sets laid over it.",
+      "sourceName": "Game8 Interactive Map",
+      "sourceUrl": "https://game8.co/games/Fire-Emblem-Fortunes-Weave/archives/624208"
+    },
+    {
+      "src": "official-political.webp",
+      "alt": "Political map of Dagda in the Dagdan year 1449",
+      "tag": "Official plate",
+      "title": "Political map, Dagdan year 1449",
+      "desc": "A realm-by-realm plate. Arago is red in the north, the Empire gold at the centre, Brezarant blue in the west and Saramis green in the south.",
+      "sourceName": "Fire Emblem Wiki",
+      "sourceUrl": "https://fireemblemwiki.org/wiki/File:FEFW_world_map_colored.png"
+    },
+    {
+      "src": "official-ingame.webp",
+      "alt": "In-game world map of northern Dagda",
+      "tag": "In-game",
+      "title": "In-game map of northern Dagda",
+      "desc": "The world map as it appears in Fortune's Weave, with the land shown as terrain rather than parchment. Mountains, forests, roads and rivers are easy to trace.",
+      "sourceName": "Fire Emblem Wiki",
+      "sourceUrl": "https://fireemblemwiki.org/wiki/File:FEFW_world_map_in-game.png"
+    },
+    {
+      "src": "atlas-dagda.webp",
+      "alt": "Reference chart of Dagda with thirteen regions and surrounding lands",
+      "tag": "Reference chart",
+      "title": "Charted reference map",
+      "desc": "The labelled reference chart used by the Atlas tab. All 69 place pins sit on this image: 13 regions, 48 towns, the capital Dagsion, and the lands and seas beyond.",
+      "sourceName": "Itemaps",
+      "sourceUrl": "https://itemaps.com/maps/fire-emblem-fortunes-weave"
+    },
+    {
+      "src": "overworld-mosaic.webp",
+      "alt": "Overworld mosaic of Dagda stitched from in-game screenshots",
+      "tag": "Web community",
+      "title": "Overworld mosaic",
+      "desc": "A stitched overhead view of Dagda built from many in-game screenshots. It shows forests, roads, cliffs and coastlines in fine detail.",
+      "sourceName": "Fortune's Weave guide",
+      "sourceUrl": "https://fortunesweave.co.uk/map"
+    },
+    {
+      "src": "game8-interface.webp",
+      "alt": "Game8 interactive map interface with route selector and pin filters",
+      "tag": "Game8",
+      "title": "Game8 interactive map",
+      "desc": "The Game8 map interface with its route selector, category filters and hundreds of pins. The Explorer tab carries this pin data into a cleaner layout.",
+      "sourceName": "Game8 Interactive Map",
+      "sourceUrl": "https://game8.co/games/Fire-Emblem-Fortunes-Weave/archives/624208"
+    },
+    {
+      "src": "fandom-dagda.webp",
+      "alt": "Dagda and surrounding lands map from the Fire Emblem Fandom wiki",
+      "tag": "Fandom",
+      "title": "Dagda and surrounding lands",
+      "desc": "A painted reference map from the Fire Emblem Wiki community, covering the same thirteen regions and the lands beyond the Empire.",
+      "sourceName": "Fire Emblem Wiki (Fandom)",
+      "sourceUrl": "https://fireemblem.fandom.com/wiki/Dagda_(location)"
+    }
+  ],
+  "realms": [
+    {
+      "id": "arago",
+      "name": "Kingdom of Arago",
+      "color": "#c0575f",
+      "soft": "#f3c4c7"
+    },
+    {
+      "id": "empire",
+      "name": "Dagdan Empire",
+      "color": "#d6a13f",
+      "soft": "#f4dfae"
+    },
+    {
+      "id": "brezarant",
+      "name": "Kingdom of Brezarant",
+      "color": "#3d8bae",
+      "soft": "#b9dfef"
+    },
+    {
+      "id": "saramis",
+      "name": "Kingdom of Saramis",
+      "color": "#8d9f3e",
+      "soft": "#dce7ad"
+    },
+    {
+      "id": "beyond",
+      "name": "Beyond the Empire",
+      "color": "#9a8268",
+      "soft": "#e5d6c4"
+    }
+  ],
+  "places": [
+    {
+      "id": "solidus",
+      "name": "Solidus",
+      "cat": "region",
+      "kindGroup": "regions",
+      "label": "Region",
+      "xPct": 30.879,
+      "yPct": 22.275,
+      "summary": "Solidus holds Ortill, Cartodo, Lindrake, Zol, Brideaux.",
+      "facts": [
+        {
+          "label": "Towns",
+          "value": "Ortill, Cartodo, Lindrake, Zol, Brideaux"
+        }
+      ],
+      "region": "Solidus",
+      "epithet": "The northern highlands",
+      "description": "The northern reach of the Kingdom of Arago. Its roads run from the Lir Sea coast at Ortill and Cartodo down through Lindrake and Zol toward Thaleia.",
+      "towns": [
+        "Ortill",
+        "Cartodo",
+        "Lindrake",
+        "Zol",
+        "Brideaux"
+      ],
+      "realm": "arago",
+      "realmName": "Kingdom of Arago",
+      "color": "#c0575f"
+    },
+    {
+      "id": "thaleia",
+      "name": "Thaleia",
+      "cat": "region",
+      "kindGroup": "regions",
+      "label": "Region",
+      "xPct": 43.955,
+      "yPct": 27.878,
+      "summary": "Thaleia holds Cydonia, Aragona, Bellona, Grand Aragon, Caelus, Baphos.",
+      "facts": [
+        {
+          "label": "Towns",
+          "value": "Cydonia, Aragona, Bellona, Grand Aragon, Caelus, Baphos"
+        }
+      ],
+      "region": "Thaleia",
+      "epithet": "The Rose Crown",
+      "description": "The seat of Aragonese power. Grand Aragon anchors the region, Caelus hosts the yearly Festival of Roses, and the kingdom's elite squad takes its name from Arago.",
+      "towns": [
+        "Cydonia",
+        "Aragona",
+        "Bellona",
+        "Grand Aragon",
+        "Caelus",
+        "Baphos"
+      ],
+      "realm": "arago",
+      "realmName": "Kingdom of Arago",
+      "color": "#c0575f"
+    },
+    {
+      "id": "castalia",
+      "name": "Castalia",
+      "cat": "region",
+      "kindGroup": "regions",
+      "label": "Region",
+      "xPct": 65.466,
+      "yPct": 27.477,
+      "summary": "Castalia holds Eochaid, Laverna, Februus.",
+      "facts": [
+        {
+          "label": "Towns",
+          "value": "Eochaid, Laverna, Februus"
+        }
+      ],
+      "region": "Castalia",
+      "epithet": "The eastern march",
+      "description": "The Empire's northeastern march. Eochaid guards the road to the interior, while Laverna and Februus sit along the inlets of the Danann Sea.",
+      "towns": [
+        "Eochaid",
+        "Laverna",
+        "Februus"
+      ],
+      "realm": "empire",
+      "realmName": "Dagdan Empire",
+      "color": "#d6a13f"
+    },
+    {
+      "id": "nysiades",
+      "name": "Nysiades",
+      "cat": "region",
+      "kindGroup": "regions",
+      "label": "Region",
+      "xPct": 30.439,
+      "yPct": 37.77,
+      "summary": "Nysiades holds Fezzan, Bona Dea, Minae, Iskandariya.",
+      "facts": [
+        {
+          "label": "Towns",
+          "value": "Fezzan, Bona Dea, Minae, Iskandariya"
+        }
+      ],
+      "region": "Nysiades",
+      "epithet": "The western erg",
+      "description": "The great desert of western Dagda. Travel is slow on its shifting one-way paths, and the region opens toward Amalthea through Kayen Stronghold.",
+      "towns": [
+        "Fezzan",
+        "Bona Dea",
+        "Minae",
+        "Iskandariya"
+      ],
+      "realm": "empire",
+      "realmName": "Dagdan Empire",
+      "color": "#d6a13f"
+    },
+    {
+      "id": "amalthea",
+      "name": "Amalthea",
+      "cat": "region",
+      "kindGroup": "regions",
+      "label": "Region",
+      "xPct": 51.428,
+      "yPct": 39.6,
+      "summary": "Amalthea holds Travia, Shirak, Elissa, Dagsion, Abundantia.",
+      "facts": [
+        {
+          "label": "Towns",
+          "value": "Travia, Shirak, Elissa, Dagsion, Abundantia"
+        }
+      ],
+      "region": "Amalthea",
+      "epithet": "The Imperial Heart",
+      "description": "The Imperial Heart, wrapped around Lake Baal. Dagsion, the capital, stands at its center; the Gate of the Gods and the road to every province begin here.",
+      "towns": [
+        "Travia",
+        "Shirak",
+        "Elissa",
+        "Dagsion",
+        "Abundantia"
+      ],
+      "realm": "empire",
+      "realmName": "Dagdan Empire",
+      "color": "#d6a13f"
+    },
+    {
+      "id": "idyia",
+      "name": "Idyia",
+      "cat": "region",
+      "kindGroup": "regions",
+      "label": "Region",
+      "xPct": 70.686,
+      "yPct": 39.417,
+      "summary": "Idyia holds Liber, Seginus, Urka.",
+      "facts": [
+        {
+          "label": "Towns",
+          "value": "Liber, Seginus, Urka"
+        }
+      ],
+      "region": "Idyia",
+      "epithet": "The eastern peninsula",
+      "description": "The eastern peninsula, where Liber, Seginus and Urka face the outer sea. Urka Posthouse links the east to the empire's center.",
+      "towns": [
+        "Liber",
+        "Seginus",
+        "Urka"
+      ],
+      "realm": "empire",
+      "realmName": "Dagdan Empire",
+      "color": "#d6a13f"
+    },
+    {
+      "id": "lambath",
+      "name": "Lambath",
+      "cat": "region",
+      "kindGroup": "regions",
+      "label": "Region",
+      "xPct": 28.901,
+      "yPct": 49.489,
+      "summary": "Lambath holds Maia, Suadela, Tira, Tellus.",
+      "facts": [
+        {
+          "label": "Towns",
+          "value": "Maia, Suadela, Tira, Tellus"
+        }
+      ],
+      "region": "Lambath",
+      "epithet": "The amber interior",
+      "description": "The amber interior between Nysiades and Melias. Maia, Suadela, Tira and Tellus sit on the old roads that cross the plains.",
+      "towns": [
+        "Maia",
+        "Suadela",
+        "Tira",
+        "Tellus"
+      ],
+      "realm": "empire",
+      "realmName": "Dagdan Empire",
+      "color": "#d6a13f"
+    },
+    {
+      "id": "pasithea",
+      "name": "Pasithea",
+      "cat": "region",
+      "kindGroup": "regions",
+      "label": "Region",
+      "xPct": 18.955,
+      "yPct": 56.377,
+      "summary": "Pasithea holds Palma, Breston, Ruado, Chiron.",
+      "facts": [
+        {
+          "label": "Towns",
+          "value": "Palma, Breston, Ruado, Chiron"
+        }
+      ],
+      "region": "Pasithea",
+      "epithet": "The western cape",
+      "description": "The western cape of the Kingdom of Brezarant. Palma, Breston, Ruado and Chiron look out over the open western sea.",
+      "towns": [
+        "Palma",
+        "Breston",
+        "Ruado",
+        "Chiron"
+      ],
+      "realm": "brezarant",
+      "realmName": "Kingdom of Brezarant",
+      "color": "#3d8bae"
+    },
+    {
+      "id": "elektra",
+      "name": "Elektra",
+      "cat": "region",
+      "kindGroup": "regions",
+      "label": "Region",
+      "xPct": 61.099,
+      "yPct": 49.785,
+      "summary": "Elektra holds Maybell, Martel, Feronia.",
+      "facts": [
+        {
+          "label": "Towns",
+          "value": "Maybell, Martel, Feronia"
+        }
+      ],
+      "region": "Elektra",
+      "epithet": "The southern shore",
+      "description": "The Empire's southeastern coast. Maybell and Martel line the inner roads, and Feronia Posthouse connects the region to central Dagda.",
+      "towns": [
+        "Maybell",
+        "Martel",
+        "Feronia"
+      ],
+      "realm": "empire",
+      "realmName": "Dagdan Empire",
+      "color": "#d6a13f"
+    },
+    {
+      "id": "melias",
+      "name": "Melias",
+      "cat": "region",
+      "kindGroup": "regions",
+      "label": "Region",
+      "xPct": 44.478,
+      "yPct": 58.903,
+      "summary": "Melias holds Olrance, Bragança, Geleres, Callisto.",
+      "facts": [
+        {
+          "label": "Towns",
+          "value": "Olrance, Bragança, Geleres, Callisto"
+        }
+      ],
+      "region": "Melias",
+      "epithet": "The green heartland",
+      "description": "The green heartland between the mountains and the Danann Sea. Olrance, Bragança, Geleres and Callisto lie where the grasslands meet the southern forests.",
+      "towns": [
+        "Olrance",
+        "Bragança",
+        "Geleres",
+        "Callisto"
+      ],
+      "realm": "empire",
+      "realmName": "Dagdan Empire",
+      "color": "#d6a13f"
+    },
+    {
+      "id": "braxithea",
+      "name": "Braxithea",
+      "cat": "region",
+      "kindGroup": "regions",
+      "label": "Region",
+      "xPct": 32.966,
+      "yPct": 67.038,
+      "summary": "Braxithea holds Withrell, Luminaria, Medma.",
+      "facts": [
+        {
+          "label": "Towns",
+          "value": "Withrell, Luminaria, Medma"
+        }
+      ],
+      "region": "Braxithea",
+      "epithet": "The upland shield",
+      "description": "The upland shield of Brezarant. Withrell and Medma guard the western passes, while Luminaria lights the road south.",
+      "towns": [
+        "Withrell",
+        "Luminaria",
+        "Medma"
+      ],
+      "realm": "brezarant",
+      "realmName": "Kingdom of Brezarant",
+      "color": "#3d8bae"
+    },
+    {
+      "id": "saveilon",
+      "name": "Saveilon",
+      "cat": "region",
+      "kindGroup": "regions",
+      "label": "Region",
+      "xPct": 43.296,
+      "yPct": 76.891,
+      "summary": "Saveilon holds Astraea, Cybele, Saronica, Salacia.",
+      "facts": [
+        {
+          "label": "Towns",
+          "value": "Astraea, Cybele, Saronica, Salacia"
+        }
+      ],
+      "region": "Saveilon",
+      "epithet": "The southern crown",
+      "description": "The southern crown of Saramis. Astraea and Cybele lead to Saronica and port-bound Salacia; Queen Theodora's seat lies at Megaira.",
+      "towns": [
+        "Astraea",
+        "Cybele",
+        "Saronica",
+        "Salacia"
+      ],
+      "realm": "saramis",
+      "realmName": "Kingdom of Saramis",
+      "color": "#8d9f3e"
+    },
+    {
+      "id": "ogmios",
+      "name": "Ogmios",
+      "cat": "region",
+      "kindGroup": "regions",
+      "label": "Region",
+      "xPct": 58.406,
+      "yPct": 84.766,
+      "summary": "Ogmios holds Venilia.",
+      "facts": [
+        {
+          "label": "Towns",
+          "value": "Venilia"
+        }
+      ],
+      "region": "Ogmios",
+      "epithet": "The last peninsula",
+      "description": "The far southeastern arm of Saramis, where Venilia looks toward the Danann Sea.",
+      "towns": [
+        "Venilia"
+      ],
+      "realm": "saramis",
+      "realmName": "Kingdom of Saramis",
+      "color": "#8d9f3e"
+    },
+    {
+      "id": "brigid",
+      "name": "Brigid",
+      "cat": "land",
+      "kindGroup": "beyond",
+      "label": "Land",
+      "xPct": 29.341,
+      "yPct": 6.377,
+      "summary": "Brigid stands on the north coast of the Lir Sea.",
+      "facts": [
+        {
+          "label": "Place",
+          "value": "the north coast of the Lir Sea"
+        }
+      ],
+      "region": null,
+      "description": "Brigid stands on the north coast of the Lir Sea.",
+      "realm": "beyond",
+      "realmName": "Beyond the Empire",
+      "color": "#9a8268"
+    },
+    {
+      "id": "mortis",
+      "name": "Mortis",
+      "cat": "land",
+      "kindGroup": "beyond",
+      "label": "Land",
+      "xPct": 74.395,
+      "yPct": 7.038,
+      "summary": "Mortis stands on the northeast coast of the Lir Sea.",
+      "facts": [
+        {
+          "label": "Place",
+          "value": "the northeast coast of the Lir Sea"
+        }
+      ],
+      "region": null,
+      "description": "Mortis stands on the northeast coast of the Lir Sea.",
+      "realm": "beyond",
+      "realmName": "Beyond the Empire",
+      "color": "#9a8268"
+    },
+    {
+      "id": "banbha",
+      "name": "Banbha",
+      "cat": "land",
+      "kindGroup": "beyond",
+      "label": "Land",
+      "xPct": 90.386,
+      "yPct": 34.948,
+      "summary": "Banbha stands on the coast east of Idyia.",
+      "facts": [
+        {
+          "label": "Place",
+          "value": "the coast east of Idyia"
+        }
+      ],
+      "region": null,
+      "description": "Banbha stands on the coast east of Idyia.",
+      "realm": "beyond",
+      "realmName": "Beyond the Empire",
+      "color": "#9a8268"
+    },
+    {
+      "id": "mosa",
+      "name": "Mosa",
+      "cat": "land",
+      "kindGroup": "beyond",
+      "label": "Land",
+      "xPct": 74.121,
+      "yPct": 92.311,
+      "summary": "Mosa stands on the shore south of the Danann Sea.",
+      "facts": [
+        {
+          "label": "Place",
+          "value": "the shore south of the Danann Sea"
+        }
+      ],
+      "region": null,
+      "description": "Mosa stands on the shore south of the Danann Sea.",
+      "realm": "beyond",
+      "realmName": "Beyond the Empire",
+      "color": "#9a8268"
+    },
+    {
+      "id": "lir-sea",
+      "name": "Lir Sea",
+      "cat": "sea",
+      "kindGroup": "beyond",
+      "label": "Sea",
+      "xPct": 52.087,
+      "yPct": 12.897,
+      "summary": "The Lir Sea lies north of Solidus, Thaleia, and Castalia.",
+      "facts": [
+        {
+          "label": "Where",
+          "value": "North of Solidus, Thaleia, and Castalia"
+        }
+      ],
+      "region": null,
+      "description": "The Lir Sea lies north of Solidus, Thaleia, and Castalia.",
+      "realm": "beyond",
+      "realmName": "Beyond the Empire",
+      "color": "#9a8268"
+    },
+    {
+      "id": "danann-sea",
+      "name": "Danann Sea",
+      "cat": "sea",
+      "kindGroup": "beyond",
+      "label": "Sea",
+      "xPct": 65.386,
+      "yPct": 65.863,
+      "summary": "The Danann Sea lies south of Elektra, Idyia, and Melias.",
+      "facts": [
+        {
+          "label": "Where",
+          "value": "South of Elektra, Idyia, and Melias"
+        }
+      ],
+      "region": null,
+      "description": "The Danann Sea lies south of Elektra, Idyia, and Melias.",
+      "realm": "beyond",
+      "realmName": "Beyond the Empire",
+      "color": "#9a8268"
+    },
+    {
+      "id": "ortill",
+      "name": "Ortill",
+      "cat": "town",
+      "kindGroup": "towns",
+      "label": "Town",
+      "xPct": 28.462,
+      "yPct": 15.277,
+      "summary": "Ortill is a town in Solidus.",
+      "facts": [
+        {
+          "label": "Region",
+          "value": "Solidus"
+        }
+      ],
+      "region": "Solidus",
+      "description": "Ortill is a named settlement of the Kingdom of Arago.",
+      "realm": "arago",
+      "realmName": "Kingdom of Arago",
+      "color": "#c0575f"
+    },
+    {
+      "id": "cartodo",
+      "name": "Cartodo",
+      "cat": "town",
+      "kindGroup": "towns",
+      "label": "Town",
+      "xPct": 29.504,
+      "yPct": 19.271,
+      "summary": "Cartodo is a town in Solidus.",
+      "facts": [
+        {
+          "label": "Region",
+          "value": "Solidus"
+        }
+      ],
+      "region": "Solidus",
+      "description": "Cartodo is a town in Solidus.",
+      "realm": "arago",
+      "realmName": "Kingdom of Arago",
+      "color": "#c0575f"
+    },
+    {
+      "id": "lindrake",
+      "name": "Lindrake",
+      "cat": "town",
+      "kindGroup": "towns",
+      "label": "Town",
+      "xPct": 29.78,
+      "yPct": 26.706,
+      "summary": "Lindrake is a town in Solidus.",
+      "facts": [
+        {
+          "label": "Region",
+          "value": "Solidus"
+        }
+      ],
+      "region": "Solidus",
+      "description": "Lindrake is a town in Solidus.",
+      "realm": "arago",
+      "realmName": "Kingdom of Arago",
+      "color": "#c0575f"
+    },
+    {
+      "id": "zol",
+      "name": "Zol",
+      "cat": "town",
+      "kindGroup": "towns",
+      "label": "Town",
+      "xPct": 30.879,
+      "yPct": 31.175,
+      "summary": "Zol is a town in Solidus.",
+      "facts": [
+        {
+          "label": "Region",
+          "value": "Solidus"
+        }
+      ],
+      "region": "Solidus",
+      "description": "Zol is a town in Solidus.",
+      "realm": "arago",
+      "realmName": "Kingdom of Arago",
+      "color": "#c0575f"
+    },
+    {
+      "id": "brideaux",
+      "name": "Brideaux",
+      "cat": "town",
+      "kindGroup": "towns",
+      "label": "Town",
+      "xPct": 19.973,
+      "yPct": 29.639,
+      "summary": "Brideaux is a town in Solidus.",
+      "facts": [
+        {
+          "label": "Region",
+          "value": "Solidus"
+        }
+      ],
+      "region": "Solidus",
+      "description": "Brideaux is a town in Solidus.",
+      "realm": "arago",
+      "realmName": "Kingdom of Arago",
+      "color": "#c0575f"
+    },
+    {
+      "id": "cydonia",
+      "name": "Cydonia",
+      "cat": "town",
+      "kindGroup": "towns",
+      "label": "Town",
+      "xPct": 45.386,
+      "yPct": 20.443,
+      "summary": "Cydonia is a town in Thaleia.",
+      "facts": [
+        {
+          "label": "Region",
+          "value": "Thaleia"
+        }
+      ],
+      "region": "Thaleia",
+      "description": "Cydonia is one of the named settlements of the Kingdom of Arago.",
+      "realm": "arago",
+      "realmName": "Kingdom of Arago",
+      "color": "#c0575f"
+    },
+    {
+      "id": "aragona",
+      "name": "Aragona",
+      "cat": "town",
+      "kindGroup": "towns",
+      "label": "Town",
+      "xPct": 36.401,
+      "yPct": 24.473,
+      "summary": "Aragona is a posthouse in Thaleia.",
+      "facts": [
+        {
+          "label": "Region",
+          "value": "Thaleia"
+        },
+        {
+          "label": "Role",
+          "value": "Posthouse"
+        }
+      ],
+      "region": "Thaleia",
+      "description": "Aragona is a posthouse in Thaleia.",
+      "realm": "arago",
+      "realmName": "Kingdom of Arago",
+      "color": "#c0575f"
+    },
+    {
+      "id": "bellona",
+      "name": "Bellona",
+      "cat": "town",
+      "kindGroup": "towns",
+      "label": "Town",
+      "xPct": 43.076,
+      "yPct": 25.423,
+      "summary": "Bellona is a town in Thaleia.",
+      "facts": [
+        {
+          "label": "Region",
+          "value": "Thaleia"
+        }
+      ],
+      "region": "Thaleia",
+      "description": "Bellona is a town in Thaleia.",
+      "realm": "arago",
+      "realmName": "Kingdom of Arago",
+      "color": "#c0575f"
+    },
+    {
+      "id": "grand-aragon",
+      "name": "Grand Aragon",
+      "cat": "town",
+      "kindGroup": "towns",
+      "label": "Town",
+      "xPct": 38.516,
+      "yPct": 27.988,
+      "summary": "Grand Aragon is a settlement in Thaleia.",
+      "facts": [
+        {
+          "label": "Region",
+          "value": "Thaleia"
+        },
+        {
+          "label": "Role",
+          "value": "Settlement"
+        }
+      ],
+      "region": "Thaleia",
+      "description": "Grand Aragon is the seat of the Kingdom of Arago and one of the realm's chief settlements.",
+      "realm": "arago",
+      "realmName": "Kingdom of Arago",
+      "color": "#c0575f"
+    },
+    {
+      "id": "caelus",
+      "name": "Caelus",
+      "cat": "town",
+      "kindGroup": "towns",
+      "label": "Town",
+      "xPct": 49.121,
+      "yPct": 26.706,
+      "summary": "Caelus is a town in Thaleia.",
+      "facts": [
+        {
+          "label": "Region",
+          "value": "Thaleia"
+        }
+      ],
+      "region": "Thaleia",
+      "description": "Caelus holds the yearly Festival of Roses, whose winner is crowned Rose of Caelus.",
+      "realm": "arago",
+      "realmName": "Kingdom of Arago",
+      "color": "#c0575f"
+    },
+    {
+      "id": "baphos",
+      "name": "Baphos",
+      "cat": "town",
+      "kindGroup": "towns",
+      "label": "Town",
+      "xPct": 41.265,
+      "yPct": 33.008,
+      "summary": "Baphos is a town in Thaleia.",
+      "facts": [
+        {
+          "label": "Region",
+          "value": "Thaleia"
+        }
+      ],
+      "region": "Thaleia",
+      "description": "Baphos is one of the named settlements of the Kingdom of Arago.",
+      "realm": "arago",
+      "realmName": "Kingdom of Arago",
+      "color": "#c0575f"
+    },
+    {
+      "id": "eochaid",
+      "name": "Eochaid",
+      "cat": "town",
+      "kindGroup": "towns",
+      "label": "Town",
+      "xPct": 61.455,
+      "yPct": 24.473,
+      "summary": "Eochaid is a posthouse in Castalia.",
+      "facts": [
+        {
+          "label": "Region",
+          "value": "Castalia"
+        },
+        {
+          "label": "Role",
+          "value": "Posthouse"
+        }
+      ],
+      "region": "Castalia",
+      "description": "Eochaid is a posthouse in Castalia.",
+      "realm": "empire",
+      "realmName": "Dagdan Empire",
+      "color": "#d6a13f"
+    },
+    {
+      "id": "laverna",
+      "name": "Laverna",
+      "cat": "town",
+      "kindGroup": "towns",
+      "label": "Town",
+      "xPct": 71.125,
+      "yPct": 26.305,
+      "summary": "Laverna is a town in Castalia.",
+      "facts": [
+        {
+          "label": "Region",
+          "value": "Castalia"
+        }
+      ],
+      "region": "Castalia",
+      "description": "Laverna is a town in Castalia.",
+      "realm": "empire",
+      "realmName": "Dagdan Empire",
+      "color": "#d6a13f"
+    },
+    {
+      "id": "februus",
+      "name": "Februus",
+      "cat": "town",
+      "kindGroup": "towns",
+      "label": "Town",
+      "xPct": 64.094,
+      "yPct": 31.65,
+      "summary": "Februus is a town in Castalia.",
+      "facts": [
+        {
+          "label": "Region",
+          "value": "Castalia"
+        }
+      ],
+      "region": "Castalia",
+      "description": "Februus is a town in Castalia.",
+      "realm": "empire",
+      "realmName": "Dagdan Empire",
+      "color": "#d6a13f"
+    },
+    {
+      "id": "fezzan",
+      "name": "Fezzan",
+      "cat": "town",
+      "kindGroup": "towns",
+      "label": "Town",
+      "xPct": 15.962,
+      "yPct": 38.063,
+      "summary": "Fezzan is a town in Nysiades.",
+      "facts": [
+        {
+          "label": "Region",
+          "value": "Nysiades"
+        }
+      ],
+      "region": "Nysiades",
+      "description": "Fezzan is a town in Nysiades.",
+      "realm": "empire",
+      "realmName": "Dagdan Empire",
+      "color": "#d6a13f"
+    },
+    {
+      "id": "bona-dea",
+      "name": "Bona Dea",
+      "cat": "town",
+      "kindGroup": "towns",
+      "label": "Town",
+      "xPct": 31.565,
+      "yPct": 40.078,
+      "summary": "Bona Dea is a town in Nysiades.",
+      "facts": [
+        {
+          "label": "Region",
+          "value": "Nysiades"
+        }
+      ],
+      "region": "Nysiades",
+      "description": "Bona Dea is a town in Nysiades.",
+      "realm": "empire",
+      "realmName": "Dagdan Empire",
+      "color": "#d6a13f"
+    },
+    {
+      "id": "minae",
+      "name": "Minae",
+      "cat": "town",
+      "kindGroup": "towns",
+      "label": "Town",
+      "xPct": 16.621,
+      "yPct": 45.13,
+      "summary": "Minae is a town in Nysiades.",
+      "facts": [
+        {
+          "label": "Region",
+          "value": "Nysiades"
+        }
+      ],
+      "region": "Nysiades",
+      "description": "Minae is a town in Nysiades.",
+      "realm": "empire",
+      "realmName": "Dagdan Empire",
+      "color": "#d6a13f"
+    },
+    {
+      "id": "iskandariya",
+      "name": "Iskandariya",
+      "cat": "town",
+      "kindGroup": "towns",
+      "label": "Town",
+      "xPct": 45.496,
+      "yPct": 40.7,
+      "summary": "Iskandariya is a town in Nysiades.",
+      "facts": [
+        {
+          "label": "Region",
+          "value": "Nysiades"
+        }
+      ],
+      "region": "Nysiades",
+      "description": "Iskandariya is a town in Nysiades.",
+      "realm": "empire",
+      "realmName": "Dagdan Empire",
+      "color": "#d6a13f"
+    },
+    {
+      "id": "travia",
+      "name": "Travia",
+      "cat": "town",
+      "kindGroup": "towns",
+      "label": "Town",
+      "xPct": 54.204,
+      "yPct": 34.766,
+      "summary": "Travia is a town in Amalthea.",
+      "facts": [
+        {
+          "label": "Region",
+          "value": "Amalthea"
+        }
+      ],
+      "region": "Amalthea",
+      "description": "Travia is a town in Amalthea.",
+      "realm": "empire",
+      "realmName": "Dagdan Empire",
+      "color": "#d6a13f"
+    },
+    {
+      "id": "shirak",
+      "name": "Shirak",
+      "cat": "town",
+      "kindGroup": "towns",
+      "label": "Town",
+      "xPct": 58.076,
+      "yPct": 33.997,
+      "summary": "Shirak is a town in Amalthea.",
+      "facts": [
+        {
+          "label": "Region",
+          "value": "Amalthea"
+        }
+      ],
+      "region": "Amalthea",
+      "description": "Shirak is a town in Amalthea.",
+      "realm": "empire",
+      "realmName": "Dagdan Empire",
+      "color": "#d6a13f"
+    },
+    {
+      "id": "elissa",
+      "name": "Elissa",
+      "cat": "town",
+      "kindGroup": "towns",
+      "label": "Town",
+      "xPct": 58.132,
+      "yPct": 39.489,
+      "summary": "Elissa is a town in Amalthea.",
+      "facts": [
+        {
+          "label": "Region",
+          "value": "Amalthea"
+        }
+      ],
+      "region": "Amalthea",
+      "description": "Elissa is a town in Amalthea.",
+      "realm": "empire",
+      "realmName": "Dagdan Empire",
+      "color": "#d6a13f"
+    },
+    {
+      "id": "dagsion",
+      "name": "Dagsion",
+      "cat": "base",
+      "kindGroup": "towns",
+      "label": "Capital",
+      "xPct": 51.538,
+      "yPct": 43.447,
+      "summary": "Dagsion is the base in Amalthea.",
+      "facts": [
+        {
+          "label": "Region",
+          "value": "Amalthea"
+        },
+        {
+          "label": "Role",
+          "value": "Base"
+        }
+      ],
+      "region": "Amalthea",
+      "description": "Dagsion is the capital of the Dagdan Empire, a huge city built at the empire's founding around Lake Baal. It is the home base for every route.",
+      "realm": "empire",
+      "realmName": "Dagdan Empire",
+      "color": "#d6a13f"
+    },
+    {
+      "id": "abundantia",
+      "name": "Abundantia",
+      "cat": "town",
+      "kindGroup": "towns",
+      "label": "Town",
+      "xPct": 50.276,
+      "yPct": 46.745,
+      "summary": "Abundantia is a town in Amalthea.",
+      "facts": [
+        {
+          "label": "Region",
+          "value": "Amalthea"
+        }
+      ],
+      "region": "Amalthea",
+      "description": "Abundantia is a town in Amalthea.",
+      "realm": "empire",
+      "realmName": "Dagdan Empire",
+      "color": "#d6a13f"
+    },
+    {
+      "id": "liber",
+      "name": "Liber",
+      "cat": "town",
+      "kindGroup": "towns",
+      "label": "Town",
+      "xPct": 68.435,
+      "yPct": 37.074,
+      "summary": "Liber is a town in Idyia.",
+      "facts": [
+        {
+          "label": "Region",
+          "value": "Idyia"
+        }
+      ],
+      "region": "Idyia",
+      "description": "Liber is a town in Idyia.",
+      "realm": "empire",
+      "realmName": "Dagdan Empire",
+      "color": "#d6a13f"
+    },
+    {
+      "id": "seginus",
+      "name": "Seginus",
+      "cat": "town",
+      "kindGroup": "towns",
+      "label": "Town",
+      "xPct": 76.375,
+      "yPct": 38.245,
+      "summary": "Seginus is a town in Idyia.",
+      "facts": [
+        {
+          "label": "Region",
+          "value": "Idyia"
+        }
+      ],
+      "region": "Idyia",
+      "description": "Seginus is a town in Idyia.",
+      "realm": "empire",
+      "realmName": "Dagdan Empire",
+      "color": "#d6a13f"
+    },
+    {
+      "id": "urka",
+      "name": "Urka",
+      "cat": "town",
+      "kindGroup": "towns",
+      "label": "Town",
+      "xPct": 69.834,
+      "yPct": 43.265,
+      "summary": "Urka is a posthouse in Idyia.",
+      "facts": [
+        {
+          "label": "Region",
+          "value": "Idyia"
+        },
+        {
+          "label": "Role",
+          "value": "Posthouse"
+        }
+      ],
+      "region": "Idyia",
+      "description": "Urka is a posthouse in Idyia.",
+      "realm": "empire",
+      "realmName": "Dagdan Empire",
+      "color": "#d6a13f"
+    },
+    {
+      "id": "maia",
+      "name": "Maia",
+      "cat": "town",
+      "kindGroup": "towns",
+      "label": "Town",
+      "xPct": 26.016,
+      "yPct": 46.084,
+      "summary": "Maia is a town in Lambath.",
+      "facts": [
+        {
+          "label": "Region",
+          "value": "Lambath"
+        }
+      ],
+      "region": "Lambath",
+      "description": "Maia is a town in Lambath.",
+      "realm": "empire",
+      "realmName": "Dagdan Empire",
+      "color": "#d6a13f"
+    },
+    {
+      "id": "suadela",
+      "name": "Suadela",
+      "cat": "town",
+      "kindGroup": "towns",
+      "label": "Town",
+      "xPct": 22.939,
+      "yPct": 50.332,
+      "summary": "Suadela is a town in Lambath.",
+      "facts": [
+        {
+          "label": "Region",
+          "value": "Lambath"
+        }
+      ],
+      "region": "Lambath",
+      "description": "Suadela is a town in Lambath.",
+      "realm": "empire",
+      "realmName": "Dagdan Empire",
+      "color": "#d6a13f"
+    },
+    {
+      "id": "tira",
+      "name": "Tira",
+      "cat": "town",
+      "kindGroup": "towns",
+      "label": "Town",
+      "xPct": 36.675,
+      "yPct": 49.196,
+      "summary": "Tira is a town in Lambath.",
+      "facts": [
+        {
+          "label": "Region",
+          "value": "Lambath"
+        }
+      ],
+      "region": "Lambath",
+      "description": "Tira is a town in Lambath.",
+      "realm": "empire",
+      "realmName": "Dagdan Empire",
+      "color": "#d6a13f"
+    },
+    {
+      "id": "tellus",
+      "name": "Tellus",
+      "cat": "town",
+      "kindGroup": "towns",
+      "label": "Town",
+      "xPct": 30.083,
+      "yPct": 52.383,
+      "summary": "Tellus is a town in Lambath.",
+      "facts": [
+        {
+          "label": "Region",
+          "value": "Lambath"
+        }
+      ],
+      "region": "Lambath",
+      "description": "Tellus is a town in Lambath.",
+      "realm": "empire",
+      "realmName": "Dagdan Empire",
+      "color": "#d6a13f"
+    },
+    {
+      "id": "palma",
+      "name": "Palma",
+      "cat": "town",
+      "kindGroup": "towns",
+      "label": "Town",
+      "xPct": 17.417,
+      "yPct": 52.861,
+      "summary": "Palma is a town in Pasithea.",
+      "facts": [
+        {
+          "label": "Region",
+          "value": "Pasithea"
+        }
+      ],
+      "region": "Pasithea",
+      "description": "Palma is a town in Pasithea.",
+      "realm": "brezarant",
+      "realmName": "Kingdom of Brezarant",
+      "color": "#3d8bae"
+    },
+    {
+      "id": "breston",
+      "name": "Breston",
+      "cat": "town",
+      "kindGroup": "towns",
+      "label": "Town",
+      "xPct": 24.175,
+      "yPct": 55.609,
+      "summary": "Breston is a settlement in Pasithea.",
+      "facts": [
+        {
+          "label": "Region",
+          "value": "Pasithea"
+        },
+        {
+          "label": "Role",
+          "value": "Settlement"
+        }
+      ],
+      "region": "Pasithea",
+      "description": "Breston is a settlement in Pasithea.",
+      "realm": "brezarant",
+      "realmName": "Kingdom of Brezarant",
+      "color": "#3d8bae"
+    },
+    {
+      "id": "ruado",
+      "name": "Ruado",
+      "cat": "town",
+      "kindGroup": "towns",
+      "label": "Town",
+      "xPct": 14.89,
+      "yPct": 58.428,
+      "summary": "Ruado is a town in Pasithea.",
+      "facts": [
+        {
+          "label": "Region",
+          "value": "Pasithea"
+        }
+      ],
+      "region": "Pasithea",
+      "description": "Ruado is a town in Pasithea.",
+      "realm": "brezarant",
+      "realmName": "Kingdom of Brezarant",
+      "color": "#3d8bae"
+    },
+    {
+      "id": "chiron",
+      "name": "Chiron",
+      "cat": "town",
+      "kindGroup": "towns",
+      "label": "Town",
+      "xPct": 24.534,
+      "yPct": 58.867,
+      "summary": "Chiron is a town in Pasithea.",
+      "facts": [
+        {
+          "label": "Region",
+          "value": "Pasithea"
+        }
+      ],
+      "region": "Pasithea",
+      "description": "Chiron is a town in Pasithea.",
+      "realm": "brezarant",
+      "realmName": "Kingdom of Brezarant",
+      "color": "#3d8bae"
+    },
+    {
+      "id": "maybell",
+      "name": "Maybell",
+      "cat": "town",
+      "kindGroup": "towns",
+      "label": "Town",
+      "xPct": 56.951,
+      "yPct": 47.842,
+      "summary": "Maybell is a town in Elektra.",
+      "facts": [
+        {
+          "label": "Region",
+          "value": "Elektra"
+        }
+      ],
+      "region": "Elektra",
+      "description": "Maybell is a town in Elektra.",
+      "realm": "empire",
+      "realmName": "Dagdan Empire",
+      "color": "#d6a13f"
+    },
+    {
+      "id": "martel",
+      "name": "Martel",
+      "cat": "town",
+      "kindGroup": "towns",
+      "label": "Town",
+      "xPct": 64.065,
+      "yPct": 47.878,
+      "summary": "Martel is a town in Elektra.",
+      "facts": [
+        {
+          "label": "Region",
+          "value": "Elektra"
+        }
+      ],
+      "region": "Elektra",
+      "description": "Martel is a town in Elektra.",
+      "realm": "empire",
+      "realmName": "Dagdan Empire",
+      "color": "#d6a13f"
+    },
+    {
+      "id": "feronia",
+      "name": "Feronia",
+      "cat": "town",
+      "kindGroup": "towns",
+      "label": "Town",
+      "xPct": 57.693,
+      "yPct": 55.791,
+      "summary": "Feronia is a posthouse in Elektra.",
+      "facts": [
+        {
+          "label": "Region",
+          "value": "Elektra"
+        },
+        {
+          "label": "Role",
+          "value": "Posthouse"
+        }
+      ],
+      "region": "Elektra",
+      "description": "Feronia is a posthouse in Elektra.",
+      "realm": "empire",
+      "realmName": "Dagdan Empire",
+      "color": "#d6a13f"
+    },
+    {
+      "id": "olrance",
+      "name": "Olrance",
+      "cat": "town",
+      "kindGroup": "towns",
+      "label": "Town",
+      "xPct": 47.527,
+      "yPct": 54.144,
+      "summary": "Olrance is a town in Melias.",
+      "facts": [
+        {
+          "label": "Region",
+          "value": "Melias"
+        }
+      ],
+      "region": "Melias",
+      "description": "Olrance is a town in Melias.",
+      "realm": "empire",
+      "realmName": "Dagdan Empire",
+      "color": "#d6a13f"
+    },
+    {
+      "id": "bragana",
+      "name": "Bragança",
+      "cat": "town",
+      "kindGroup": "towns",
+      "label": "Town",
+      "xPct": 40.027,
+      "yPct": 57.145,
+      "summary": "Bragança is a town in Melias.",
+      "facts": [
+        {
+          "label": "Region",
+          "value": "Melias"
+        }
+      ],
+      "region": "Melias",
+      "description": "Bragança is a town in Melias.",
+      "realm": "empire",
+      "realmName": "Dagdan Empire",
+      "color": "#d6a13f"
+    },
+    {
+      "id": "geleres",
+      "name": "Geleres",
+      "cat": "town",
+      "kindGroup": "towns",
+      "label": "Town",
+      "xPct": 34.368,
+      "yPct": 59.235,
+      "summary": "Geleres is a town in Melias.",
+      "facts": [
+        {
+          "label": "Region",
+          "value": "Melias"
+        }
+      ],
+      "region": "Melias",
+      "description": "Geleres is a town in Melias.",
+      "realm": "empire",
+      "realmName": "Dagdan Empire",
+      "color": "#d6a13f"
+    },
+    {
+      "id": "callisto",
+      "name": "Callisto",
+      "cat": "town",
+      "kindGroup": "towns",
+      "label": "Town",
+      "xPct": 45.413,
+      "yPct": 65.169,
+      "summary": "Callisto is a posthouse in Melias.",
+      "facts": [
+        {
+          "label": "Region",
+          "value": "Melias"
+        },
+        {
+          "label": "Role",
+          "value": "Posthouse"
+        }
+      ],
+      "region": "Melias",
+      "description": "Callisto is a posthouse in Melias.",
+      "realm": "empire",
+      "realmName": "Dagdan Empire",
+      "color": "#d6a13f"
+    },
+    {
+      "id": "withrell",
+      "name": "Withrell",
+      "cat": "town",
+      "kindGroup": "towns",
+      "label": "Town",
+      "xPct": 31.318,
+      "yPct": 64.033,
+      "summary": "Withrell is a town in Braxithea.",
+      "facts": [
+        {
+          "label": "Region",
+          "value": "Braxithea"
+        }
+      ],
+      "region": "Braxithea",
+      "description": "Withrell is a town in Braxithea.",
+      "realm": "brezarant",
+      "realmName": "Kingdom of Brezarant",
+      "color": "#3d8bae"
+    },
+    {
+      "id": "luminaria",
+      "name": "Luminaria",
+      "cat": "town",
+      "kindGroup": "towns",
+      "label": "Town",
+      "xPct": 37.334,
+      "yPct": 68.649,
+      "summary": "Luminaria is a town in Braxithea.",
+      "facts": [
+        {
+          "label": "Region",
+          "value": "Braxithea"
+        }
+      ],
+      "region": "Braxithea",
+      "description": "Luminaria is a town in Braxithea.",
+      "realm": "brezarant",
+      "realmName": "Kingdom of Brezarant",
+      "color": "#3d8bae"
+    },
+    {
+      "id": "medma",
+      "name": "Medma",
+      "cat": "town",
+      "kindGroup": "towns",
+      "label": "Town",
+      "xPct": 28.955,
+      "yPct": 69.785,
+      "summary": "Medma is a town in Braxithea.",
+      "facts": [
+        {
+          "label": "Region",
+          "value": "Braxithea"
+        }
+      ],
+      "region": "Braxithea",
+      "description": "Medma is a town in Braxithea.",
+      "realm": "brezarant",
+      "realmName": "Kingdom of Brezarant",
+      "color": "#3d8bae"
+    },
+    {
+      "id": "astraea",
+      "name": "Astraea",
+      "cat": "town",
+      "kindGroup": "towns",
+      "label": "Town",
+      "xPct": 39.534,
+      "yPct": 74.215,
+      "summary": "Astraea is a town in Saveilon.",
+      "facts": [
+        {
+          "label": "Region",
+          "value": "Saveilon"
+        }
+      ],
+      "region": "Saveilon",
+      "description": "Astraea is a town in Saveilon.",
+      "realm": "saramis",
+      "realmName": "Kingdom of Saramis",
+      "color": "#8d9f3e"
+    },
+    {
+      "id": "cybele",
+      "name": "Cybele",
+      "cat": "town",
+      "kindGroup": "towns",
+      "label": "Town",
+      "xPct": 45.413,
+      "yPct": 74.583,
+      "summary": "Cybele is a town in Saveilon.",
+      "facts": [
+        {
+          "label": "Region",
+          "value": "Saveilon"
+        }
+      ],
+      "region": "Saveilon",
+      "description": "Cybele is a town in Saveilon.",
+      "realm": "saramis",
+      "realmName": "Kingdom of Saramis",
+      "color": "#8d9f3e"
+    },
+    {
+      "id": "saronica",
+      "name": "Saronica",
+      "cat": "town",
+      "kindGroup": "towns",
+      "label": "Town",
+      "xPct": 43.379,
+      "yPct": 81.175,
+      "summary": "Saronica is a town in Saveilon.",
+      "facts": [
+        {
+          "label": "Region",
+          "value": "Saveilon"
+        }
+      ],
+      "region": "Saveilon",
+      "description": "Saronica is a town in Saveilon.",
+      "realm": "saramis",
+      "realmName": "Kingdom of Saramis",
+      "color": "#8d9f3e"
+    },
+    {
+      "id": "salacia",
+      "name": "Salacia",
+      "cat": "town",
+      "kindGroup": "towns",
+      "label": "Town",
+      "xPct": 47.583,
+      "yPct": 84.912,
+      "summary": "Salacia is a porthouse in Saveilon.",
+      "facts": [
+        {
+          "label": "Region",
+          "value": "Saveilon"
+        },
+        {
+          "label": "Role",
+          "value": "Porthouse"
+        }
+      ],
+      "region": "Saveilon",
+      "description": "Salacia is a porthouse in Saveilon.",
+      "realm": "saramis",
+      "realmName": "Kingdom of Saramis",
+      "color": "#8d9f3e"
+    },
+    {
+      "id": "venilia",
+      "name": "Venilia",
+      "cat": "town",
+      "kindGroup": "towns",
+      "label": "Town",
+      "xPct": 58.489,
+      "yPct": 86.781,
+      "summary": "Venilia is a town in Ogmios.",
+      "facts": [
+        {
+          "label": "Region",
+          "value": "Ogmios"
+        }
+      ],
+      "region": "Ogmios",
+      "description": "Venilia is a town in Ogmios.",
+      "realm": "saramis",
+      "realmName": "Kingdom of Saramis",
+      "color": "#8d9f3e"
+    },
+    {
+      "id": "enbarr",
+      "name": "Enbarr",
+      "cat": "land",
+      "kindGroup": "beyond",
+      "label": "Land",
+      "xPct": 47.004,
+      "yPct": 6.048,
+      "summary": "Enbarr is an island in the Lir Sea.",
+      "facts": [
+        {
+          "label": "Place",
+          "value": "Island"
+        },
+        {
+          "label": "Sea",
+          "value": "Lir Sea"
+        }
+      ],
+      "region": null,
+      "description": "Enbarr is an island in the Lir Sea.",
+      "realm": "beyond",
+      "realmName": "Beyond the Empire",
+      "color": "#9a8268"
+    }
+  ],
+  "classes": {
+    "Base": {
+      "icon": "game8-base.png",
+      "group": "key",
+      "label": "Base"
+    },
+    "Settlement": {
+      "icon": "game8-settlement.png",
+      "group": "key",
+      "label": "Settlement"
+    },
+    "Temple": {
+      "icon": "game8-temple.png",
+      "group": "key",
+      "label": "Temple"
+    },
+    "Dungeon": {
+      "icon": "game8-dungeon.png",
+      "group": "key",
+      "label": "Dungeon"
+    },
+    "Posthouse": {
+      "icon": "game8-posthouse.png",
+      "group": "key",
+      "label": "Posthouse"
+    },
+    "Checkpoint": {
+      "icon": "game8-checkpoint.png",
+      "group": "key",
+      "label": "Checkpoint"
+    },
+    "Fortress": {
+      "icon": "game8-fortress.png",
+      "group": "key",
+      "label": "Fortress"
+    },
+    "Ornius": {
+      "icon": "game8-ornius.png",
+      "group": "discoveries",
+      "label": "Ornius"
+    },
+    "Horse": {
+      "icon": "game8-horse.png",
+      "group": "discoveries",
+      "label": "Horse"
+    },
+    "Pegasus": {
+      "icon": "game8-pegasus.png",
+      "group": "discoveries",
+      "label": "Pegasus"
+    },
+    "Bau": {
+      "icon": "game8-bau.png",
+      "group": "discoveries",
+      "label": "Bau"
+    },
+    "Feast": {
+      "icon": "game8-feast.png",
+      "group": "discoveries",
+      "label": "Feast spot"
+    },
+    "Empty Plot": {
+      "icon": "game8-empty-plot.png",
+      "group": "discoveries",
+      "label": "Empty plot"
+    },
+    "Vegetable": {
+      "icon": "game8-vegetable.png",
+      "group": "gathering",
+      "label": "Vegetable"
+    },
+    "Fish": {
+      "icon": "game8-fish.png",
+      "group": "gathering",
+      "label": "Fish"
+    },
+    "Ore": {
+      "icon": "game8-ore.png",
+      "group": "gathering",
+      "label": "Ore"
+    },
+    "Loot": {
+      "icon": "game8-loot.png",
+      "group": "gathering",
+      "label": "Loot"
+    }
+  },
+  "groups": [
+    {
+      "id": "key",
+      "name": "Key places",
+      "hint": "Towns, temples, dungeons and forts"
+    },
+    {
+      "id": "discoveries",
+      "name": "Discoveries",
+      "hint": "Mounts, feasts and empty plots"
+    },
+    {
+      "id": "gathering",
+      "name": "Gathering",
+      "hint": "Foraging, fishing, ore and loot"
+    }
+  ],
+  "routes": [
+    {
+      "id": "Cai",
+      "name": "Cai",
+      "note": "Part I · Cai's path"
+    },
+    {
+      "id": "Dietrich",
+      "name": "Dietrich",
+      "note": "Part I · Dietrich's path"
+    },
+    {
+      "id": "Theodora",
+      "name": "Theodora",
+      "note": "Part I · Theodora's path"
+    },
+    {
+      "id": "Leda",
+      "name": "Leda",
+      "note": "Part I · Leda's path"
+    },
+    {
+      "id": "Part 3",
+      "name": "Part III",
+      "note": "Salvation · shared endgame"
+    }
+  ],
+  "reference": "https://dagda-map-nto76w-preview.freebuff.site/#atlas"
+}

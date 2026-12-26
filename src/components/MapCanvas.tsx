@@ -14,6 +14,7 @@ interface MapCanvasProps {
   image: string;
   areaTitle: string;
   pins: Pin[];
+  markerIcons?: ReadonlyMap<string, { icon: string }>;
   doneIds: Set<string>;
   onTogglePin: (pin: Pin) => void;
   focus: MapFocus | null;
@@ -35,6 +36,7 @@ export function MapCanvas({
   image,
   areaTitle,
   pins,
+  markerIcons,
   doneIds,
   onTogglePin,
   focus,
@@ -96,6 +98,15 @@ export function MapCanvas({
       desc.className = 'popup-desc';
       desc.textContent = pin.description;
       root.appendChild(desc);
+    }
+
+    for (const fact of pin.facts ?? []) {
+      const row = document.createElement('p');
+      row.className = 'popup-desc';
+      const label = document.createElement('strong');
+      label.textContent = `${fact.label}: `;
+      row.append(label, fact.value);
+      root.appendChild(row);
     }
 
     const coords = document.createElement('p');
@@ -255,12 +266,25 @@ export function MapCanvas({
     for (const pin of pins) {
       const done = doneRef.current.has(pin.id);
       const colour = categoryColor(game, pin.classification);
+      const icon = markerIcons?.get(pin.classification)?.icon;
+      const size = icon ? 22 : game === 'fefw' ? 14 : 11;
+      const point = document.createElement('span');
+      point.className = `atlas-pin${done ? ' is-done' : ''}`;
+      point.style.backgroundColor = colour;
+      point.style.width = point.style.height = `${size}px`;
+      if (icon) {
+        const img = document.createElement('img');
+        img.src = mapImageUrl(`dagda/${icon}`);
+        img.alt = '';
+        img.style.width = img.style.height = '100%';
+        point.appendChild(img);
+      }
       const marker = L.marker([pin.lat, pin.lng], {
         icon: L.divIcon({
           className: 'atlas-pin-wrap',
-          html: `<span class="atlas-pin${done ? ' is-done' : ''}" style="background:${colour}"></span>`,
-          iconSize: [11, 11],
-          iconAnchor: [5.5, 5.5],
+          html: point,
+          iconSize: [size, size],
+          iconAnchor: [size / 2, size / 2],
           popupAnchor: [0, -8],
         }),
         keyboard: true,
@@ -288,7 +312,7 @@ export function MapCanvas({
     }
     // buildPopup reads refs, so only the pin list, game and colour function matter here.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pins, game]);
+  }, [pins, game, markerIcons]);
 
   // Reflect check-off state on markers and on an open popup.
   useEffect(() => {
