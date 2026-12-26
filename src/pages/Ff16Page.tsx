@@ -9,6 +9,7 @@ import { formatNumber } from '../lib/map';
 import { GamePageHeader, GameTabs } from '../components/GameHeader';
 import { MapCanvas, type MapFocus } from '../components/MapCanvas';
 import {
+  Checkbox,
   ChipButton,
   DataError,
   DataLoading,
@@ -69,6 +70,9 @@ function MapPanel({
     [areaCounts],
   );
 
+  // Only depend on the progress set while hiding found pins, so ticking a pin
+  // does not rebuild the marker layer and close its open popup.
+  const hiddenPins = hideFound ? state.ff16.pins : null;
   const filteredPins = useMemo(() => {
     const q = pinSearch.trim().toLowerCase();
     return areaPins.filter((pin) => {
@@ -77,10 +81,10 @@ function MapPanel({
         const haystack = `${pin.title} ${pin.description} ${pin.classification} ${pin.rank ?? ''}`.toLowerCase();
         if (!haystack.includes(q)) return false;
       }
-      if (hideFound && state.ff16.pins.has(pin.id)) return false;
+      if (hiddenPins && hiddenPins.has(pin.id)) return false;
       return true;
     });
-  }, [areaPins, enabledCats, pinSearch, hideFound, state.ff16.pins]);
+  }, [areaPins, enabledCats, pinSearch, hiddenPins]);
 
   const doneInArea = useMemo(() => areaPins.filter((pin) => state.ff16.pins.has(pin.id)).length, [areaPins, state.ff16.pins]);
 
@@ -117,11 +121,8 @@ function MapPanel({
   return (
     <div id="panel-map" role="tabpanel" aria-labelledby="tab-map">
       <div className="border-b border-line bg-panel/40">
-        <div className="mx-auto flex max-w-[1600px] items-center gap-4 px-4 py-2.5 sm:px-6 lg:px-10">
-          <span className="hidden shrink-0 font-mono text-[10.5px] uppercase tracking-[0.14em] text-faint sm:inline">
-            Region
-          </span>
-          <div className="no-scrollbar flex items-center gap-1 overflow-x-auto">
+        <div className="mx-auto flex max-w-[1600px] items-center gap-4 px-4 py-1.5 sm:px-6 lg:px-10">
+          <div className="flex flex-wrap items-center gap-x-1">
             {data.areas.map((item) => {
               const count = data.pins.filter((pin) => pin.area === item.title).length;
               const selected = item.id === activeAreaId;
@@ -148,7 +149,7 @@ function MapPanel({
       </div>
 
       <div className="grid lg:grid-cols-[minmax(0,1fr)_400px] xl:grid-cols-[minmax(0,1fr)_430px]">
-        <div className="relative h-[54vh] min-h-[360px] border-b border-line lg:sticky lg:top-16 lg:h-[calc(100vh-64px)] lg:border-b-0">
+        <div className="relative h-[54vh] min-h-[360px] border-b border-line lg:sticky lg:top-14 lg:h-[calc(100vh-56px)] lg:border-b-0">
           <MapCanvas
             game="ff16"
             image={area.image}
@@ -161,11 +162,11 @@ function MapPanel({
           />
         </div>
 
-        <aside className="flex flex-col border-line bg-panel lg:sticky lg:top-16 lg:h-[calc(100vh-64px)] lg:border-l">
+        <aside className="flex flex-col border-line bg-panel lg:sticky lg:top-14 lg:h-[calc(100vh-56px)] lg:border-l">
           <div className="shrink-0 border-b border-line p-4 lg:p-5">
             <div className="flex items-baseline justify-between gap-3">
-              <h2 className="font-display text-[19px] leading-tight text-ivory">{area.title} pins</h2>
-              <span className="font-mono text-[11px] text-faint tabular">
+              <h2 className="text-[17px] font-semibold leading-tight text-ivory">{area.title} pins</h2>
+              <span className="font-mono text-[11.5px] text-faint tabular">
                 <span className="text-brasslight">{formatNumber(doneInArea)}</span> / {formatNumber(areaPins.length)} found
               </span>
             </div>
@@ -174,13 +175,13 @@ function MapPanel({
             <SearchField
               value={pinSearch}
               onChange={setPinSearch}
-              placeholder="Search chests, marks, landmarks…"
+              placeholder="Search chests, marks or landmarks"
               label="Search pins in this region"
               className="mt-4"
             />
 
             <div className="mt-4 flex items-center justify-between gap-3">
-              <p className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-faint">Pin types</p>
+              <p className="text-[12px] text-faint">Pin types</p>
               {enabledCats !== null && (
                 <button type="button" onClick={() => setEnabledCats(null)} className="text-[11px] text-brass transition-colors hover:text-brasslight">
                   Show all
@@ -202,7 +203,7 @@ function MapPanel({
             </div>
 
             <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-              <label className="flex cursor-pointer items-center gap-2 text-[12px] text-mist">
+              <label className="flex cursor-pointer items-center gap-2 text-[12.5px] text-mist">
                 <input type="checkbox" checked={hideFound} onChange={(event) => setHideFound(event.target.checked)} />
                 Hide pins already found
               </label>
@@ -217,7 +218,7 @@ function MapPanel({
               <div className="px-5 py-10 text-center">
                 <p className="text-[13px] text-ivory">No pins match these filters.</p>
                 <p className="mx-auto mt-1.5 max-w-[34ch] text-[12px] leading-relaxed text-mist">
-                  {area.title} holds {areaPins.length} pins in {areaCats.length} types.
+                  {area.title} has {areaPins.length} pins in {areaCats.length} types.
                 </p>
                 {filtersActive && (
                   <button type="button" onClick={resetPinFilters} className="btn btn-outline btn-sm mt-4">
@@ -231,12 +232,10 @@ function MapPanel({
                   const done = isPinDone('ff16', pin.id);
                   return (
                     <li key={pin.id} className="flex items-start gap-2.5 border-b border-line/70 px-4 py-2.5 lg:px-5">
-                      <input
-                        type="checkbox"
-                        className="mt-[3px]"
+                      <Checkbox
                         checked={done}
                         onChange={() => togglePin('ff16', pin.id, pin.huntId)}
-                        aria-label={`Mark ${pin.title} as ${done ? 'not found' : 'found'}`}
+                        label={`Mark ${pin.title} as ${done ? 'not found' : 'found'}`}
                       />
                       <button
                         type="button"
@@ -250,10 +249,10 @@ function MapPanel({
                           aria-hidden="true"
                         />
                         <span className="min-w-0 flex-1">
-                          <span className={`block truncate text-[13px] ${done ? 'text-faint line-through decoration-faint/50' : 'text-ivory/95'}`}>
+                          <span className={`block text-[13px] leading-snug ${done ? 'text-faint line-through decoration-faint/50' : 'text-ivory/95'}`}>
                             {pin.title}
                           </span>
-                          <span className="mt-0.5 block truncate text-[11.5px] text-faint">
+                          <span className="mt-0.5 block text-[11.5px] leading-snug text-faint">
                             {pin.classification}
                             {pin.rank ? ` · Rank ${pin.rank}` : ''}
                           </span>
@@ -280,17 +279,17 @@ function HuntDetails({ hunt }: { hunt: Hunt }) {
     <div className="border-t border-line/70 pb-5 pt-4">
       <div className="grid gap-x-10 gap-y-5 lg:grid-cols-3">
         <div className="lg:col-span-1">
-          <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-faint">Unlock condition</p>
-          <p className="mt-2 text-[13px] leading-relaxed text-ivory/95">{hunt.unlockCondition ?? '—'}</p>
+          <p className="text-[12px] font-semibold text-faint">Unlock condition</p>
+          <p className="mt-1.5 text-[13px] leading-relaxed text-ivory/95">{hunt.unlockCondition ?? '—'}</p>
           {hunt.nearestObelisk && (
             <p className="mt-3 text-[12px] text-mist">
-              <span className="text-faint">Nearest obelisk · </span>
+              <span className="text-faint">Nearest obelisk: </span>
               {hunt.nearestObelisk}
             </p>
           )}
         </div>
         <div>
-          <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-faint">Rewards</p>
+          <p className="text-[12px] font-semibold text-faint">Rewards</p>
           <dl className="mt-2 grid grid-cols-[70px_1fr] gap-x-3 gap-y-1.5 font-mono text-[11.5px] tabular">
             <dt className="text-mist">Gil</dt>
             <dd className="text-ivory/95">{formatNumber(rewards.gil)}</dd>
@@ -313,8 +312,8 @@ function HuntDetails({ hunt }: { hunt: Hunt }) {
           )}
         </div>
         <div>
-          <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-faint">Cross-checked against</p>
-          <p className="mt-2 text-[12.5px] text-mist">
+          <p className="text-[12px] font-semibold text-faint">Sources</p>
+          <p className="mt-1.5 text-[12.5px] text-mist">
             {hunt.sources.filter((source) => source !== 'game8').length > 0
               ? hunt.sources
                   .filter((source) => source !== 'game8')
@@ -410,18 +409,17 @@ function HuntBoard({
     <div id="panel-hunts" role="tabpanel" aria-labelledby="tab-hunts" className="mx-auto max-w-[1360px] px-4 py-10 sm:px-6 lg:px-10 lg:py-14">
       <div className="flex flex-col gap-6 border-b border-line pb-7 md:flex-row md:items-end md:justify-between">
         <div>
-          <p className="kicker">The hunt board</p>
-          <h2 className="mt-2.5 font-display text-[clamp(1.8rem,3vw,2.35rem)] leading-tight text-ivory">
-            Thirty-two Notorious Marks
+          <h2 className="text-[clamp(1.6rem,2.6vw,2rem)] font-semibold leading-tight tracking-[-0.02em] text-ivory">
+            32 Notorious Marks
           </h2>
-          <p className="mt-3 max-w-[68ch] text-[13.5px] leading-relaxed text-mist">
-            Every mark is tied to its real pin on the Valisthea map. Checking a mark here marks the map pin too, and
-            ticking the pin marks the hunt. Use Locate to jump straight to its region and open the pin.
+          <p className="mt-2.5 max-w-[72ch] text-[13.5px] leading-relaxed text-mist">
+            Each mark is linked to its pin on the Valisthea map. Ticking a mark marks the pin, and ticking the pin marks
+            the mark. Locate opens its region and pin.
           </p>
         </div>
         <div className="w-full max-w-[300px] shrink-0">
-          <div className="flex items-baseline justify-between gap-3 font-mono text-[11px]">
-            <span className="uppercase tracking-[0.12em] text-faint">Defeated</span>
+          <div className="flex items-baseline justify-between gap-3 font-mono text-[11.5px]">
+            <span className="text-faint">Defeated</span>
             <span className="tabular">
               <span className="text-brasslight">{formatNumber(defeated)}</span> / {formatNumber(data.hunts.length)}
             </span>
@@ -438,7 +436,7 @@ function HuntBoard({
           <SearchField
             value={query}
             onChange={setQuery}
-            placeholder="Search mark, region, lair…"
+            placeholder="Search marks or lairs"
             label="Search Notorious Marks"
             className="w-full sm:w-[300px]"
           />
@@ -463,7 +461,7 @@ function HuntBoard({
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="mr-1 font-mono text-[10.5px] uppercase tracking-[0.12em] text-faint">Rank</span>
+          <span className="mr-1 text-[12px] text-faint">Rank</span>
           <ChipButton active={rank === 'All'} onClick={() => setRank('All')} count={data.hunts.length}>
             All
           </ChipButton>
@@ -481,31 +479,31 @@ function HuntBoard({
         </div>
       </div>
 
-      <p role="status" aria-live="polite" className="mt-5 border-t border-line pt-4 font-mono text-[11px] text-faint tabular">
+      <p role="status" aria-live="polite" className="mt-5 border-t border-line pt-4 text-[12px] text-faint tabular">
         Showing {formatNumber(filtered.length)} of {formatNumber(data.hunts.length)} marks
       </p>
 
       {filtered.length === 0 ? (
         <div className="mt-4">
           <EmptyState
-            title="No marks match those filters"
+            title="No marks match these filters"
             action={
               <button type="button" className="btn btn-outline btn-sm" onClick={resetFilters}>
                 Clear filters
               </button>
             }
           >
-            Try a different rank or region. The board holds 32 Notorious Marks.
+            Try a different rank or region. All 32 Notorious Marks are still here.
           </EmptyState>
         </div>
       ) : (
         <>
-          <div className="mt-3 hidden grid-cols-[15px_32px_minmax(0,1.55fr)_54px_minmax(0,1.15fr)_96px_92px] gap-3 border-b border-line px-1 pb-2 font-mono text-[10.5px] uppercase tracking-[0.12em] text-faint lg:grid">
+          <div className="mt-3 hidden grid-cols-[15px_32px_minmax(0,1.55fr)_54px_minmax(0,1.15fr)_96px_92px] gap-3 border-b border-line px-1 pb-2 text-[11.5px] text-faint lg:grid">
             <span aria-hidden="true" />
             <span>Rank</span>
             <span>Mark</span>
             <span>Level</span>
-            <span>Region · lair</span>
+            <span>Region and lair</span>
             <span className="text-right">Bounty</span>
             <span className="text-right">Map</span>
           </div>
@@ -518,12 +516,11 @@ function HuntBoard({
               return (
                 <li key={hunt.id} id={`ff16-hunt-${hunt.id}`} className="scroll-mt-24 border-b border-line">
                   <div className="grid grid-cols-[15px_30px_minmax(0,1fr)_44px] items-start gap-3 px-1 py-3.5 lg:grid-cols-[15px_32px_minmax(0,1.55fr)_54px_minmax(0,1.15fr)_96px_92px] lg:items-center">
-                    <input
-                      type="checkbox"
-                      className="mt-[3px] lg:mt-0"
+                    <Checkbox
                       checked={done}
                       onChange={() => toggleHunt(hunt.id, hunt.game8MapPinId)}
-                      aria-label={`Mark ${hunt.name} as ${done ? 'not defeated' : 'defeated'}`}
+                      label={`Mark ${hunt.name} as ${done ? 'not defeated' : 'defeated'}`}
+                      className="lg:mt-0"
                     />
                     <span
                       className="flex h-7 w-7 items-center justify-center border font-display text-[13px] font-semibold"
@@ -545,7 +542,7 @@ function HuntBoard({
                           <span className={`text-[14px] leading-snug ${done ? 'text-faint line-through decoration-faint/50' : 'text-ivory'}`}>
                             {hunt.name}
                           </span>
-                          {hunt.epithet && <span className="text-[12px] text-faint">— {hunt.epithet}</span>}
+                          {hunt.epithet && <span className="text-[12px] text-faint">· {hunt.epithet}</span>}
                         </span>
                         <span className="mt-0.5 block text-[12px] text-mist lg:hidden">
                           Lv. {hunt.level ?? '—'} · {hunt.location ?? hunt.region}
@@ -643,18 +640,18 @@ function SideQuestDetails({ quest }: { quest: Ff16SideQuest }) {
         </div>
 
         <div>
-          <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-faint">Why it matters</p>
-          <p className="mt-2 text-[13px] leading-relaxed text-ivory/95">
-            {quest.notableUnlock ?? 'A standard side quest; no unique unlock recorded.'}
+          <p className="text-[12px] font-semibold text-faint">Notable unlock</p>
+          <p className="mt-1.5 text-[13px] leading-relaxed text-ivory/95">
+            {quest.notableUnlock ?? 'No unique unlock recorded.'}
           </p>
           {quest.notableUnlockBasis && (
-            <p className="mt-1.5 font-mono text-[10.5px] uppercase tracking-[0.08em] text-faint">
-              Basis · {quest.notableUnlockBasis}
+            <p className="mt-1.5 font-mono text-[10.5px] text-faint">
+              Basis: {quest.notableUnlockBasis}
             </p>
           )}
           {quest.isDlc && (
-            <p className="mt-3 border-l border-brass/35 pl-3 text-[12px] leading-relaxed text-mist">
-              Added by {quest.dlc ?? 'The Rising Tide'}. Not on Game8&rsquo;s base list; verified against RPG Site and
+            <p className="mt-3 border-t border-line pt-3 text-[12px] leading-relaxed text-mist">
+              Added by {quest.dlc ?? 'The Rising Tide'}. Not on Game8&rsquo;s base list; checked against RPG Site and
               Push Square.
             </p>
           )}
@@ -739,27 +736,23 @@ function SideQuestBoard({ data }: { data: Ff16Data }) {
     <div id="panel-quests" role="tabpanel" aria-labelledby="tab-quests" className="mx-auto max-w-[1360px] px-4 py-10 sm:px-6 lg:px-10 lg:py-14">
       <div className="flex flex-col gap-6 border-b border-line pb-7 md:flex-row md:items-end md:justify-between">
         <div>
-          <p className="kicker">The quest ledger</p>
-          <h2 className="mt-2.5 font-display text-[clamp(1.8rem,3vw,2.35rem)] leading-tight text-ivory">
-            87 side quests, base game and Rising Tide
+          <h2 className="text-[clamp(1.6rem,2.6vw,2rem)] font-semibold leading-tight tracking-[-0.02em] text-ivory">
+            87 side quests
           </h2>
-          <p className="mt-3 max-w-[68ch] text-[13.5px] leading-relaxed text-mist">
-            76 quests from the base game and 11 from The Rising Tide, with givers, prerequisites, rewards and the
-            unlocks worth doing them for. Side quests are not pinned on the Valisthea maps; this ledger sits beside the
-            hunt board.
+          <p className="mt-2.5 max-w-[72ch] text-[13.5px] leading-relaxed text-mist">
+            76 from the base game and 11 from The Rising Tide, with giver, prerequisite, rewards and notable unlocks.
+            Game8 does not pin side quests on the Valisthea maps.
           </p>
         </div>
         <div className="w-full max-w-[280px] shrink-0">
-          <div className="flex items-baseline justify-between gap-3 font-mono text-[11px]">
-            <span className="uppercase tracking-[0.12em] text-faint">Recorded</span>
+          <div className="flex items-baseline justify-between gap-3 font-mono text-[11.5px]">
+            <span className="text-faint">Marked</span>
             <span className="tabular">
               <span className="text-brasslight">{formatNumber(doneAll)}</span> / {formatNumber(data.sideQuests.length)}
             </span>
           </div>
-          <Meter value={doneAll} total={data.sideQuests.length} label="FFXVI side quests recorded" className="mt-2" />
-          <p className="mt-2 text-[11.5px] text-faint">
-            {formatNumber(data.sideQuests.length - doneAll)} still open on this browser
-          </p>
+          <Meter value={doneAll} total={data.sideQuests.length} label="FFXVI side quests marked" className="mt-2" />
+          <p className="mt-2 text-[12px] text-faint">{formatNumber(data.sideQuests.length - doneAll)} still open</p>
         </div>
       </div>
 
@@ -768,7 +761,7 @@ function SideQuestBoard({ data }: { data: Ff16Data }) {
           <SearchField
             value={query}
             onChange={setQuery}
-            placeholder="Search quest, giver, unlock…"
+            placeholder="Search side quests"
             label="Search side quests"
             className="w-full sm:w-[300px]"
           />
@@ -803,13 +796,13 @@ function SideQuestBoard({ data }: { data: Ff16Data }) {
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-          <label className="flex cursor-pointer items-center gap-2 text-[12px] text-mist">
+          <label className="flex cursor-pointer items-center gap-2 text-[12.5px] text-mist">
             <input type="checkbox" checked={notableOnly} onChange={(event) => setNotableOnly(event.target.checked)} />
             Notable unlocks only <span className="font-mono text-[10.5px] text-faint">({notableCount})</span>
           </label>
-          <p role="status" aria-live="polite" className="font-mono text-[11px] text-faint tabular">
-            Showing {formatNumber(visible.length)} of {formatNumber(filtered.length)} matching ·{' '}
-            {formatNumber(data.sideQuests.length)} in the ledger
+          <p role="status" aria-live="polite" className="text-[12px] text-faint tabular">
+            Showing {formatNumber(visible.length)} of {formatNumber(filtered.length)}
+            {filtersActive ? ` matching (${formatNumber(data.sideQuests.length)} total)` : ' side quests'}
           </p>
           {filtersActive && (
             <button type="button" onClick={resetFilters} className="text-[12px] text-brass transition-colors hover:text-brasslight">
@@ -822,14 +815,14 @@ function SideQuestBoard({ data }: { data: Ff16Data }) {
       {filtered.length === 0 ? (
         <div className="mt-6">
           <EmptyState
-            title="No side quests match those filters"
+            title="No side quests match these filters"
             action={
               <button type="button" className="btn btn-outline btn-sm" onClick={resetFilters}>
                 Clear filters
               </button>
             }
           >
-            Try a different region or edition. The ledger holds 87 quests across the base game and The Rising Tide.
+            Try a different region or edition. All 87 side quests are still here.
           </EmptyState>
         </div>
       ) : (
@@ -841,12 +834,10 @@ function SideQuestBoard({ data }: { data: Ff16Data }) {
             return (
               <li key={quest.id} className="border-b border-line">
                 <div className="flex items-start gap-3 py-3.5">
-                  <input
-                    type="checkbox"
-                    className="mt-1"
+                  <Checkbox
                     checked={done}
                     onChange={() => toggleQuest('ff16', String(quest.id))}
-                    aria-label={`Mark ${quest.name} as ${done ? 'not complete' : 'complete'}`}
+                    label={`Mark ${quest.name} as ${done ? 'not complete' : 'complete'}`}
                   />
                   <button
                     type="button"
@@ -861,12 +852,12 @@ function SideQuestBoard({ data }: { data: Ff16Data }) {
                           {quest.name}
                         </span>
                         {quest.isDlc && (
-                          <span className="border border-brass/40 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-brass">
+                          <span className="rounded-[3px] border border-brass/40 px-1.5 py-0.5 text-[10.5px] text-brass">
                             {quest.dlc ?? 'DLC'}
                           </span>
                         )}
                         {quest.notableUnlock && (
-                          <span className="border border-linestrong px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-mist">
+                          <span className="rounded-[3px] border border-linestrong px-1.5 py-0.5 text-[10.5px] text-mist">
                             Unlock
                           </span>
                         )}
@@ -905,7 +896,7 @@ function SideQuestBoard({ data }: { data: Ff16Data }) {
 
       {visible.length < filtered.length && (
         <button type="button" className="btn btn-outline mt-6 w-full" onClick={() => setLimit((n) => n + 30)}>
-          Show 30 more · {formatNumber(filtered.length - visible.length)} remaining
+          Show 30 more ({formatNumber(filtered.length - visible.length)} left)
         </button>
       )}
     </div>
@@ -922,28 +913,27 @@ function ContradictionsPanel({ data }: { data: Ff16Data }) {
       className="mx-auto max-w-[1360px] px-4 py-10 sm:px-6 lg:px-10 lg:py-14"
     >
       <div className="max-w-[78ch]">
-        <p className="kicker">The margin notes</p>
-        <h2 className="mt-2.5 font-display text-[clamp(1.8rem,3vw,2.35rem)] leading-tight text-ivory">
-          {data.contradictions.length} recorded disagreements
+        <h2 className="text-[clamp(1.6rem,2.6vw,2rem)] font-semibold leading-tight tracking-[-0.02em] text-ivory">
+          {data.contradictions.length} guide conflicts
         </h2>
-        <p className="mt-3 text-[13.5px] leading-relaxed text-mist">
-          The places where PowerPyx, the Final Fantasy Wiki, RPG Site or TrueTrophies read differently — including a few
-          where Game8 disagrees with itself.
+        <p className="mt-2.5 text-[13.5px] leading-relaxed text-mist">
+          Places where PowerPyx, the Final Fantasy Wiki, RPG Site or TrueTrophies gives a different answer, including a
+          few where Game8 disagrees with itself.
         </p>
       </div>
 
-      <div className="mt-7">
+      <div className="mt-6">
         <ContradictionPolicy />
       </div>
 
-      <div className="mt-8">
+      <div className="mt-7">
         <ContradictionsList items={data.contradictions} idPrefix="ff16" accent={summary.accent} />
       </div>
 
-      <p className="mt-8 text-[12.5px] text-faint">
-        Every count and source for all three worlds is collected on the{' '}
+      <p className="mt-7 text-[12.5px] text-faint">
+        All counts and sources for the three games are on the{' '}
         <Link to="/sources" className="link-brass">
-          Sources &amp; contradictions
+          Sources and conflicts
         </Link>{' '}
         page.
       </p>
@@ -1001,12 +991,12 @@ export function Ff16Page() {
     <>
       <GamePageHeader
         summary={summary}
-        lede="Five region plates on Valisthea, a hunt board synced pin-for-pin to the map, and 87 side quests across the base game and The Rising Tide."
+        lede="Five region maps with 180 pins, 32 Notorious Marks linked to the map, and 87 side quests from the base game and The Rising Tide."
         stats={[
           { label: 'Map pins', value: formatNumber(data.pins.length) },
           { label: 'Marks', value: formatNumber(data.hunts.length) },
           { label: 'Side quests', value: formatNumber(data.sideQuests.length) },
-          { label: 'Disagreements', value: formatNumber(data.contradictions.length) },
+          { label: 'Conflicts', value: formatNumber(data.contradictions.length) },
         ]}
       />
       <GameTabs
@@ -1015,10 +1005,10 @@ export function Ff16Page() {
         active={tab}
         onChange={changeTab}
         tabs={[
-          { id: 'map', label: 'Map & pins', count: data.pins.length },
+          { id: 'map', label: 'Map and pins', count: data.pins.length },
           { id: 'hunts', label: 'Hunt board', count: data.hunts.length },
           { id: 'quests', label: 'Side quests', count: data.sideQuests.length },
-          { id: 'contradictions', label: 'Contradictions', count: data.contradictions.length },
+          { id: 'contradictions', label: 'Conflicts', count: data.contradictions.length },
         ]}
       />
       {tab === 'map' && (

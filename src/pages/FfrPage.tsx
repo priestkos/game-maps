@@ -9,6 +9,7 @@ import { formatNumber } from '../lib/map';
 import { GamePageHeader, GameTabs } from '../components/GameHeader';
 import { MapCanvas, type MapFocus } from '../components/MapCanvas';
 import {
+  Checkbox,
   ChipButton,
   DataError,
   DataLoading,
@@ -45,8 +46,8 @@ function QuestDetails({
             <dd className="text-ivory/95">
               {quest.unlockCondition ?? '—'}
               {quest.unlockConditionSource && (
-                <span className="mt-1 block font-mono text-[10.5px] uppercase tracking-[0.1em] text-faint">
-                  Wording via {quest.unlockConditionSource}
+                <span className="mt-1 block font-mono text-[10.5px] text-faint">
+                  Source: {quest.unlockConditionSource}
                 </span>
               )}
             </dd>
@@ -54,7 +55,7 @@ function QuestDetails({
             <dd className="text-ivory/95">
               {quest.giver ?? '—'}
               {quest.giverDisputed && (
-                <span className="mt-1 block text-[12px] text-[#C9A36A]">Sources disagree on this giver; see the contradictions tab.</span>
+                <span className="mt-1 block text-[12px] text-[#C9A36A]">Sources disagree on who gives this quest. See the Conflicts tab.</span>
               )}
             </dd>
             <dt className="text-faint">Rewards</dt>
@@ -90,10 +91,10 @@ function QuestDetails({
             )}
           </dl>
           {quest.contradictionIds.length > 0 && (
-            <p className="mt-4 border-l border-[#6B4A2E] pl-3 text-[12px] leading-relaxed text-mist">
-              <span className="text-faint">Recorded conflicts: </span>
-              <span className="font-mono text-[11.5px] text-brass/90">{quest.contradictionIds.join(' · ')}</span> — see
-              the Contradictions tab.
+            <p className="mt-4 border-t border-line pt-3 text-[12px] leading-relaxed text-mist">
+              <span className="text-faint">Related conflicts: </span>
+              <span className="font-mono text-[11.5px] text-brass/90">{quest.contradictionIds.join(' · ')}</span>. See
+              the Conflicts tab for details.
             </p>
           )}
         </div>
@@ -173,6 +174,9 @@ function MapPanel({
     return lookup;
   }, [data.quests]);
 
+  // Only depend on the progress set while hiding found pins, so ticking a pin
+  // does not rebuild the marker layer and close its open popup.
+  const hiddenPins = hideFound ? state.ffr.pins : null;
   const filteredPins = useMemo(() => {
     const q = pinSearch.trim().toLowerCase();
     return areaPins.filter((pin) => {
@@ -182,10 +186,10 @@ function MapPanel({
         const haystack = `${pin.title} ${pin.description} ${pin.classification} ${pin.region ?? ''} ${questNames}`.toLowerCase();
         if (!haystack.includes(q)) return false;
       }
-      if (hideFound && state.ffr.pins.has(pin.id)) return false;
+      if (hiddenPins && hiddenPins.has(pin.id)) return false;
       return true;
     });
-  }, [areaPins, enabledCats, pinSearch, hideFound, state.ffr.pins, questLookup]);
+  }, [areaPins, enabledCats, pinSearch, hiddenPins, questLookup]);
 
   const doneInArea = useMemo(() => areaPins.filter((pin) => state.ffr.pins.has(pin.id)).length, [areaPins, state.ffr.pins]);
 
@@ -214,7 +218,7 @@ function MapPanel({
 
   return (
     <div id="panel-map" role="tabpanel" aria-labelledby="tab-map" className="grid lg:grid-cols-[minmax(0,1fr)_400px] xl:grid-cols-[minmax(0,1fr)_430px]">
-      <div className="relative h-[54vh] min-h-[360px] border-b border-line lg:sticky lg:top-16 lg:h-[calc(100vh-64px)] lg:border-b-0">
+      <div className="relative h-[54vh] min-h-[360px] border-b border-line lg:sticky lg:top-14 lg:h-[calc(100vh-56px)] lg:border-b-0">
         <MapCanvas
           game="ffr"
           image={area.image}
@@ -228,11 +232,11 @@ function MapPanel({
         />
       </div>
 
-      <aside className="flex flex-col border-line bg-panel lg:sticky lg:top-16 lg:h-[calc(100vh-64px)] lg:border-l">
+      <aside className="flex flex-col border-line bg-panel lg:sticky lg:top-14 lg:h-[calc(100vh-56px)] lg:border-l">
         <div className="shrink-0 border-b border-line p-4 lg:p-5">
           <div className="flex items-baseline justify-between gap-3">
-            <h2 className="font-display text-[19px] leading-tight text-ivory">Lapis pins</h2>
-            <span className="font-mono text-[11px] text-faint tabular">
+            <h2 className="text-[17px] font-semibold leading-tight text-ivory">Lapis pins</h2>
+            <span className="font-mono text-[11.5px] text-faint tabular">
               <span className="text-brasslight">{formatNumber(doneInArea)}</span> / {formatNumber(areaPins.length)} found
             </span>
           </div>
@@ -241,13 +245,13 @@ function MapPanel({
           <SearchField
             value={pinSearch}
             onChange={setPinSearch}
-            placeholder="Search pins, regions, quests…"
+            placeholder="Search pins, regions or quests"
             label="Search Lapis pins"
             className="mt-4"
           />
 
           <div className="mt-4 flex items-center justify-between gap-3">
-            <p className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-faint">Pin types</p>
+            <p className="text-[12px] text-faint">Pin types</p>
             {enabledCats !== null && (
               <button type="button" onClick={() => setEnabledCats(null)} className="text-[11px] text-brass transition-colors hover:text-brasslight">
                 Show all
@@ -269,7 +273,7 @@ function MapPanel({
           </div>
 
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-            <label className="flex cursor-pointer items-center gap-2 text-[12px] text-mist">
+            <label className="flex cursor-pointer items-center gap-2 text-[12.5px] text-mist">
               <input type="checkbox" checked={hideFound} onChange={(event) => setHideFound(event.target.checked)} />
               Hide pins already found
             </label>
@@ -284,7 +288,7 @@ function MapPanel({
             <div className="px-5 py-10 text-center">
               <p className="text-[13px] text-ivory">No pins match these filters.</p>
               <p className="mx-auto mt-1.5 max-w-[34ch] text-[12px] leading-relaxed text-mist">
-                Lapis holds 170 pins across 8 types.
+                Lapis has 170 pins in 8 types.
               </p>
               {filtersActive && (
                 <button type="button" onClick={resetPinFilters} className="btn btn-outline btn-sm mt-4">
@@ -299,12 +303,10 @@ function MapPanel({
                 const questCount = pin.questIds?.length ?? 0;
                 return (
                   <li key={pin.id} className="flex items-start gap-2.5 border-b border-line/70 px-4 py-2.5 lg:px-5">
-                    <input
-                      type="checkbox"
-                      className="mt-[3px]"
+                    <Checkbox
                       checked={done}
                       onChange={() => togglePin('ffr', pin.id)}
-                      aria-label={`Mark ${pin.title} as ${done ? 'not found' : 'found'}`}
+                      label={`Mark ${pin.title} as ${done ? 'not found' : 'found'}`}
                     />
                     <button
                       type="button"
@@ -318,10 +320,10 @@ function MapPanel({
                         aria-hidden="true"
                       />
                       <span className="min-w-0 flex-1">
-                        <span className={`block truncate text-[13px] ${done ? 'text-faint line-through decoration-faint/50' : 'text-ivory/95'}`}>
+                        <span className={`block text-[13px] leading-snug ${done ? 'text-faint line-through decoration-faint/50' : 'text-ivory/95'}`}>
                           {pin.title}
                         </span>
-                        <span className="mt-0.5 block truncate text-[11.5px] text-faint">
+                        <span className="mt-0.5 block text-[11.5px] leading-snug text-faint">
                           {pin.classification}
                           {pin.region ? ` · ${pin.region}` : ''}
                           {questCount > 0 ? ` · ${questCount} quest${questCount > 1 ? 's' : ''}` : ''}
@@ -425,26 +427,23 @@ function QuestsPanel({
     <div id="panel-quests" role="tabpanel" aria-labelledby="tab-quests" className="mx-auto max-w-[1360px] px-4 py-10 sm:px-6 lg:px-10 lg:py-14">
       <div className="flex flex-col gap-6 border-b border-line pb-7 md:flex-row md:items-end md:justify-between">
         <div>
-          <p className="kicker">The quest ledger</p>
-          <h2 className="mt-2.5 font-display text-[clamp(1.8rem,3vw,2.35rem)] leading-tight text-ivory">
-            Sub quests and character stories
+          <h2 className="text-[clamp(1.6rem,2.6vw,2rem)] font-semibold leading-tight tracking-[-0.02em] text-ivory">
+            Quests
           </h2>
-          <p className="mt-3 max-w-[68ch] text-[13.5px] leading-relaxed text-mist">
-            25 sub quests (seven of them awarding a Vision) and 8 character side quests, each matched to the exact Lapis
-            map pin. Every record was checked against RPG Site, Fextralife and ffresonance.wiki.
+          <p className="mt-2.5 max-w-[70ch] text-[13.5px] leading-relaxed text-mist">
+            25 sub quests (7 give a Vision) and 8 character side quests, each linked to its map pin. Checked against RPG
+            Site, Fextralife and ffresonance.wiki.
           </p>
         </div>
         <div className="w-full max-w-[280px] shrink-0">
-          <div className="flex items-baseline justify-between gap-3 font-mono text-[11px]">
-            <span className="uppercase tracking-[0.12em] text-faint">Recorded</span>
+          <div className="flex items-baseline justify-between gap-3 font-mono text-[11.5px]">
+            <span className="text-faint">Marked</span>
             <span className="tabular">
               <span className="text-brasslight">{formatNumber(doneAll)}</span> / {formatNumber(data.quests.length)}
             </span>
           </div>
-          <Meter value={doneAll} total={data.quests.length} label="Resonance quests recorded" className="mt-2" />
-          <p className="mt-2 text-[11.5px] text-faint">
-            {formatNumber(data.quests.length - doneAll)} still open on this browser
-          </p>
+          <Meter value={doneAll} total={data.quests.length} label="Resonance quests marked" className="mt-2" />
+          <p className="mt-2 text-[12px] text-faint">{formatNumber(data.quests.length - doneAll)} still open</p>
         </div>
       </div>
 
@@ -453,7 +452,7 @@ function QuestsPanel({
           <SearchField
             value={query}
             onChange={setQuery}
-            placeholder="Search quest, giver, reward…"
+            placeholder="Search quests"
             label="Search quests"
             className="w-full sm:w-[300px]"
           />
@@ -502,12 +501,12 @@ function QuestsPanel({
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-          <label className="flex cursor-pointer items-center gap-2 text-[12px] text-mist">
+          <label className="flex cursor-pointer items-center gap-2 text-[12.5px] text-mist">
             <input type="checkbox" checked={visionOnly} onChange={(event) => setVisionOnly(event.target.checked)} />
-            Vision rewards only <span className="font-mono text-[10.5px] text-faint">({visionCount})</span>
+            Vision reward only <span className="font-mono text-[10.5px] text-faint">({visionCount})</span>
           </label>
-          <p className="font-mono text-[11px] text-faint tabular">
-            {formatNumber(filtered.length)} of {formatNumber(data.quests.length)} quests shown
+          <p className="text-[12px] text-faint tabular">
+            Showing {formatNumber(filtered.length)} of {formatNumber(data.quests.length)} quests
           </p>
           {filtersActive && (
             <button type="button" onClick={resetFilters} className="text-[12px] text-brass transition-colors hover:text-brasslight">
@@ -520,14 +519,14 @@ function QuestsPanel({
       {filtered.length === 0 ? (
         <div className="mt-6">
           <EmptyState
-            title="No quests match those filters"
+            title="No quests match these filters"
             action={
               <button type="button" className="btn btn-outline btn-sm" onClick={resetFilters}>
                 Clear filters
               </button>
             }
           >
-            Try a shorter search, or set the type, chapter and region back to all. The ledger holds 33 quests.
+            Try a shorter search, or set the type, chapter and region filters back to all. All 33 quests are still here.
           </EmptyState>
         </div>
       ) : (
@@ -539,12 +538,10 @@ function QuestsPanel({
             return (
               <li key={quest.id} id={`ffr-quest-${quest.id}`} className="scroll-mt-24 border-b border-line">
                 <div className="flex items-start gap-3 py-3.5">
-                  <input
-                    type="checkbox"
-                    className="mt-1"
+                  <Checkbox
                     checked={done}
                     onChange={() => toggleQuest('ffr', quest.id)}
-                    aria-label={`Mark ${quest.name} as ${done ? 'not complete' : 'complete'}`}
+                    label={`Mark ${quest.name} as ${done ? 'not complete' : 'complete'}`}
                   />
                   <button
                     type="button"
@@ -558,7 +555,7 @@ function QuestsPanel({
                         <span className={`text-[14px] leading-snug ${done ? 'text-faint line-through decoration-faint/50' : 'text-ivory'}`}>
                           {quest.name}
                         </span>
-                        <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.08em] text-faint">
+                        <span className="inline-flex items-center gap-1.5 text-[11.5px] text-faint">
                           <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: typeColor(quest.questType) }} aria-hidden="true" />
                           {quest.questType === 'Character Side Quest' ? 'Character' : 'Sub Quest'}
                           {quest.subtype === 'Vision Sub Quest' ? ' · Vision' : ''}
@@ -621,28 +618,27 @@ function ContradictionsPanel({ data }: { data: FfrData }) {
       className="mx-auto max-w-[1360px] px-4 py-10 sm:px-6 lg:px-10 lg:py-14"
     >
       <div className="max-w-[78ch]">
-        <p className="kicker">The margin notes</p>
-        <h2 className="mt-2.5 font-display text-[clamp(1.8rem,3vw,2.35rem)] leading-tight text-ivory">
-          {data.contradictions.length} recorded disagreements
+        <h2 className="text-[clamp(1.6rem,2.6vw,2rem)] font-semibold leading-tight tracking-[-0.02em] text-ivory">
+          {data.contradictions.length} guide conflicts
         </h2>
-        <p className="mt-3 text-[13.5px] leading-relaxed text-mist">
-          The places where RPG Site, Fextralife, ffresonance.wiki, IGN or another source read differently — including
-          one third-party claim about Game8 that its own pages refute.
+        <p className="mt-2.5 text-[13.5px] leading-relaxed text-mist">
+          Places where RPG Site, Fextralife, ffresonance.wiki, IGN or another source gives a different answer, including
+          one outside claim about Game8 that Game8&rsquo;s own pages contradict.
         </p>
       </div>
 
-      <div className="mt-7">
+      <div className="mt-6">
         <ContradictionPolicy />
       </div>
 
-      <div className="mt-8">
+      <div className="mt-7">
         <ContradictionsList items={data.contradictions} idPrefix="ffr" accent={summary.accent} />
       </div>
 
-      <p className="mt-8 text-[12.5px] text-faint">
-        Every count and source for all three worlds is collected on the{' '}
+      <p className="mt-7 text-[12.5px] text-faint">
+        All counts and sources for the three games are on the{' '}
         <Link to="/sources" className="link-brass">
-          Sources &amp; contradictions
+          Sources and conflicts
         </Link>{' '}
         page.
       </p>
@@ -699,11 +695,11 @@ export function FfrPage() {
     <>
       <GamePageHeader
         summary={summary}
-        lede="The Lapis world map with all 170 pins and all 33 sub quests and character side quests. Every quest is matched to a real map pin, and every source disagreement is kept in the open."
+        lede="The Lapis world map with 170 pins and 33 quests, each linked to its map pin."
         stats={[
           { label: 'Map pins', value: formatNumber(data.pins.length) },
           { label: 'Quests', value: formatNumber(data.quests.length) },
-          { label: 'Disagreements', value: formatNumber(data.contradictions.length) },
+          { label: 'Conflicts', value: formatNumber(data.contradictions.length) },
           { label: 'Sources checked', value: formatNumber(data.sources.length) },
         ]}
       />
@@ -713,9 +709,9 @@ export function FfrPage() {
         active={tab}
         onChange={changeTab}
         tabs={[
-          { id: 'map', label: 'Map & pins', count: data.pins.length },
+          { id: 'map', label: 'Map and pins', count: data.pins.length },
           { id: 'quests', label: 'Quests', count: data.quests.length },
-          { id: 'contradictions', label: 'Contradictions', count: data.contradictions.length },
+          { id: 'contradictions', label: 'Conflicts', count: data.contradictions.length },
         ]}
       />
       {tab === 'map' && (

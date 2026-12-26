@@ -1664,7 +1664,7 @@
       "otherSourceSays": "Bladerain Stele, Gronoa",
       "otherSourceUrl": "https://www.rpgsite.net/guide/21556-final-fantasy-resonance-all-sub-quest-locations-rewards",
       "otherSourceName": "RPG Site (also Fextralife, ffresonance.wiki, IGN)",
-      "notes": "All four other sources start the quest at the Bladerain Stele in Gronoa; Game8's own bosses page lists the Iron Splitter fight as 'Location: Overworld', which points to the same conclusion. Both locations sit in Gronoa on Game8's map, so this looks like a wrong pin pick rather than a region error.",
+      "notes": "All four other sources start the quest at the Bladerain Stele in Gronoa. Game8's own bosses page lists the fight as 'Location: Overworld', which points the same way. Both places are in Gronoa on Game8's map, so this looks like a wrong pin, not a region error.",
       "severity": "high"
     },
     {
@@ -1675,7 +1675,7 @@
       "otherSourceSays": "Genji Armor only",
       "otherSourceUrl": "https://www.rpgsite.net/guide/21556-final-fantasy-resonance-all-sub-quest-locations-rewards",
       "otherSourceName": "RPG Site",
-      "notes": "Fextralife lists 'Genji Gloves (on accepting) / Genji Armor' and IGN's build guide says 'the Genji Gloves and Genji Armor (reward from the Battle at the Big Bridge Sub Quest, Chapter 5)'. Game8 is corroborated; RPG Site's reward line omits the Gloves. RPG Site lists only 'Genji Armor' for this quest; ffresonance.wiki and Fextralife's tables do not give a full reward list for this row.",
+      "notes": "Fextralife lists 'Genji Gloves (on accepting) / Genji Armor' and IGN's build guide includes both, which supports Game8. RPG Site lists only Genji Armor. ffresonance.wiki has no full reward list for this row.",
       "severity": "medium"
     },
     {
@@ -1686,7 +1686,7 @@
       "otherSourceSays": "HP +100, MP +30, Magic +30, Strength +20",
       "otherSourceUrl": "https://www.rpgsite.net/guide/21556-final-fantasy-resonance-all-sub-quest-locations-rewards",
       "otherSourceName": "RPG Site",
-      "notes": "Only the Strength value differs (+30 vs +20). Fextralife and ffresonance.wiki write 'Attribute Bonus: Archwitch Fina' without numbers, so they do not settle it; not verifiable in-game from here.",
+      "notes": "Only Strength differs (+30 vs +20). Fextralife and ffresonance.wiki write 'Attribute Bonus: Archwitch Fina' with no numbers, so they do not settle it. Not verified in game.",
       "severity": "low"
     },
     {
@@ -1697,7 +1697,7 @@
       "otherSourceSays": "Chapter 6 - Tranquility",
       "otherSourceUrl": "https://ffresonance.wiki/database/quests/",
       "otherSourceName": "ffresonance.wiki (also calls the character 'Dark Fina')",
-      "notes": "Game8 is supported by IGN ('Archwitch Fina's character sub quest, available starting in Chapter 5') and PowerPyx (Chapter 5). RPG Site's trigger ('after completing Chapter 5') explains the split: listed under Chapter 5 but practically done at the start of Chapter 6.",
+      "notes": "IGN and PowerPyx both list Chapter 5, which supports Game8. RPG Site's trigger ('after completing Chapter 5') explains the split: the quest is listed in Chapter 5 but can be done at the start of Chapter 6.",
       "severity": "low"
     },
     {
@@ -1708,7 +1708,7 @@
       "otherSourceSays": "Chapter 6",
       "otherSourceUrl": "https://www.powerpyx.com/final-fantasy-resonance-all-party-members-substories-locations/",
       "otherSourceName": "PowerPyx",
-      "notes": "IGN (\"Jake's character sub quest, available starting in Chapter 5\") and ffresonance.wiki (Chapter 5) side with Game8. PowerPyx's 'Sleep in any inn once Chapter 6 starts' is the more specific trigger wording.",
+      "notes": "IGN and ffresonance.wiki both list Chapter 5, which supports Game8. PowerPyx gives the more exact trigger: 'Sleep in any inn once Chapter 6 starts'.",
       "severity": "low"
     },
     {
@@ -1719,7 +1719,7 @@
       "otherSourceSays": "Chapter 8",
       "otherSourceUrl": "https://www.powerpyx.com/final-fantasy-resonance-all-party-members-substories-locations/",
       "otherSourceName": "PowerPyx",
-      "notes": "ffresonance.wiki and Fextralife list Chapter 7; RPG Site's trigger is 'after completing Chapter 7', which is the start of Chapter 8 - the same listed-vs-trigger split as C04/C05.",
+      "notes": "ffresonance.wiki and Fextralife list Chapter 7. RPG Site's trigger ('after completing Chapter 7') is the start of Chapter 8. This is the same listed chapter vs trigger split as C04 and C05.",
       "severity": "low"
     },
     {
@@ -1730,7 +1730,7 @@
       "otherSourceSays": "Fextralife: Given By Rain. RPG Site: 'Talk to Raegen on the Airship Deck'",
       "otherSourceUrl": "https://finalfantasyresonance.wiki.fextralife.com/Side_Quests",
       "otherSourceName": "Fextralife vs RPG Site",
-      "notes": "RPG Site names Raegen on the airship deck as the NPC you talk to; Fextralife's 'Given By' column says Rain. This is the same convention split seen across the other character side quests (e.g. Beyond the Blue is listed as 'Lid' by Fextralife/ffresonance.wiki but started by talking to the Chairman in Dilmagia Shipyard), so it is a labelling difference rather than a factual dispute. Game8 itself has no giver column and lists Rain as the quest's character.",
+      "notes": "RPG Site says to talk to Raegen on the airship deck. Fextralife's Given By column says Rain. This is the same naming split as other character side quests. For example, Beyond the Blue is listed as Lid but starts with the Chairman in Dilmagia Shipyard. Game8 has no giver column and lists Rain as the character.",
       "severity": "low"
     },
     {
@@ -1741,7 +1741,7 @@
       "otherSourceSays": "Fextralife + ffresonance.wiki: Lasswell. RPG Site + IGN: a Soldier / knight at Grandport",
       "otherSourceUrl": "https://finalfantasyresonance.wiki.fextralife.com/Side_Quests",
       "otherSourceName": "Fextralife & ffresonance.wiki vs RPG Site & IGN",
-      "notes": "RPG Site's quest page says 'Talk to Soldier at Grandport'; its 100% walkthrough says 'Talk to the knight to the NW'; IGN Chapter 1 says 'speak to the other Soldier'. Two sources name Lasswell as 'Requested by'. Unresolved from here. Unlike the party-member convention, Lasswell here is a character and not the NPC RPG Site/IGN describe, so this one is a genuine disagreement.",
+      "notes": "RPG Site says 'Talk to Soldier at Grandport' on the quest page and 'Talk to the knight to the NW' in its walkthrough. IGN Chapter 1 says to speak to the other Soldier. Fextralife and ffresonance.wiki name Lasswell as Requested by. Unresolved. Here Lasswell is a character, not the NPC that RPG Site and IGN describe, so this is a real disagreement.",
       "severity": "medium"
     },
     {
@@ -1752,7 +1752,7 @@
       "otherSourceSays": "Fextralife + ffresonance.wiki: Ilias. RPG Site + IGN: Sarah",
       "otherSourceUrl": "https://ffresonance.wiki/database/quests/",
       "otherSourceName": "Fextralife & ffresonance.wiki vs RPG Site & IGN",
-      "notes": "ffresonance.wiki's own objective list contains both names ('Talk Sarah', 'Find Ilias by the Olderion inn'), so 'giver' is being defined differently: Sarah hands out the quest, Ilias is the apothecary contact.",
+      "notes": "ffresonance.wiki's objective list has both names ('Talk Sarah', 'Find Ilias by the Olderion inn'). Sarah gives the quest and Ilias is the apothecary contact, so the sources define giver differently.",
       "severity": "low"
     },
     {
@@ -1763,7 +1763,7 @@
       "otherSourceSays": "Leviathan not listed (Enchanted Ring + stat bonus only)",
       "otherSourceUrl": "https://www.rpgsite.net/guide/21556-final-fantasy-resonance-all-sub-quest-locations-rewards",
       "otherSourceName": "RPG Site, Fextralife, ffresonance.wiki",
-      "notes": "Game8 is corroborated by its own Esper page ('Complete the side quest, Nichol's Duty, to obtain Leviathan') and by IGN (\"Nichol's Duty also has an extra unique reward, the Leviathan Esper\"). The three other lists omit Leviathan - an omission, not a denial.",
+      "notes": "Game8's own Esper page says to complete Nichol's Duty to get Leviathan, and IGN says the quest has an extra Leviathan reward. The three other lists leave it out. They do not deny it.",
       "severity": "medium"
     },
     {
@@ -1774,7 +1774,7 @@
       "otherSourceSays": "Imperial Residences / Zoldaad Residential District",
       "otherSourceUrl": "https://ffresonance.wiki/database/quests/",
       "otherSourceName": "ffresonance.wiki & Fextralife ('Imperial Residences'); RPG Site & IGN ('Zoldaad Residential District')",
-      "notes": "Same district expressed at different granularity (city vs district); not a real disagreement.",
+      "notes": "The same district at two levels of detail (city vs district). Not a real disagreement.",
       "severity": "low"
     },
     {
@@ -1785,7 +1785,7 @@
       "otherSourceSays": "Shipyard / Dilmagia Shipyard",
       "otherSourceUrl": "https://ffresonance.wiki/database/quests/",
       "otherSourceName": "Fextralife & ffresonance.wiki ('Shipyard'); RPG Site & IGN ('Dilmagia Shipyard')",
-      "notes": "The Dilmagia Shipyard is part of Dilmagia; granularity difference only.",
+      "notes": "Dilmagia Shipyard is part of Dilmagia. Detail level only.",
       "severity": "low"
     },
     {
@@ -1796,7 +1796,7 @@
       "otherSourceSays": "Fextralife & ffresonance.wiki: Magicite / Magicite Cryst only. RPG Site: 'New Mechabo Skills for Lid as each task is completed'",
       "otherSourceUrl": "https://www.rpgsite.net/guide/21556-final-fantasy-resonance-all-sub-quest-locations-rewards",
       "otherSourceName": "RPG Site, Fextralife, ffresonance.wiki",
-      "notes": "RPG Site confirms that skills (not items) are the reward; Game8 is the only source naming them individually. Not a contradiction so much as incomplete detail elsewhere.",
+      "notes": "RPG Site confirms that the reward is new Mechabo skills, not items. Game8 is the only source that names each skill. The other lists are less detailed, not contradictory.",
       "severity": "low"
     },
     {
@@ -1807,7 +1807,7 @@
       "otherSourceSays": "'Leviathan ... Reward of the sub quest Nichol's Duty according to PowerPyx, IGN and the FF Resonance Wiki; Game8 gives Leviathan for Iron Splitter instead.'",
       "otherSourceUrl": "https://guidevault.online/final-fantasy-resonance/extras/espers",
       "otherSourceName": "GuideVault (aggregator)",
-      "notes": "Checked directly against both Game8 pages: the claim is wrong. Game8's sub quest table shows 'Nichol's Duty -> Leviathan' and 'Iron Splitter -> Odin', and Game8's Esper page repeats the same pairing. Recorded so the reader does not inherit the aggregator's error.",
+      "notes": "Game8's sub quest table lists 'Nichol's Duty -> Leviathan' and 'Iron Splitter -> Odin', and its Esper page repeats the same pairs. The aggregator's claim is wrong and is recorded here so readers do not repeat it.",
       "severity": "medium"
     }
   ],
@@ -1836,11 +1836,11 @@
       "esper reward count (2)": "Game8 (2 rows: Odin, Leviathan) and its Esper page; IGN (Odin via Iron Splitter, Leviathan via Nichol's Duty). No other quest grants an Esper per Game8's Esper list (Siren, Ramuh, Carbuncle, Titan, Ifrit, Shiva, Bahamut are all overworld/boss acquisitions)."
     },
     "whatCouldNotBeVerified": [
-      "IGN's full sub quest table (chapter, suggested level, how-to-complete, rewards per row) - page blocked; only snippets seen.",
-      "Any in-game confirmation (no access to the game or capture data).",
-      "Suggested level per quest: only present on IGN's table (e.g. Iron Splitter 45, matching the Lv 45 Odin's Shadow boss on Game8). Not reproduced here because the table could not be retrieved.",
+      "IGN's full sub quest table (chapter, suggested level, steps and rewards for each row). The page blocked direct access, so only snippets were seen.",
+      "Any in-game confirmation. No access to the game or capture data.",
+      "Suggested level for each quest. Only IGN's table has it (for example Iron Splitter 45, matching the Lv 45 Odin's Shadow boss on Game8). It is not reproduced here because the table could not be retrieved.",
       "Whether the Last Respite stat bonus is +30 or +20 Strength (C03).",
-      "Who exactly gives The Weight of Mercy (C08) and A New Leaf (C07)."
+      "Who gives The Weight of Mercy (C08) and A New Leaf (C07)."
     ],
     "mapCrossReference": {
       "file": "/opt/data/Projects/game-maps/raw-data/ffr_map.json",
@@ -1861,9 +1861,9 @@
     }
   },
   "unknowns": [
-    "Game8's per-quest 'unlockCondition' wording does not exist on its pages - all unlock text in this file is derived from RPG Site steps; treat it as secondary-sourced.",
-    "No official Square Enix source (patch notes, quest list) was found to settle C01-C10.",
-    "Game8's Senshi/character naming 'Archwitch Fina' vs 'Dark Fina' (C04 note) is likely two in-game names for the same character, but no source states that explicitly.",
-    "mgn.gg and GuideVault were not used as evidence; both look auto-generated and one is provably wrong about Game8 (C15)."
+    "Game8's per-quest unlock text is not on its pages. All unlock text here comes from RPG Site steps and is secondary-sourced.",
+    "No official Square Enix source (patch notes or quest list) was found to settle C01 to C10.",
+    "Game8 uses 'Archwitch Fina' and other sources use 'Dark Fina' for the same character. They are likely two in-game names, but no source says so.",
+    "mgn.gg and GuideVault were not used as evidence. Both look auto-generated, and GuideVault makes a claim about Game8 that Game8's own pages contradict."
   ]
 }

@@ -11213,10 +11213,10 @@
         "https://fireemblemwiki.org/wiki/List_of_quests_in_Fire_Emblem:_Fortune%27s_Weave",
         "https://srpgguides.com/fire-emblem-fortunes-weave/guides/side-quests-guide/"
       ],
-      "assessment": "Game8 appears to be missing the item. Three independent sources name Extra Large Bullion; Game8's own list page and quest page both omit it.",
+      "assessment": "Game8 omits the item. Three other sources list Extra Large Bullion, and both Game8 pages leave it out.",
       "severity": "medium",
       "confidence": "likely Game8 wrong",
-      "notes": "Game8 appears to be missing the item. Three independent sources name Extra Large Bullion; Game8's own list page and quest page both omit it."
+      "notes": "Game8 omits the item. Three other sources list Extra Large Bullion, and both Game8 pages leave it out."
     },
     {
       "id": "dance-for-regia",
@@ -11228,10 +11228,10 @@
         "https://srpgguides.com/fire-emblem-fortunes-weave/guides/side-quests-guide/",
         "https://annasnotebook.net/en/route/quests/"
       ],
-      "assessment": "All three secondary sources agree on 180 Renown and list Gift Box + Vegetable Crate; Game8's 200 Renown and missing items look wrong. Note Game8's sibling rows (Yaaman, Daimon) do list crates, so the omission is inconsistent.",
+      "assessment": "All three other sources agree on 180 Renown and list Gift Box and Vegetable Crate. Game8's 200 Renown and missing items look wrong. Game8's own rows for Yaaman and Daimon do list crates, so the omission is inconsistent.",
       "severity": "medium",
       "confidence": "likely Game8 wrong",
-      "notes": "All three secondary sources agree on 180 Renown and list Gift Box + Vegetable Crate; Game8's 200 Renown and missing items look wrong. Note Game8's sibling rows (Yaaman, Daimon) do list crates, so the omission is inconsistent."
+      "notes": "All three other sources agree on 180 Renown and list Gift Box and Vegetable Crate. Game8's 200 Renown and missing items look wrong. Game8's own rows for Yaaman and Daimon do list crates, so the omission is inconsistent."
     },
     {
       "id": "rampaging-golems-renown",
@@ -11243,10 +11243,10 @@
         "https://srpgguides.com/fire-emblem-fortunes-weave/guides/side-quests-guide/",
         "https://annasnotebook.net/en/route/quests/"
       ],
-      "assessment": "3 sources say 80, Game8 says 90.",
+      "assessment": "Three other sources say 80 Renown. Game8 says 90.",
       "severity": "low",
       "confidence": "likely Game8 wrong",
-      "notes": "3 sources say 80, Game8 says 90."
+      "notes": "Three other sources say 80 Renown. Game8 says 90."
     },
     {
       "id": "sword-of-deadly-renown-renown",
@@ -11258,10 +11258,10 @@
         "https://srpgguides.com/fire-emblem-fortunes-weave/guides/side-quests-guide/",
         "https://annasnotebook.net/en/route/quests/"
       ],
-      "assessment": "Fire Emblem Wiki, srpgguides and Anna's Notebook all say 30 Renown; Game8's 50 is the outlier.",
+      "assessment": "Fire Emblem Wiki, SRPG Guides and Anna's Notebook all say 30 Renown. Game8's 50 is the outlier.",
       "severity": "low",
       "confidence": "likely Game8 wrong",
-      "notes": "Fire Emblem Wiki, srpgguides and Anna's Notebook all say 30 Renown; Game8's 50 is the outlier."
+      "notes": "Fire Emblem Wiki, SRPG Guides and Anna's Notebook all say 30 Renown. Game8's 50 is the outlier."
     },
     {
       "id": "cabaye-renown",
@@ -11273,10 +11273,10 @@
         "https://srpgguides.com/fire-emblem-fortunes-weave/guides/side-quests-guide/",
         "https://annasnotebook.net/en/route/quests/"
       ],
-      "assessment": "Every other Dread Warrior Challenge pays 150 Renown, so Game8's 50 is almost certainly a typo.",
+      "assessment": "Every other Dread Warrior Challenge pays 150 Renown, so 50 is likely a typo on Game8.",
       "severity": "low",
       "confidence": "likely Game8 wrong",
-      "notes": "Every other Dread Warrior Challenge pays 150 Renown, so Game8's 50 is almost certainly a typo."
+      "notes": "Every other Dread Warrior Challenge pays 150 Renown, so 50 is likely a typo on Game8."
     },
     {
       "id": "aguirre-quest-type",
@@ -11287,10 +11287,10 @@
       "corroboratingSources": [
         "https://annasnotebook.net/en/route/quests/"
       ],
-      "assessment": "Game8 internal inconsistency; reclassify as Challenge Letter.",
+      "assessment": "Game8 lists this as a Subquest, but the other 8 Dread Warrior Challenges are Challenge Letters. It is treated as a Challenge Letter here.",
       "severity": "low",
       "confidence": "likely Game8 wrong",
-      "notes": "Game8 internal inconsistency; reclassify as Challenge Letter."
+      "notes": "Game8 lists this as a Subquest, but the other 8 Dread Warrior Challenges are Challenge Letters. It is treated as a Challenge Letter here."
     },
     {
       "id": "tavern-and-drink-recipes-type",
@@ -11301,10 +11301,10 @@
       "corroboratingSources": [
         "https://srpgguides.com/fire-emblem-fortunes-weave/guides/side-quests-guide/"
       ],
-      "assessment": "Game8's own List of All Perform Quests (/archives/624720) documents the Drink Recipes chain under 'Tavern Performances', so its questType column disagrees with its own page. Left as Game8's value with this note.",
+      "assessment": "Game8's own List of All Perform Quests puts the Drink Recipes chain under Tavern Performances, but its table marks these 5 rows as Subquests. The table value is kept with this note.",
       "severity": "low",
       "confidence": "classification difference, not a factual error",
-      "notes": "Game8's own List of All Perform Quests (/archives/624720) documents the Drink Recipes chain under 'Tavern Performances', so its questType column disagrees with its own page. Left as Game8's value with this note."
+      "notes": "Game8's own List of All Perform Quests puts the Drink Recipes chain under Tavern Performances, but its table marks these 5 rows as Subquests. The table value is kept with this note."
     },
     {
       "id": "cant-stay-home-divine-sovereign-swap",
@@ -11315,10 +11315,10 @@
       "corroboratingSources": [
         "https://srpgguides.com/fire-emblem-fortunes-weave/guides/side-quests-guide/"
       ],
-      "assessment": "srpgguides agrees with Game8 on both quests. Renown values (50 / 120) agree everywhere. Treat Game8 as correct and the wiki as having a stray row.",
+      "assessment": "SRPG Guides agrees with Game8 on both quests, and all sources agree on the Renown values (50 and 120). The Fire Emblem Wiki row looks swapped.",
       "severity": "low",
       "confidence": "wiki likely wrong",
-      "notes": "srpgguides agrees with Game8 on both quests. Renown values (50 / 120) agree everywhere. Treat Game8 as correct and the wiki as having a stray row."
+      "notes": "SRPG Guides agrees with Game8 on both quests, and all sources agree on the Renown values (50 and 120). The Fire Emblem Wiki row looks swapped."
     },
     {
       "id": "primal-crystal-tbd",
@@ -11329,10 +11329,10 @@
       "corroboratingSources": [
         "https://srpgguides.com/fire-emblem-fortunes-weave/guides/side-quests-guide/"
       ],
-      "assessment": "Game8 placeholder, not a contradiction of substance; item name supplied by the other two sources.",
+      "assessment": "Game8 lists the item as TBD. The other two sources name Order's Staff.",
       "severity": "low",
       "confidence": "Game8 incomplete",
-      "notes": "Game8 placeholder, not a contradiction of substance; item name supplied by the other two sources."
+      "notes": "Game8 lists the item as TBD. The other two sources name Order's Staff."
     },
     {
       "id": "special-request-pop",
@@ -11344,10 +11344,10 @@
         "https://annasnotebook.net/en/route/quests/",
         "https://srpgguides.com/fire-emblem-fortunes-weave/guides/side-quests-guide/"
       ],
-      "assessment": "Gold (8,000) is claimed by two sources and absent from Game8, which instead lists an 'Advanced License' item. Unresolved.",
+      "assessment": "Two sources list 8,000 Gold. Game8 lists an Advanced License instead. Unresolved.",
       "severity": "low",
       "confidence": "unresolved",
-      "notes": "Gold (8,000) is claimed by two sources and absent from Game8, which instead lists an 'Advanced License' item. Unresolved."
+      "notes": "Two sources list 8,000 Gold. Game8 lists an Advanced License instead. Unresolved."
     },
     {
       "id": "sealed-off-past-quantity",
@@ -11358,10 +11358,10 @@
       "corroboratingSources": [
         "https://serenesforest.net/fortunes-weave/miscellaneous/paralogues/"
       ],
-      "assessment": "Secondary sources disagree with each other (x1 vs x2); Game8 does not give a count. Unresolved.",
+      "assessment": "The other sources disagree (x1 vs x2), and Game8 gives no quantity. Unresolved.",
       "severity": "low",
       "confidence": "unresolved",
-      "notes": "Secondary sources disagree with each other (x1 vs x2); Game8 does not give a count. Unresolved."
+      "notes": "The other sources disagree (x1 vs x2), and Game8 gives no quantity. Unresolved."
     },
     {
       "id": "leda-paralogue-start-date",
@@ -11373,10 +11373,10 @@
         "https://serenesforest.net/fortunes-weave/miscellaneous/paralogues/",
         "https://www.polygon.com/all-fire-emblem-fortunes-weave-paralogues-dates/"
       ],
-      "assessment": "Serenes ('begins on 9th of 9th month') and Polygon ('mission itself takes place on 9/9') agree with Game8. RPG Site is the outlier.",
+      "assessment": "Serenes Forest and Polygon agree with Game8 on 9/9. RPG Site is the outlier.",
       "severity": "low",
       "confidence": "RPG Site likely wrong",
-      "notes": "Serenes ('begins on 9th of 9th month') and Polygon ('mission itself takes place on 9/9') agree with Game8. RPG Site is the outlier."
+      "notes": "Serenes Forest and Polygon agree with Game8 on 9/9. RPG Site is the outlier."
     },
     {
       "id": "cai-paralogue-start-date",
@@ -11388,10 +11388,10 @@
         "https://serenesforest.net/fortunes-weave/miscellaneous/paralogues/",
         "https://www.polygon.com/all-fire-emblem-fortunes-weave-paralogues-dates/"
       ],
-      "assessment": "Serenes and Polygon both say 10/23. RPG Site outlier.",
+      "assessment": "Serenes Forest and Polygon agree with Game8 on 10/23. RPG Site is the outlier.",
       "severity": "low",
       "confidence": "RPG Site likely wrong",
-      "notes": "Serenes and Polygon both say 10/23. RPG Site outlier."
+      "notes": "Serenes Forest and Polygon agree with Game8 on 10/23. RPG Site is the outlier."
     },
     {
       "id": "dietrich-paralogue-leda-window",
@@ -11402,10 +11402,10 @@
       "corroboratingSources": [
         "https://www.rpgsite.net/guide/21387-fire-emblem-fortunes-weave-paralogues-how-to-access-all-paralogue-battles-where-to-find-them"
       ],
-      "assessment": "Game8 appears to list the deadline as the accept-window end on Leda's route. Accept ends 10/22, battle 11/1.",
+      "assessment": "On Leda's route, Game8 seems to use the deadline (11/1) as the end of the accept window. The window ends 10/22 and the battle is 11/1.",
       "severity": "medium",
       "confidence": "likely Game8 conflated accept end with deadline",
-      "notes": "Game8 appears to list the deadline as the accept-window end on Leda's route. Accept ends 10/22, battle 11/1."
+      "notes": "On Leda's route, Game8 seems to use the deadline (11/1) as the end of the accept window. The window ends 10/22 and the battle is 11/1."
     },
     {
       "id": "talimun-window-end",
@@ -11416,10 +11416,10 @@
       "corroboratingSources": [
         "https://www.rpgsite.net/guide/21387-fire-emblem-fortunes-weave-paralogues-how-to-access-all-paralogue-battles-where-to-find-them"
       ],
-      "assessment": "Sources disagree on the end of the first window (9/22 vs 9/25) and the second (10/10 vs 10/12). Game8 and RPG Site agree on 9/22; Polygon is the outlier.",
+      "assessment": "The other sources disagree on the first window (9/22 vs 9/25) and the second (10/10 vs 10/12). Game8 and RPG Site agree on 9/22. Polygon is the outlier.",
       "severity": "low",
       "confidence": "unresolved",
-      "notes": "Sources disagree on the end of the first window (9/22 vs 9/25) and the second (10/10 vs 10/12). Game8 and RPG Site agree on 9/22; Polygon is the outlier."
+      "notes": "The other sources disagree on the first window (9/22 vs 9/25) and the second (10/10 vs 10/12). Game8 and RPG Site agree on 9/22. Polygon is the outlier."
     },
     {
       "id": "theodora-paralogue-accept-deadline",
@@ -11430,10 +11430,10 @@
       "corroboratingSources": [
         "https://fireemblemwiki.org/wiki/List_of_quests_in_Fire_Emblem:_Fortune%27s_Weave"
       ],
-      "assessment": "Game8 gives the outer window only; the accept-by date is 9/12.",
+      "assessment": "Game8 gives the outer window (9/3 to 9/15) only. The accept-by date is 9/12.",
       "severity": "low",
       "confidence": "not a conflict - Game8 less granular",
-      "notes": "Game8 gives the outer window only; the accept-by date is 9/12."
+      "notes": "Game8 gives the outer window (9/3 to 9/15) only. The accept-by date is 9/12."
     }
   ],
   "game8DataDefects": [
@@ -11526,13 +11526,13 @@
     ]
   },
   "unknowns": [
-    "Whether Game8's missing Extra Large Bullion for Bertrand's Paralogue is an editor omission or a patch change - three secondaries list the item, but all may derive from the same pre-release review build.",
-    "Salamander quantity for Sealed-Off Past: x1 (Serenes) vs x2 (RPG Site); Game8 gives no count.",
-    "Whether the 8,000 Gold on 'Special Request from Pop' exists (Fire Emblem Wiki, Anna's Notebook) or was replaced by Game8's 'Advanced License'.",
-    "Accept vs deadline nuances on Talimun's first window (9/22 vs 9/25) and second window (10/10 vs 10/12).",
-    "All publisher/guide content is dated within ~3.5 months of release; DLC waves (Expansion Pass) may add quests. Game8's list has no DLC-tagged entries besides the wiki-tagged 'To ...' requests.",
-    "Game8's quest list covers Part 1 (163) and Part 3 (15); no Part 2 side quests appear in the list, and no secondary source reviewed lists any.",
-    "Whether Game8's 7-type taxonomy matches the game's own UI labels (the game shows subquest/kindness/etc. pins; not verified in-game here).",
-    "Location string on Game8 is 'Requester, Place'; some rows (Orchel's Regret) could not be read from the page and were taken from the paralogue list."
+    "Game8 omits Extra Large Bullion for Bertrand's Paralogue. Three other sources list it, but they may all come from the same pre-release review build.",
+    "Salamander quantity for Sealed-Off Past: x1 (Serenes Forest) vs x2 (RPG Site). Game8 gives no count.",
+    "Whether the 8,000 Gold on Special Request from Pop exists (Fire Emblem Wiki, Anna's Notebook) or was replaced by Game8's Advanced License.",
+    "Accept window and deadline for Talimun's first window (9/22 vs 9/25) and second window (10/10 vs 10/12).",
+    "All guide content is dated within about 3.5 months of release. Later DLC waves may add quests. Game8's list has no DLC entries except requests tagged by the wiki.",
+    "Game8's quest list covers Part 1 (163) and Part 3 (15). No Part 2 side quests appear, and no other source reviewed lists any.",
+    "Whether Game8's 7-type taxonomy matches the game's own UI labels. Not verified in game.",
+    "Game8's location text uses 'Requester, Place'. Some rows (Orchel's Regret) could not be read from the page and were taken from the paralogue list."
   ]
 }

@@ -19,16 +19,16 @@ function ScrollToTop() {
 
 function NotFoundPage() {
   return (
-    <div className="mx-auto max-w-[820px] px-4 py-24 sm:px-6 lg:px-10 lg:py-32">
-      <p className="kicker">404 · Off the chart</p>
-      <h1 className="mt-4 font-display text-[clamp(2.2rem,5vw,3.6rem)] leading-[1.05] text-ivory">
-        That page is not on this map.
+    <div className="mx-auto max-w-[820px] px-4 py-20 sm:px-6 lg:px-10 lg:py-28">
+      <p className="kicker">404</p>
+      <h1 className="mt-3 text-[clamp(1.9rem,4vw,2.8rem)] font-semibold leading-tight tracking-[-0.02em] text-ivory">
+        Page not found
       </h1>
-      <p className="mt-4 max-w-[52ch] text-[14px] leading-relaxed text-mist">
-        The address does not match a world in the atlas. Return to the index and choose one of the three plates.
+      <p className="mt-3 max-w-[52ch] text-[14px] leading-relaxed text-mist">
+        This address does not match a page on the site. Go back to the home page and pick a game.
       </p>
-      <Link to="/" className="btn btn-primary mt-7">
-        Back to the atlas
+      <Link to="/" className="btn btn-primary mt-6">
+        Back to home
       </Link>
     </div>
   );

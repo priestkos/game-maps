@@ -100,7 +100,7 @@ export function MapCanvas({
 
     const coords = document.createElement('p');
     coords.className = 'popup-coords';
-    coords.textContent = `Plate ${pin.x.toFixed(2)} · ${pin.y.toFixed(2)}   ·   ${pin.lat.toFixed(2)} / ${pin.lng.toFixed(2)}`;
+    coords.textContent = `Map position ${pin.x.toFixed(2)}, ${pin.y.toFixed(2)}`;
     root.appendChild(coords);
 
     const [labelOpen, labelDone] = toggleLabels(game, pin);
@@ -174,11 +174,13 @@ export function MapCanvas({
       zoomDelta: 0.5,
       minZoom: -0.5,
       maxZoom: 5,
+      // Slack around the plate so Leaflet can pan a popup at any edge fully
+      // into view at the initial (fully zoomed-out) scale.
       maxBounds: [
-        [-14, -14],
-        [MAP_UNITS + 14, MAP_UNITS + 14],
+        [-120, -120],
+        [MAP_UNITS + 120, MAP_UNITS + 120],
       ],
-      maxBoundsViscosity: 0.8,
+      maxBoundsViscosity: 0.5,
       attributionControl: false,
       zoomControl: false,
       wheelPxPerZoomLevel: 110,
@@ -217,7 +219,7 @@ export function MapCanvas({
     const overlay = L.imageOverlay(mapImageUrl(image), PLATE_BOUNDS, {
       interactive: false,
       className: `atlas-plate-image${game === 'ff16' ? ' is-dark' : ''}`,
-      alt: 'Interactive map plate',
+      alt: `${areaTitle} map`,
       zIndex: 1,
     });
     overlay.on('load', () => setImageStatus('ready'));
@@ -343,29 +345,30 @@ export function MapCanvas({
 
   return (
     <div className="relative h-full w-full overflow-hidden bg-abyss">
-      <div ref={containerRef} className="atlas-map absolute inset-0 z-0" role="application" aria-label={`${areaTitle} interactive map with ${pins.length} pins`} />
+      <div
+        ref={containerRef}
+        className="atlas-map absolute inset-0 z-0"
+        role="application"
+        aria-label={`Interactive map of ${areaTitle} with ${pins.length} pins`}
+      />
 
       {imageStatus === 'loading' && (
         <div className="pointer-events-none absolute inset-0 z-[850] flex items-center justify-center">
-          <span className="border border-line bg-obsidian/90 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.16em] text-brass">
-            Unrolling the {areaTitle} plate…
+          <span className="rounded-[4px] border border-line bg-obsidian/90 px-4 py-2 text-[12px] text-brass">
+            Loading the {areaTitle} map...
           </span>
         </div>
       )}
       {imageStatus === 'error' && (
         <div className="pointer-events-none absolute inset-0 z-[850] flex items-center justify-center px-6">
-          <span className="border border-[#6B3F36] bg-obsidian/95 px-4 py-2 text-center text-[12px] text-[#E19685]">
-            The {areaTitle} map plate could not be loaded. Check the connection and reload.
+          <span className="rounded-[4px] border border-[#6B3F36] bg-obsidian/95 px-4 py-2 text-center text-[12px] text-[#E19685]">
+            Could not load the {areaTitle} map. Check your connection and reload.
           </span>
         </div>
       )}
 
-      <div className="pointer-events-none absolute bottom-3 left-3 z-[860] hidden items-center gap-2 border border-brass/25 bg-obsidian/85 px-2.5 py-1.5 font-mono text-[10.5px] uppercase tracking-[0.14em] text-brass sm:flex">
-        <span className="h-1.5 w-1.5 bg-brass" aria-hidden="true" />
-        {areaTitle} · {pins.length} pins
-      </div>
-      <div className="pointer-events-none absolute bottom-3 right-3 z-[860] hidden font-mono text-[10px] uppercase tracking-[0.12em] text-mist/80 sm:block">
-        Plate © Game8
+      <div className="pointer-events-none absolute bottom-2.5 right-3 z-[860] hidden text-[11px] text-mist/80 sm:block">
+        Map © Game8
       </div>
     </div>
   );

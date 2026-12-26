@@ -2,7 +2,7 @@
   "name": "game-maps",
   "version": "1.0.0",
   "private": true,
-  "description": "A companion atlas for Fire Emblem: Fortune's Weave, Final Fantasy Resonance and Final Fantasy XVI: Game8 maps, side-quest ledgers, a hunt board and a plain record of every guide disagreement.",
+  "description": "Interactive maps, quests and hunts for Fire Emblem: Fortune's Weave, Final Fantasy Resonance and Final Fantasy XVI.",
   "type": "module",
   "scripts": {
     "dev": "vite",

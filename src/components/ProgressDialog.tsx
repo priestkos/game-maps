@@ -80,13 +80,13 @@ export function ProgressDialog({ open, onClose }: Props) {
   const handleReset = () => {
     resetAll();
     setConfirmReset(false);
-    setMessage({ kind: 'ok', text: 'All progress has been cleared on this browser.' });
+    setMessage({ kind: 'ok', text: 'All progress is cleared on this browser.' });
   };
 
   return (
     <dialog
       ref={dialogRef}
-      className="atlas-dialog m-auto max-h-[88vh] w-[min(92vw,600px)] max-w-none overflow-y-auto rounded-none border border-linestrong bg-panel p-0 text-ivory"
+      className="atlas-dialog m-auto max-h-[88vh] w-[min(92vw,600px)] max-w-none overflow-y-auto rounded-[6px] border border-linestrong bg-panel p-0 text-ivory"
       aria-labelledby={titleId}
       onCancel={(event) => {
         event.preventDefault();
@@ -97,38 +97,35 @@ export function ProgressDialog({ open, onClose }: Props) {
         if (event.target === dialogRef.current) onClose();
       }}
     >
-      <div className="flex items-start justify-between border-b border-line px-6 py-5">
-        <div>
-          <p className="kicker">Progress ledger</p>
-          <h2 id={titleId} className="mt-1.5 font-display text-[22px] leading-tight text-ivory">
-            Your atlas progress
-          </h2>
-        </div>
+      <div className="flex items-start justify-between border-b border-line px-5 py-4 sm:px-6 sm:py-5">
+        <h2 id={titleId} className="text-[22px] font-semibold leading-tight tracking-[-0.01em] text-ivory">
+          Progress
+        </h2>
         <button
           type="button"
           onClick={onClose}
-          aria-label="Close progress ledger"
-          className="-mr-1 -mt-1 flex h-9 w-9 items-center justify-center text-mist transition-colors hover:text-brass"
+          aria-label="Close progress"
+          className="-mr-1 -mt-1 flex h-10 w-10 items-center justify-center text-mist transition-colors hover:text-brass"
         >
           <CloseIcon className="h-4.5 w-4.5" />
         </button>
       </div>
 
-      <div className="px-6 py-5">
-        <p className="max-w-[52ch] text-[13.5px] leading-relaxed text-mist">
-          Every pin, request and hunt you tick is kept in this browser only, under{' '}
-          <code className="font-mono text-[12px] text-brass/90">game-maps:progress:v1</code>. Nothing leaves your
-          device. Export before clearing site data or moving to another browser.
+      <div className="px-5 py-5 sm:px-6">
+        <p className="max-w-[54ch] text-[13.5px] leading-relaxed text-mist">
+          Every pin, request and hunt you tick is saved in this browser only, under{' '}
+          <code className="font-mono text-[12px] text-brass/90">game-maps:progress:v1</code>. Export a copy before you
+          clear site data or switch browsers.
         </p>
 
-        <div className="mt-5 grid divide-y divide-line border border-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+        <div className="mt-5 grid divide-y divide-line rounded-[4px] border border-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">
           {manifest.games.map((game) => {
             const done = counts(game.id);
             return (
               <div key={game.id} className="px-4 py-3.5">
                 <div className="flex items-center gap-2">
                   <span className="h-2 w-2 rounded-full" style={{ backgroundColor: game.accent }} aria-hidden="true" />
-                  <p className="font-display text-[13px] leading-tight text-ivory">{game.shortTitle}</p>
+                  <p className="text-[13px] font-semibold leading-tight text-ivory">{game.shortTitle}</p>
                 </div>
                 <dl className="mt-2.5 space-y-1 font-mono text-[11px] text-mist tabular">
                   <div className="flex justify-between gap-2">
@@ -186,12 +183,12 @@ export function ProgressDialog({ open, onClose }: Props) {
 
         {confirmReset && (
           <div
-            className="mt-4 border border-[#6B3F36] bg-[#231614] px-4 py-3.5"
+            className="mt-4 rounded-[4px] border border-[#6B3F36] bg-[#231614] px-4 py-3.5"
             role="alertdialog"
             aria-label="Confirm resetting all progress"
           >
-            <p className="text-[13px] text-ivory">Clear every tick on all three worlds? This cannot be undone.</p>
-            <p className="mt-1 text-[12px] text-mist">Export first if you might want the list back.</p>
+            <p className="text-[13px] text-ivory">Clear every tick on all three games? This cannot be undone.</p>
+            <p className="mt-1 text-[12px] text-mist">Export first if you may want the list back.</p>
             <div className="mt-3 flex flex-wrap gap-2">
               <button
                 type="button"

@@ -233,16 +233,16 @@ function prepareFefw(imageMap) {
     {
       id: 'game8-quest-list',
       group: 'primary',
-      name: 'Game8 \u2014 Fortune\u2019s Weave quest list (collection browser)',
+      name: 'Game8 - Fortune\u2019s Weave quest list (collection browser)',
       url: 'https://game8.co/games/Fire-Emblem-Fortunes-Weave/archives/618792',
       type: 'primary list',
-      role: 'All 178 quest rows: type, route, per-route chapter, requester, objective',
+      role: 'All 178 quests: type, route, chapter for each route, requester and objective',
       retrieved: '2026-12-23',
     },
     {
       id: 'game8-paralogues',
       group: 'primary',
-      name: 'Game8 \u2014 List of All Paralogues',
+      name: 'Game8 - List of All Paralogues',
       url: 'https://game8.co/games/Fire-Emblem-Fortunes-Weave/archives/624240',
       type: 'primary list',
       role: 'Paralogue windows, characters and rewards',
@@ -251,28 +251,28 @@ function prepareFefw(imageMap) {
     {
       id: 'game8-perform',
       group: 'primary',
-      name: 'Game8 \u2014 List of All Perform Quests',
+      name: 'Game8 - List of All Perform Quests',
       url: 'https://game8.co/games/Fire-Emblem-Fortunes-Weave/archives/624720',
       type: 'primary list',
-      role: 'Perform quest rewards (not present on individual pages)',
+      role: 'Perform quest rewards (not on the individual pages)',
       retrieved: '2026-12-23',
     },
     {
       id: 'game8-quest-pages',
       group: 'primary',
-      name: 'Game8 \u2014 158 individual quest pages',
+      name: 'Game8 - 158 individual quest pages',
       url: null,
       type: 'primary pages',
-      role: 'Rewards, locations and per-route deadline dates; each record links to its own page',
+      role: 'Rewards, locations and deadlines for each route. Each record links to its page.',
       retrieved: '2026-12-23',
     },
     {
       id: 'game8-map',
       group: 'primary',
-      name: 'Game8 \u2014 Dagda interactive map (5 routes, 1,309 pins)',
+      name: 'Game8 - Dagda interactive map (5 routes, 1,309 pins)',
       url: null,
       type: 'primary map data',
-      role: 'Map plates, pin coordinates, classifications, titles and descriptions',
+      role: 'Map images, pin positions, categories, titles and descriptions',
       retrieved: '2026-12-23',
     },
     ...research.meta.secondarySources.map((s) => ({
@@ -292,7 +292,8 @@ function prepareFefw(imageMap) {
     world: 'Dagda',
     releaseDate: research.meta.gameReleaseDate,
     compiledAt: research.meta.asOf,
-    method: cleanText(research.meta.method),
+    method:
+      "Game8 list pages and individual quest pages are the base. All 178 records were checked by name against the Fire Emblem Wiki quest table, and every mismatch was checked against Serenes Forest, RPG Site, Polygon, SRPG Guides and Anna's Notebook where they cover the quest.",
     areas,
     pins,
     quests,
@@ -392,7 +393,8 @@ function prepareFfr(imageMap) {
     world: 'Lapis',
     releaseDate: research.releaseDate,
     compiledAt: research.generatedAt?.slice(0, 10) ?? '2026-12-23',
-    method: 'Game8 lists and the Game8 Lapis map JSON are the base dataset. Every one of the 33 quests was cross-checked against RPG Site, Fextralife, ffresonance.wiki and (where readable) IGN; PowerPyx was used for the eight character substories.',
+    method:
+      'Game8 lists and the Game8 Lapis map are the base. All 33 quests were checked against RPG Site, Fextralife, ffresonance.wiki and IGN where readable. PowerPyx was used for the eight character substories.',
     areas,
     pins,
     quests,
@@ -489,7 +491,7 @@ function prepareFf16(imageMap) {
     {
       id: 'game8-hunts',
       group: 'primary',
-      name: 'Game8 \u2014 Final Fantasy XVI: All Notorious Marks (Hunt Board)',
+      name: 'Game8 - Final Fantasy XVI: All Notorious Marks (Hunt Board)',
       url: 'https://game8.co/games/Final-Fantasy-XVI/archives/409960',
       type: 'primary list',
       role: 'Hunt ranks, locations, unlock conditions and rewards',
@@ -498,7 +500,7 @@ function prepareFf16(imageMap) {
     {
       id: 'game8-side-quests',
       group: 'primary',
-      name: 'Game8 \u2014 Final Fantasy XVI: All Side Quests',
+      name: 'Game8 - Final Fantasy XVI: All Side Quests',
       url: 'https://game8.co/games/Final-Fantasy-XVI/archives/415009',
       type: 'primary list',
       role: 'Side quest names, regions, givers, prerequisites and rewards',
@@ -507,19 +509,19 @@ function prepareFf16(imageMap) {
     {
       id: 'game8-pages',
       group: 'primary',
-      name: 'Game8 \u2014 individual mark and side-quest pages',
+      name: 'Game8 - individual mark and side-quest pages',
       url: null,
       type: 'primary pages',
-      role: 'Per-record pages linked from the trackers',
+      role: 'One page for each mark and quest, linked from the trackers',
       retrieved: '2026-12-23',
     },
     {
       id: 'game8-map',
       group: 'primary',
-      name: 'Game8 \u2014 Valisthea interactive map (5 regions, 180 pins)',
+      name: 'Game8 - Valisthea interactive map (5 regions, 180 pins)',
       url: null,
       type: 'primary map data',
-      role: 'Region plates, 32 Notorious Mark pins, 29 obelisks, 7 chronoliths and 112 chests',
+      role: 'Region maps, 32 Notorious Mark pins, 29 obelisks, 7 chronoliths and 112 chests',
       retrieved: '2026-12-23',
     },
     {
@@ -576,7 +578,7 @@ function prepareFf16(imageMap) {
     releaseDate: '2023-06-22',
     compiledAt: research.meta.compiledAt ?? '2026-12-23',
     method:
-      'Game8 list pages, per-mark and per-quest pages, and the Game8 Valisthea map JSON form the base dataset. Hunt unlocks, rewards and the Rising Tide side-quest list were cross-checked against PowerPyx, RPG Site, Push Square and the Final Fantasy Wiki; conflicts are listed rather than resolved.',
+      'Game8 list pages, mark and quest pages, and the Game8 Valisthea map are the base. Hunt unlocks, rewards and the Rising Tide quest list were checked against PowerPyx, RPG Site, Push Square and the Final Fantasy Wiki.',
     areas,
     pins,
     hunts,
@@ -646,8 +648,7 @@ function prepareMeta(fefw, ffr, ff16) {
         contradictions: fefw.contradictions.length,
         defects: defects,
       },
-      blurb:
-        'One continent, five route maps: 1,309 pins, 178 requests and paralogues, and a deadline ledger for every route.',
+      blurb: 'Five route maps with 1,309 pins and 178 requests and paralogues.',
       facts: ['5 routes', '17 pin types', '7 request types'],
     },
     {
@@ -668,8 +669,7 @@ function prepareMeta(fefw, ffr, ff16) {
         contradictions: ffr.contradictions.length,
         defects: 0,
       },
-      blurb:
-        'The Lapis world map with all 170 pins and all 33 sub quests and character side quests, each matched to its map pin.',
+      blurb: 'The Lapis world map with 170 pins and 33 quests, each linked to its map pin.',
       facts: ['33 pinned quests', '8 pin types', '7 regions'],
     },
     {
@@ -691,7 +691,7 @@ function prepareMeta(fefw, ffr, ff16) {
         defects: 0,
       },
       blurb:
-        'Five region plates, a hunt board synced pin-for-pin to the map, and 87 side quests across the base game and The Rising Tide.',
+        'Five region maps, a hunt board linked pin for pin to the map, and 87 side quests from the base game and The Rising Tide.',
       facts: ['5 regions', '32 marks', '76 + 11 quests'],
     },
   ];

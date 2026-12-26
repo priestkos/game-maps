@@ -9,6 +9,7 @@ import { formatNumber } from '../lib/map';
 import { GamePageHeader, GameTabs } from '../components/GameHeader';
 import { MapCanvas, type MapFocus } from '../components/MapCanvas';
 import {
+  Checkbox,
   ChipButton,
   DataError,
   DataLoading,
@@ -84,10 +85,10 @@ function RouteTable({ quest }: { quest: FefwQuest }) {
     <table className="w-full border-collapse text-left text-[12px]">
       <thead>
         <tr className="text-faint">
-          <th className="pb-2 font-normal">Route</th>
-          <th className="pb-2 font-normal">Chapter</th>
-          <th className="pb-2 font-normal">Accept by</th>
-          <th className="pb-2 font-normal">Runs?</th>
+          <th className="pb-2 font-medium">Route</th>
+          <th className="pb-2 font-medium">Chapter</th>
+          <th className="pb-2 font-medium">Deadline</th>
+          <th className="pb-2 font-medium">Available?</th>
         </tr>
       </thead>
       <tbody>
@@ -140,7 +141,7 @@ function QuestDetails({ quest }: { quest: FefwQuest }) {
                   )}
                 </span>
               ) : (
-                <span className="text-faint">No rewards listed on Game8</span>
+                <span className="text-faint">No rewards listed</span>
               )}
             </dd>
             {quest.recruitableCharacter && (
@@ -179,13 +180,13 @@ function QuestDetails({ quest }: { quest: FefwQuest }) {
         </div>
 
         <div>
-          <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-faint">Chapters and deadlines by route</p>
-          <div className="mt-3">
+          <p className="text-[12px] font-semibold text-faint">Chapters and deadlines</p>
+          <div className="mt-2.5">
             <RouteTable quest={quest} />
           </div>
           {quest.dataQuality.length > 0 && (
-            <div className="mt-4 border-l border-[#6B4A2E] pl-3">
-              <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#C9A36A]">Data notes</p>
+            <div className="mt-4 border-t border-line pt-3">
+              <p className="text-[12px] font-semibold text-[#C9A36A]">Data notes</p>
               <ul className="mt-1.5 space-y-1 text-[12px] leading-relaxed text-mist">
                 {quest.dataQuality.map((note) => (
                   <li key={note}>{note}</li>
@@ -278,27 +279,23 @@ function RequestsPanel({ data }: { data: FefwData }) {
     <div id="panel-requests" role="tabpanel" aria-labelledby="tab-requests" className="mx-auto max-w-[1360px] px-4 py-10 sm:px-6 lg:px-10 lg:py-14">
       <div className="flex flex-col gap-6 border-b border-line pb-7 md:flex-row md:items-end md:justify-between">
         <div>
-          <p className="kicker">The request ledger</p>
-          <h2 className="mt-2.5 font-display text-[clamp(1.8rem,3vw,2.35rem)] leading-tight text-ivory">
-            Every request, kindness and paralogue
+          <h2 className="text-[clamp(1.6rem,2.6vw,2rem)] font-semibold leading-tight tracking-[-0.02em] text-ivory">
+            Requests
           </h2>
-          <p className="mt-3 max-w-[68ch] text-[13.5px] leading-relaxed text-mist">
-            All 178 records as Game8 lists them, with per-route chapters and deadlines pulled from the individual quest
-            pages. Route letters in Game8&rsquo;s single-line chapter string are unreliable, so the route table is the
-            source of truth here.
+          <p className="mt-2.5 max-w-[70ch] text-[13.5px] leading-relaxed text-mist">
+            All 178 requests as Game8 lists them, with the chapter and deadline for each route. Where Game8&rsquo;s
+            chapter text is unclear, the route table is the source of truth.
           </p>
         </div>
         <div className="w-full max-w-[280px] shrink-0">
-          <div className="flex items-baseline justify-between gap-3 font-mono text-[11px]">
-            <span className="uppercase tracking-[0.12em] text-faint">Recorded</span>
+          <div className="flex items-baseline justify-between gap-3 font-mono text-[11.5px]">
+            <span className="text-faint">Marked</span>
             <span className="tabular">
               <span className="text-brasslight">{formatNumber(doneAll)}</span> / {formatNumber(data.quests.length)}
             </span>
           </div>
-          <Meter value={doneAll} total={data.quests.length} label="Fortune's Weave requests recorded" className="mt-2" />
-          <p className="mt-2 text-[11.5px] text-faint">
-            {formatNumber(data.quests.length - doneAll)} still open on this browser
-          </p>
+          <Meter value={doneAll} total={data.quests.length} label="Fortune's Weave requests marked" className="mt-2" />
+          <p className="mt-2 text-[12px] text-faint">{formatNumber(data.quests.length - doneAll)} still open</p>
         </div>
       </div>
 
@@ -307,7 +304,7 @@ function RequestsPanel({ data }: { data: FefwData }) {
           <SearchField
             value={query}
             onChange={setQuery}
-            placeholder="Search request, requester, location…"
+            placeholder="Search requests"
             label="Search requests"
             className="w-full sm:w-[300px]"
           />
@@ -354,7 +351,7 @@ function RequestsPanel({ data }: { data: FefwData }) {
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="mr-1 font-mono text-[10.5px] uppercase tracking-[0.12em] text-faint">Type</span>
+          <span className="mr-1 text-[12px] text-faint">Type</span>
           <ChipButton active={type === 'All'} onClick={() => setType('All')} count={data.quests.length}>
             All
           </ChipButton>
@@ -368,12 +365,12 @@ function RequestsPanel({ data }: { data: FefwData }) {
       </div>
 
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
-        <p role="status" aria-live="polite" className="font-mono text-[11px] text-faint tabular">
-          Showing {formatNumber(visible.length)} of {formatNumber(filtered.length)} matching ·{' '}
-          {formatNumber(data.quests.length)} in the ledger
+        <p role="status" aria-live="polite" className="text-[12px] text-faint tabular">
+          Showing {formatNumber(visible.length)} of {formatNumber(filtered.length)}
+          {filtersActive ? ` matching (${formatNumber(data.quests.length)} total)` : ' requests'}
         </p>
         {filtersActive && (
-          <button type="button" onClick={resetFilters} className="text-[12px] text-brass transition-colors hover:text-brasslight">
+          <button type="button" onClick={resetFilters} className="text-[12.5px] text-brass transition-colors hover:text-brasslight">
             Clear filters
           </button>
         )}
@@ -382,14 +379,14 @@ function RequestsPanel({ data }: { data: FefwData }) {
       {visible.length === 0 ? (
         <div className="mt-4">
           <EmptyState
-            title="No requests match those filters"
+            title="No requests match these filters"
             action={
               <button type="button" className="btn btn-outline btn-sm" onClick={resetFilters}>
                 Clear filters
               </button>
             }
           >
-            Try a shorter search, or set the route and chapter back to all. The ledger holds 178 records.
+            Try a shorter search, or set the route and chapter filters back to all. All 178 requests are still here.
           </EmptyState>
         </div>
       ) : (
@@ -401,12 +398,10 @@ function RequestsPanel({ data }: { data: FefwData }) {
             return (
               <li key={quest.id} className="border-b border-line">
                 <div className="flex items-start gap-3 py-3.5">
-                  <input
-                    type="checkbox"
-                    className="mt-1"
+                  <Checkbox
                     checked={done}
                     onChange={() => toggleQuest('fefw', quest.id)}
-                    aria-label={`Mark ${quest.name} as ${done ? 'not complete' : 'complete'}`}
+                    label={`Mark ${quest.name} as ${done ? 'not complete' : 'complete'}`}
                   />
                   <button
                     type="button"
@@ -424,7 +419,7 @@ function RequestsPanel({ data }: { data: FefwData }) {
                         >
                           {quest.name}
                         </span>
-                        <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.08em] text-faint">
+                        <span className="inline-flex items-center gap-1.5 text-[11.5px] text-faint">
                           <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: typeColor(quest.questType) }} aria-hidden="true" />
                           {quest.questType}
                         </span>
@@ -467,7 +462,7 @@ function RequestsPanel({ data }: { data: FefwData }) {
 
       {visible.length < filtered.length && (
         <button type="button" className="btn btn-outline mt-6 w-full" onClick={() => setLimit((n) => n + 40)}>
-          Show 40 more · {formatNumber(filtered.length - visible.length)} remaining
+          Show 40 more ({formatNumber(filtered.length - visible.length)} left)
         </button>
       )}
     </div>
@@ -483,40 +478,36 @@ function ContradictionsPanel({ data }: { data: FefwData }) {
       className="mx-auto max-w-[1360px] px-4 py-10 sm:px-6 lg:px-10 lg:py-14"
     >
       <div className="max-w-[78ch]">
-        <p className="kicker">The margin notes</p>
-        <h2 className="mt-2.5 font-display text-[clamp(1.8rem,3vw,2.35rem)] leading-tight text-ivory">
-          {data.contradictions.length} disagreements and {data.game8DataDefects.length} Game8 defects
+        <h2 className="text-[clamp(1.6rem,2.6vw,2rem)] font-semibold leading-tight tracking-[-0.02em] text-ivory">
+          {data.contradictions.length} guide conflicts and {data.game8DataDefects.length} Game8 errors
         </h2>
-        <p className="mt-3 text-[13.5px] leading-relaxed text-mist">
-          The places where secondary sources read differently, plus defects inside Game8&rsquo;s own records. Every
-          entry links to the source that disagrees.
+        <p className="mt-2.5 text-[13.5px] leading-relaxed text-mist">
+          Places where another guide gives a different answer, plus errors inside Game8&rsquo;s own records. Each entry
+          links to the source that disagrees.
         </p>
       </div>
 
-      <div className="mt-7">
+      <div className="mt-6">
         <ContradictionPolicy />
       </div>
 
-      <h3 className="mt-10 border-t border-brass/30 pt-5 font-display text-[20px] text-ivory">
-        Cross-source disagreements
-      </h3>
-      <div className="mt-4">
+      <h3 className="mt-9 border-t border-line pt-5 text-[17px] font-semibold text-ivory">Guide conflicts</h3>
+      <div className="mt-3">
         <ContradictionsList items={data.contradictions} idPrefix="fefw" accent={summary.accent} />
       </div>
 
-      <h3 className="mt-12 font-display text-[20px] text-ivory">Game8 data defects</h3>
+      <h3 className="mt-10 text-[17px] font-semibold text-ivory">Game8 errors</h3>
       <p className="mt-2 max-w-[76ch] text-[13px] leading-relaxed text-mist">
-        Internal problems in Game8&rsquo;s own records. These are not disagreements with other guides; they are places
-        where the data needs a correction to be usable.
+        Problems in Game8&rsquo;s own records that needed a fix before the data could be used.
       </p>
-      <div className="mt-4">
+      <div className="mt-3">
         <DefectsList items={data.game8DataDefects} accent={summary.accent} />
       </div>
 
-      <p className="mt-8 text-[12.5px] text-faint">
-        Every count and source for all three worlds is collected on the{' '}
+      <p className="mt-7 text-[12.5px] text-faint">
+        All counts and sources for the three games are on the{' '}
         <Link to="/sources" className="link-brass">
-          Sources &amp; contradictions
+          Sources and conflicts
         </Link>{' '}
         page.
       </p>
@@ -543,6 +534,9 @@ function MapPanel({ data }: { data: FefwData }) {
 
   const areaCats = useMemo(() => Array.from(areaCounts.keys()), [areaCounts]);
 
+  // Only depend on the progress set while hiding found pins, so ticking a pin
+  // does not rebuild the marker layer and close its open popup.
+  const hiddenPins = hideFound ? state.fefw.pins : null;
   const filteredPins = useMemo(() => {
     const q = pinSearch.trim().toLowerCase();
     return areaPins.filter((pin) => {
@@ -551,10 +545,10 @@ function MapPanel({ data }: { data: FefwData }) {
         const haystack = `${pin.title} ${pin.description} ${pin.classification} ${pin.region ?? ''}`.toLowerCase();
         if (!haystack.includes(q)) return false;
       }
-      if (hideFound && state.fefw.pins.has(pin.id)) return false;
+      if (hiddenPins && hiddenPins.has(pin.id)) return false;
       return true;
     });
-  }, [areaPins, enabledCats, pinSearch, hideFound, state.fefw.pins]);
+  }, [areaPins, enabledCats, pinSearch, hiddenPins]);
 
   const doneInArea = useMemo(
     () => areaPins.filter((pin) => state.fefw.pins.has(pin.id)).length,
@@ -606,11 +600,8 @@ function MapPanel({ data }: { data: FefwData }) {
   return (
     <div id="panel-map" role="tabpanel" aria-labelledby="tab-map">
       <div className="border-b border-line bg-panel/40">
-        <div className="mx-auto flex max-w-[1600px] items-center gap-4 px-4 py-2.5 sm:px-6 lg:px-10">
-          <span className="hidden shrink-0 font-mono text-[10.5px] uppercase tracking-[0.14em] text-faint sm:inline">
-            Route map
-          </span>
-          <div className="no-scrollbar flex items-center gap-1 overflow-x-auto">
+        <div className="mx-auto flex max-w-[1600px] items-center gap-4 px-4 py-1.5 sm:px-6 lg:px-10">
+          <div className="flex flex-wrap items-center gap-x-1">
             {data.areas.map((item) => {
               const count = data.pins.filter((pin) => pin.area === item.title).length;
               const selected = item.id === activeAreaId;
@@ -637,7 +628,7 @@ function MapPanel({ data }: { data: FefwData }) {
       </div>
 
       <div className="grid lg:grid-cols-[minmax(0,1fr)_400px] xl:grid-cols-[minmax(0,1fr)_430px]">
-        <div className="relative h-[54vh] min-h-[360px] border-b border-line lg:sticky lg:top-16 lg:h-[calc(100vh-64px)] lg:border-b-0">
+        <div className="relative h-[54vh] min-h-[360px] border-b border-line lg:sticky lg:top-14 lg:h-[calc(100vh-56px)] lg:border-b-0">
           <MapCanvas
             game="fefw"
             image={area.image}
@@ -649,11 +640,11 @@ function MapPanel({ data }: { data: FefwData }) {
           />
         </div>
 
-        <aside className="flex flex-col border-line bg-panel lg:sticky lg:top-16 lg:h-[calc(100vh-64px)] lg:border-l">
+        <aside className="flex flex-col border-line bg-panel lg:sticky lg:top-14 lg:h-[calc(100vh-56px)] lg:border-l">
           <div className="shrink-0 border-b border-line p-4 lg:p-5">
             <div className="flex items-baseline justify-between gap-3">
-              <h2 className="font-display text-[19px] leading-tight text-ivory">{area.title} pins</h2>
-              <span className="font-mono text-[11px] text-faint tabular">
+              <h2 className="text-[17px] font-semibold leading-tight text-ivory">{area.title} pins</h2>
+              <span className="font-mono text-[11.5px] text-faint tabular">
                 <span className="text-brasslight">{formatNumber(doneInArea)}</span> / {formatNumber(areaPins.length)} found
               </span>
             </div>
@@ -662,13 +653,13 @@ function MapPanel({ data }: { data: FefwData }) {
             <SearchField
               value={pinSearch}
               onChange={setPinSearch}
-              placeholder="Search pins on this map…"
+              placeholder="Search pins on this map"
               label="Search map pins"
               className="mt-4"
             />
 
             <div className="mt-4 flex items-center justify-between gap-3">
-              <p className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-faint">Pin types</p>
+              <p className="text-[12px] text-faint">Pin types</p>
               {enabledCats !== null && (
                 <button
                   type="button"
@@ -683,7 +674,7 @@ function MapPanel({ data }: { data: FefwData }) {
             <div className="mt-1.5">
               {groupedCats.map((group) => (
                 <div key={group.title} className="mt-2.5">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-faint/85">{group.title}</p>
+                  <p className="text-[11.5px] text-faint">{group.title}</p>
                   <div className="mt-1.5 flex flex-wrap gap-1.5">
                     {group.cats.map((cat) => (
                       <ChipButton
@@ -706,7 +697,7 @@ function MapPanel({ data }: { data: FefwData }) {
             </div>
 
             <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-              <label className="flex cursor-pointer items-center gap-2 text-[12px] text-mist">
+              <label className="flex cursor-pointer items-center gap-2 text-[12.5px] text-mist">
                 <input type="checkbox" checked={hideFound} onChange={(event) => setHideFound(event.target.checked)} />
                 Hide pins already found
               </label>
@@ -735,12 +726,10 @@ function MapPanel({ data }: { data: FefwData }) {
                   const done = isPinDone('fefw', pin.id);
                   return (
                     <li key={pin.id} className="flex items-start gap-2.5 border-b border-line/70 px-4 py-2.5 lg:px-5">
-                      <input
-                        type="checkbox"
-                        className="mt-[3px]"
+                      <Checkbox
                         checked={done}
                         onChange={() => togglePin('fefw', pin.id)}
-                        aria-label={`Mark ${pin.title} as ${done ? 'not found' : 'found'}`}
+                        label={`Mark ${pin.title} as ${done ? 'not found' : 'found'}`}
                       />
                       <button
                         type="button"
@@ -754,10 +743,10 @@ function MapPanel({ data }: { data: FefwData }) {
                           aria-hidden="true"
                         />
                         <span className="min-w-0 flex-1">
-                          <span className={`block truncate text-[13px] ${done ? 'text-faint line-through decoration-faint/50' : 'text-ivory/95'}`}>
+                          <span className={`block text-[13px] leading-snug ${done ? 'text-faint line-through decoration-faint/50' : 'text-ivory/95'}`}>
                             {pin.title}
                           </span>
-                          <span className="mt-0.5 block truncate text-[11.5px] text-faint">
+                          <span className="mt-0.5 block text-[11.5px] leading-snug text-faint">
                             {pin.classification}
                             {pin.region ? ` · ${pin.region}` : ''}
                           </span>
@@ -796,12 +785,12 @@ export function FefwPage() {
     <>
       <GamePageHeader
         summary={summary}
-        lede="Five routes across Dagda: 1,309 map pins plus every subquest, kindness, perform, supply run, recruitment request and paralogue, checked against six secondary sources."
+        lede="Five route maps with 1,309 pins and 178 requests, each with the chapter and deadline for every route."
         stats={[
           { label: 'Map pins', value: formatNumber(data.pins.length) },
           { label: 'Requests', value: formatNumber(data.quests.length) },
-          { label: 'Disagreements', value: formatNumber(data.contradictions.length) },
-          { label: 'Game8 defects', value: formatNumber(data.game8DataDefects.length) },
+          { label: 'Conflicts', value: formatNumber(data.contradictions.length) },
+          { label: 'Game8 errors', value: formatNumber(data.game8DataDefects.length) },
         ]}
       />
       <GameTabs
@@ -810,9 +799,9 @@ export function FefwPage() {
         active={tab}
         onChange={setTab}
         tabs={[
-          { id: 'map', label: 'Map & pins', count: data.pins.length },
+          { id: 'map', label: 'Map and pins', count: data.pins.length },
           { id: 'requests', label: 'Requests', count: data.quests.length },
-          { id: 'contradictions', label: 'Contradictions', count: data.contradictions.length },
+          { id: 'contradictions', label: 'Conflicts', count: data.contradictions.length },
         ]}
       />
       {tab === 'map' && <MapPanel data={data} />}
