@@ -12,7 +12,6 @@ import type { GameId } from '../types';
 import {
   emptyProgress,
   loadProgress,
-  parseImport,
   saveProgress,
   totalMarks,
   type ProgressState,
@@ -33,7 +32,7 @@ interface ProgressContextValue {
   toggleQuest: (game: GameId, questId: string) => void;
   toggleHunt: (huntId: number, pinId: string) => void;
   resetAll: () => void;
-  importProgress: (text: string) => { ok: true; marks: number } | { ok: false; error: string };
+  importProgress: (progress: ProgressState) => void;
   counts: (game: GameId) => GameCounts;
   totalDone: number;
 }
@@ -102,12 +101,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
 
   const resetAll = useCallback(() => setState(emptyProgress()), []);
 
-  const importProgress = useCallback((text: string) => {
-    const result = parseImport(text);
-    if (!result.ok) return result;
-    setState(result.progress);
-    return { ok: true as const, marks: result.marks };
-  }, []);
+  const importProgress = useCallback((progress: ProgressState) => setState(progress), []);
 
   const counts = useCallback(
     (game: GameId): GameCounts => ({

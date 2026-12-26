@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState, type ChangeEvent } from 'react';
 import manifestJson from '../data/manifest.json';
 import type { Manifest } from '../types';
 import { useProgress } from '../context/ProgressContext';
-import { exportPayload, totalMarks } from '../lib/progress';
+import { exportPayload, parseImport, totalMarks } from '../lib/progress';
 import { formatNumber } from '../lib/map';
 import { CloseIcon, DownloadIcon, UploadIcon } from './icons';
 
@@ -62,8 +62,12 @@ export function ProgressDialog({ open, onClose }: Props) {
     if (!file) return;
     try {
       const text = await file.text();
-      const result = importProgress(text);
+      const result = parseImport(text);
       if (result.ok) {
+        if (!dialogRef.current?.open) return;
+        const preview = `Replace all three games? ${totalMarks(state)} marked records now, ${result.marks} after import. Missing lists will be cleared. This cannot be undone.`;
+        if (!window.confirm(preview)) return;
+        importProgress(result.progress);
         setConfirmReset(false);
         setMessage({
           kind: 'ok',

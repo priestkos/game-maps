@@ -33,25 +33,23 @@ export const emptyProgress = (): ProgressState => ({
   ff16: emptyBuckets(),
 });
 
-const toSet = (value: unknown): Set<string> => {
-  if (!Array.isArray(value)) return new Set();
-  return new Set(value.filter((v): v is string => typeof v === 'string'));
-};
-
-function bucketsFrom(value: unknown): GameBuckets {
-  const obj = (value ?? {}) as Record<string, unknown>;
-  return { pins: toSet(obj.pins), quests: toSet(obj.quests), hunts: toSet(obj.hunts) };
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return value !== null && typeof value === 'object' && !Array.isArray(value);
 }
 
 export function progressFromRoot(root: unknown): ProgressState | null {
-  if (!root || typeof root !== 'object') return null;
-  const obj = root as Record<string, unknown>;
-  if (!('fefw' in obj) && !('ffr' in obj) && !('ff16' in obj)) return null;
-  return {
-    fefw: bucketsFrom(obj.fefw),
-    ffr: bucketsFrom(obj.ffr),
-    ff16: bucketsFrom(obj.ff16),
-  };
+  if (!isRecord(root) || !Object.keys(root).length) return null;
+  const state = emptyProgress();
+  for (const [game, data] of Object.entries(root)) {
+    if (game !== 'ff16' && game !== 'ffr' && game !== 'fefw') return null;
+    if (!isRecord(data) || !Object.keys(data).length) return null;
+    for (const [bucket, ids] of Object.entries(data)) {
+      if (bucket !== 'pins' && bucket !== 'quests' && bucket !== 'hunts') return null;
+      if (!Array.isArray(ids) || !ids.every(id => typeof id === 'string' && id.trim())) return null;
+      state[game][bucket] = new Set(ids);
+    }
+  }
+  return state;
 }
 
 export function loadProgress(): ProgressState {
@@ -114,17 +112,15 @@ export function parseImport(text: string): ImportResult {
     return { ok: false, error: 'That file does not contain a Game Maps progress export.' };
   }
   const root = parsed as Record<string, unknown>;
-  if ('app' in root) {
-    if (root.app !== EXPORT_APP) {
-      return { ok: false, error: 'That file was not exported from Game Maps.' };
-    }
-    if (root.version !== EXPORT_VERSION) {
-      return { ok: false, error: `Unsupported progress file version (${String(root.version)}). This atlas reads version ${EXPORT_VERSION}.` };
-    }
+  if ('app' in root && root.app !== EXPORT_APP) {
+    return { ok: false, error: 'That file was not exported from Game Maps.' };
   }
-  const progress = progressFromRoot(root.progress ?? root);
+  if (('app' in root || 'version' in root) && root.version !== EXPORT_VERSION) {
+    return { ok: false, error: `This atlas reads version ${EXPORT_VERSION} progress files.` };
+  }
+  const progress = progressFromRoot('progress' in root ? root.progress : root);
   if (!progress) {
-    return { ok: false, error: 'No checklist data (fefw, ffr or ff16) was found in that file.' };
+    return { ok: false, error: 'Invalid checklist. Expected lists of pin, quest or hunt IDs as strings.' };
   }
   return { ok: true, progress, marks: totalMarks(progress) };
 }
