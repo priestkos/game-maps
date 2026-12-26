@@ -13,6 +13,7 @@
  * Run: npm run verify   (after npm run build)
  */
 import fs from 'node:fs';
+import { checkLinks } from './ffr-links.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -170,13 +171,7 @@ function main() {
   check(ffr.pins.length === 170, `pins = 170 (got ${ffr.pins.length})`);
   check(ffr.quests.length === 33, `quests = 33 (got ${ffr.quests.length})`);
   check(ffr.contradictions.length === 14, `contradictions = 14 (got ${ffr.contradictions.length})`);
-  const pinIds = new Set(ffr.pins.map((pin) => pin.id));
-  const badQuestPin = ffr.quests.filter((quest) => !pinIds.has(quest.pinId) || !ffr.pins.find((pin) => pin.id === quest.pinId)?.questIds?.includes(quest.id));
-  check(badQuestPin.length === 0, 'all 33 quests resolve to a pin that references them back');
-  const questIds = new Set(ffr.quests.map((quest) => quest.id));
-  const badContra = ffr.quests.flatMap((quest) => quest.contradictionIds.filter((id) => !ffr.contradictions.some((c) => c.id === id)));
-  check(badContra.length === 0, 'every quest contradiction reference resolves');
-  check(ffr.quests.every((quest) => !quest.contradictionIds.length || questIds.has(quest.id)), 'contradiction ids are attached to existing quests');
+  checkLinks(ffr, check);
   validatePins('ffr', ffr);
 
   console.log('\nFinal Fantasy XVI');
