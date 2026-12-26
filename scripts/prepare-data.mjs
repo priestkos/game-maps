@@ -797,6 +797,7 @@ function main() {
   writeJSON('public/data/ffr.json', ffr);
   writeJSON('public/data/ff16.json', ff16);
   writeJSON('public/data/sources.json', audit);
+  writeJSON('src/data/huntPins.json', Object.fromEntries(ff16.hunts.map(hunt => [hunt.id, hunt.game8MapPinId])));
   writeJSON('src/data/manifest.json', manifest);
 
   console.log('\nCounts');

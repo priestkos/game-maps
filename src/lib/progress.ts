@@ -1,3 +1,4 @@
+import huntPins from '../data/huntPins.json' with { type: 'json' };
 import type { GameId } from '../types';
 
 export const STORAGE_KEY = 'game-maps:progress:v1';
@@ -47,6 +48,14 @@ export function progressFromRoot(root: unknown): ProgressState | null {
       if (bucket !== 'pins' && bucket !== 'quests' && bucket !== 'hunts') return null;
       if (!Array.isArray(ids) || !ids.every(id => typeof id === 'string' && id.trim())) return null;
       state[game][bucket] = new Set(ids);
+    }
+  }
+  // Older saves may have recorded only one half of a Notorious Mark.
+  const { hunts, pins } = state.ff16;
+  for (const [hunt, pin] of Object.entries(huntPins)) {
+    if (hunts.has(hunt) || pins.has(pin)) {
+      hunts.add(hunt);
+      pins.add(pin);
     }
   }
   return state;

@@ -33,3 +33,19 @@ test('restore control checks confirmation before replacement', () => {
   const source = readFileSync(new URL('../src/components/ProgressDialog.tsx', import.meta.url), 'utf8');
   assert.match(source, /if \(!window\.confirm\([\s\S]*?return;[\s\S]*?importProgress\(result.progress\)/);
 });
+
+const ff16 = JSON.parse(readFileSync(new URL('../public/data/ff16.json', import.meta.url)));
+
+test('every hunt and pin pair is restored in either direction on import and load', () => {
+  for (const { id, game8MapPinId } of ff16.hunts) {
+    for (const bucket of [{ hunts: [String(id)] }, { pins: [game8MapPinId] }]) {
+      const file = { version: 1, progress: { ff16: bucket } };
+      globalThis.window = { localStorage: { getItem: () => JSON.stringify(file) } };
+      for (const state of [parse(file).progress, p.loadProgress()]) {
+        assert.deepEqual([...state.ff16.pins], [game8MapPinId]);
+        assert.deepEqual([...state.ff16.hunts], [String(id)]);
+        assert.equal(parse(p.exportPayload(state)).marks, 2);
+      }
+    }
+  }
+});
