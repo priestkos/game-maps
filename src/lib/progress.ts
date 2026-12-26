@@ -231,7 +231,9 @@ export function parseImport(text: string): ImportResult {
   if (('app' in root || 'version' in root) && root.version !== EXPORT_VERSION) {
     return { ok: false, error: `This atlas reads version ${EXPORT_VERSION} progress files.` };
   }
-  const progress = progressFromRoot('progress' in root ? root.progress : root);
+  // Older files put the game lists beside the export metadata.
+  const { app, version, exportedAt, ...lists } = root;
+  const progress = progressFromRoot('progress' in root ? root.progress : lists);
   if (!progress) {
     return { ok: false, error: 'Invalid checklist. Expected lists of pin, quest or hunt IDs as strings.' };
   }

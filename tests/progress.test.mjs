@@ -20,7 +20,10 @@ test('reject the whole file rather than dropping malformed marks', () => {
 test('empty exports are valid, as are partial legacy lists and storage envelopes', () => {
   assert.equal(parse(p.exportPayload(p.emptyProgress())).marks, 0);
   const progress = { ffr: { quests: ['one'] } };
-  for (const data of [progress, { progress }, { version: 1, progress }]) assert.equal(parse(data).marks, 1);
+  for (const data of [progress, { progress }, { version: 1, progress }, { version: 1, ...progress },
+    { app: 'game-maps', version: 1, ...progress }]) {
+    assert.equal(parse(data).marks, 1);
+  }
 });
 
 test('round trip a marked export', () => {
