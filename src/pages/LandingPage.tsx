@@ -132,7 +132,7 @@ export function LandingPage() {
             <div>
               <h2 className="text-[26px] font-semibold leading-tight tracking-[-0.02em] text-ivory">Pick a game</h2>
               <p className="mt-2 max-w-[58ch] text-[13.5px] leading-relaxed text-mist">
-                Three games and one progress list. Your marks are saved in this browser.
+                Three games and one progress list. Your marks stay in this browser.
               </p>
             </div>
             <button type="button" className="btn btn-outline btn-sm self-start md:self-auto" onClick={() => setDialogOpen(true)}>

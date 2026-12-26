@@ -2,17 +2,16 @@ import {
   createContext,
   useCallback,
   useContext,
-  useEffect,
+  useSyncExternalStore,
   useMemo,
-  useRef,
   useState,
   type ReactNode,
 } from 'react';
 import type { GameId } from '../types';
 import {
   emptyProgress,
-  loadProgress,
-  saveProgress,
+  createProgressStore,
+  type SaveStatus,
   totalMarks,
   type ProgressState,
 } from '../lib/progress';
@@ -31,77 +30,39 @@ interface ProgressContextValue {
   togglePin: (game: GameId, pinId: string, huntId?: number) => void;
   toggleQuest: (game: GameId, questId: string) => void;
   toggleHunt: (huntId: number, pinId: string) => void;
-  resetAll: () => void;
-  importProgress: (progress: ProgressState) => void;
+  warning: string;
+  resetAll: () => Promise<SaveStatus>;
+  importProgress: (progress: ProgressState) => Promise<SaveStatus>;
   counts: (game: GameId) => GameCounts;
   totalDone: number;
 }
 
 const ProgressContext = createContext<ProgressContextValue | null>(null);
 
-function withSetValue(set: Set<string>, id: string, next: boolean): Set<string> {
-  const copy = new Set(set);
-  if (next) copy.add(id);
-  else copy.delete(id);
-  return copy;
-}
-
 export function ProgressProvider({ children }: { children: ReactNode }) {
-  const [state, setState] = useState<ProgressState>(() => loadProgress());
-  const firstRun = useRef(true);
-
-  useEffect(() => {
-    if (firstRun.current) {
-      firstRun.current = false;
-      return;
-    }
-    saveProgress(state);
-  }, [state]);
+  const [store] = useState(createProgressStore);
+  const snapshot = useSyncExternalStore(store.subscribe, store.getSnapshot);
+  const { state, warning } = snapshot;
 
   const isPinDone = useCallback((game: GameId, pinId: string) => state[game].pins.has(pinId), [state]);
   const isQuestDone = useCallback((game: GameId, questId: string) => state[game].quests.has(questId), [state]);
   const isHuntDone = useCallback((huntId: number) => state.ff16.hunts.has(String(huntId)), [state]);
 
-  const togglePin = useCallback((game: GameId, pinId: string, huntId?: number) => {
-    setState((prev) => {
-      const bucket = prev[game];
-      const next = !bucket.pins.has(pinId);
-      const pins = withSetValue(bucket.pins, pinId, next);
-      if (game === 'ff16' && huntId != null) {
-        const hunts = withSetValue(bucket.hunts, String(huntId), next);
-        return { ...prev, ff16: { ...bucket, pins, hunts } };
-      }
-      return { ...prev, [game]: { ...bucket, pins } };
-    });
-  }, []);
+  const togglePin = useCallback((game: GameId, pinId: string) => {
+    void store.mark(snapshot, game, 'pins', pinId, !snapshot.state[game].pins.has(pinId));
+  }, [store, snapshot]);
 
   const toggleQuest = useCallback((game: GameId, questId: string) => {
-    setState((prev) => {
-      const bucket = prev[game];
-      const next = !bucket.quests.has(questId);
-      return { ...prev, [game]: { ...bucket, quests: withSetValue(bucket.quests, questId, next) } };
-    });
-  }, []);
+    void store.mark(snapshot, game, 'quests', questId, !snapshot.state[game].quests.has(questId));
+  }, [store, snapshot]);
 
-  // A Notorious Mark is one creature recorded in two places: the map pin and the hunt board.
-  const toggleHunt = useCallback((huntId: number, pinId: string) => {
-    setState((prev) => {
-      const bucket = prev.ff16;
-      const next = !bucket.hunts.has(String(huntId));
-      return {
-        ...prev,
-        ff16: {
-          pins: withSetValue(bucket.pins, pinId, next),
-          hunts: withSetValue(bucket.hunts, String(huntId), next),
-          quests: bucket.quests,
-        },
-      };
-    });
-  }, []);
+  const toggleHunt = useCallback((huntId: number) => {
+    const id = String(huntId);
+    void store.mark(snapshot, 'ff16', 'hunts', id, !snapshot.state.ff16.hunts.has(id));
+  }, [store, snapshot]);
 
-  const resetAll = useCallback(() => setState(emptyProgress()), []);
-
-  const importProgress = useCallback((progress: ProgressState) => setState(progress), []);
+  const resetAll = useCallback(() => store.replace(snapshot, emptyProgress()), [store, snapshot]);
+  const importProgress = useCallback((progress: ProgressState) => store.replace(snapshot, progress), [store, snapshot]);
 
   const counts = useCallback(
     (game: GameId): GameCounts => ({
@@ -115,6 +76,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   const value = useMemo<ProgressContextValue>(
     () => ({
       state,
+      warning,
       isPinDone,
       isQuestDone,
       isHuntDone,
@@ -126,7 +88,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       counts,
       totalDone: totalMarks(state),
     }),
-    [state, isPinDone, isQuestDone, isHuntDone, togglePin, toggleQuest, toggleHunt, resetAll, importProgress, counts],
+    [state, warning, isPinDone, isQuestDone, isHuntDone, togglePin, toggleQuest, toggleHunt, resetAll, importProgress, counts],
   );
 
   return <ProgressContext.Provider value={value}>{children}</ProgressContext.Provider>;

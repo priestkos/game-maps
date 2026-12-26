@@ -61,25 +61,129 @@ export function progressFromRoot(root: unknown): ProgressState | null {
   return state;
 }
 
-export function loadProgress(): ProgressState {
+interface Snapshot {
+  state: ProgressState;
+  raw: string | null;
+  generation: string;
+  warning: string;
+}
+
+const unsaved = 'Changes in this tab may not be saved. Use Progress → Export progress before leaving.';
+const conflict = 'Progress changed in another tab. Your last change was not applied. Review the list and try again.';
+
+function readSnapshot(): Snapshot | null {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return emptyProgress();
-    const parsed = JSON.parse(raw) as { version?: number; progress?: unknown };
-    if (parsed?.version !== EXPORT_VERSION) return emptyProgress();
-    return progressFromRoot(parsed.progress) ?? emptyProgress();
+    if (raw === null) return { state: emptyProgress(), raw, generation: '', warning: '' };
+    const parsed = JSON.parse(raw);
+    const state = parsed?.version === EXPORT_VERSION && progressFromRoot(parsed.progress);
+    if (!state || (parsed.generation !== undefined && typeof parsed.generation !== 'string')) return null;
+    return { state, raw, generation: parsed.generation ?? '', warning: '' };
   } catch {
-    return emptyProgress();
+    return null;
   }
 }
 
-export function saveProgress(state: ProgressState): void {
+export function loadProgress(): ProgressState {
+  return readSnapshot()?.state ?? emptyProgress();
+}
+
+export function saveProgress(state: ProgressState, generation: string): string | false {
   try {
-    const payload: ExportPayload = exportPayload(state);
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ version: EXPORT_VERSION, progress: payload.progress }));
+    const raw = JSON.stringify({ version: EXPORT_VERSION, generation, progress: exportPayload(state).progress });
+    window.localStorage.setItem(STORAGE_KEY, raw);
+    return raw;
   } catch {
-    // Storage can be unavailable (private mode, quota). The atlas still works for the session.
+    return false;
   }
+}
+
+export type SaveStatus = 'saved' | 'conflict' | 'unsaved';
+
+export function createProgressStore() {
+  let current: Snapshot = readSnapshot() ?? { state: emptyProgress(), raw: null, generation: '', warning: unsaved };
+  const listeners = new Set<() => void>();
+
+  function publish(next: Snapshot) {
+    current = next;
+    listeners.forEach(notify => notify());
+  }
+
+  function refresh(event?: StorageEvent) {
+    if (event?.key != null && event.key !== STORAGE_KEY) return;
+    // Never discard an unsaved session in response to a storage event.
+    if (current.warning === unsaved) return;
+    const latest = readSnapshot();
+    if (!latest) publish({ ...current, warning: unsaved });
+    else if (latest.raw !== current.raw) publish(latest);
+  }
+
+  function subscribe(notify: () => void) {
+    listeners.add(notify);
+    window.addEventListener('storage', refresh);
+    refresh();
+    return () => {
+      listeners.delete(notify);
+      if (!listeners.size) window.removeEventListener('storage', refresh);
+    };
+  }
+
+  async function commit(base: Snapshot, edit: (state: ProgressState) => ProgressState, replace: boolean): Promise<SaveStatus> {
+    function sessionOnly(): SaveStatus {
+      // A failed reset or import must not discard the last usable copy.
+      publish({ ...current, state: replace ? current.state : edit(current.state), warning: unsaved });
+      return 'unsaved';
+    }
+    try {
+      if (!window.navigator.locks || current.warning === unsaved) return sessionOnly();
+      return await window.navigator.locks.request(STORAGE_KEY, (): SaveStatus => {
+        if (current.warning === unsaved) return sessionOnly();
+        const latest = readSnapshot();
+        if (!latest) return sessionOnly();
+        // A replacement invalidates older edits, even if it cleared an already empty list.
+        if (latest.generation !== base.generation || (replace && latest.raw !== base.raw) ||
+            (latest.raw === null && base.raw !== null)) {
+          publish({ ...latest, warning: conflict });
+          return 'conflict';
+        }
+        const state = edit(latest.state);
+        const generation = replace ? crypto.randomUUID() : latest.generation;
+        const raw = saveProgress(state, generation);
+        if (raw === false) return sessionOnly();
+        publish({ state, generation, raw, warning: '' });
+        return 'saved';
+      });
+    } catch {
+      return sessionOnly();
+    }
+  }
+
+  function mark(base: Snapshot, game: GameId, bucket: keyof GameBuckets, id: string, done: boolean) {
+    return commit(base, state => {
+      const data = { ...state[game] };
+      function set(key: keyof GameBuckets, value: string) {
+        const ids = new Set(data[key]);
+        if (done) ids.add(value);
+        else ids.delete(value);
+        data[key] = ids;
+      }
+      set(bucket, id);
+      if (game === 'ff16') {
+        for (const [hunt, pin] of Object.entries(huntPins)) {
+          if (bucket === 'hunts' && hunt === id) set('pins', pin);
+          if (bucket === 'pins' && pin === id) set('hunts', hunt);
+        }
+      }
+      return { ...state, [game]: data };
+    }, false);
+  }
+
+  return {
+    getSnapshot: () => current,
+    subscribe,
+    mark,
+    replace: (base: Snapshot, state: ProgressState) => commit(base, () => state, true),
+  };
 }
 
 export function exportPayload(state: ProgressState): ExportPayload {

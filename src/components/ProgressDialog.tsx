@@ -18,9 +18,9 @@ type Message = { kind: 'ok' | 'error'; text: string } | null;
 export function ProgressDialog({ open, onClose }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
-  const { state, counts, importProgress, resetAll } = useProgress();
+  const { state, warning, counts, importProgress, resetAll } = useProgress();
   const [message, setMessage] = useState<Message>(null);
-  const [confirmReset, setConfirmReset] = useState(false);
+  const [confirmReset, setConfirmReset] = useState<typeof resetAll | null>(null);
   const titleId = useId();
   const inputId = useId();
 
@@ -36,7 +36,7 @@ export function ProgressDialog({ open, onClose }: Props) {
 
   useEffect(() => {
     if (open) {
-      setConfirmReset(false);
+      setConfirmReset(null);
       setMessage(null);
     }
   }, [open]);
@@ -67,8 +67,11 @@ export function ProgressDialog({ open, onClose }: Props) {
         if (!dialogRef.current?.open) return;
         const preview = `Replace all three games? ${totalMarks(state)} marked records now, ${result.marks} after import. Missing lists will be cleared. This cannot be undone.`;
         if (!window.confirm(preview)) return;
-        importProgress(result.progress);
-        setConfirmReset(false);
+        if (await importProgress(result.progress) !== 'saved') {
+          setMessage({ kind: 'error', text: 'Import not applied.' });
+          return;
+        }
+        setConfirmReset(null);
         setMessage({
           kind: 'ok',
           text: `Imported ${formatNumber(result.marks)} marked ${result.marks === 1 ? 'record' : 'records'} from ${file.name}.`,
@@ -81,9 +84,15 @@ export function ProgressDialog({ open, onClose }: Props) {
     }
   };
 
-  const handleReset = () => {
-    resetAll();
-    setConfirmReset(false);
+  const handleReset = async () => {
+    if (!confirmReset) return;
+    const status = await confirmReset();
+    if (status !== 'saved') {
+      setConfirmReset(null);
+      setMessage({ kind: 'error', text: 'Progress was not cleared.' });
+      return;
+    }
+    setConfirmReset(null);
     setMessage({ kind: 'ok', text: 'All progress is cleared on this browser.' });
   };
 
@@ -117,10 +126,12 @@ export function ProgressDialog({ open, onClose }: Props) {
 
       <div className="px-5 py-5 sm:px-6">
         <p className="max-w-[54ch] text-[13.5px] leading-relaxed text-mist">
-          Every pin, request and hunt you tick is saved in this browser only, under{' '}
+          This atlas tries to save your progress in this browser only, under{' '}
           <code className="font-mono text-[12px] text-brass/90">game-maps:progress:v1</code>. Export a copy before you
           clear site data or switch browsers.
         </p>
+
+        {warning && <p role="alert" className="mt-3 text-ivory">{warning}</p>}
 
         <div className="mt-5 grid divide-y divide-line rounded-[4px] border border-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">
           {manifest.games.map((game) => {
@@ -178,8 +189,8 @@ export function ProgressDialog({ open, onClose }: Props) {
           <button
             type="button"
             className="btn btn-quiet btn-sm ml-auto text-[#E19685] hover:text-[#F0B5A6]"
-            onClick={() => setConfirmReset(true)}
-            disabled={confirmReset}
+            onClick={() => setConfirmReset(() => resetAll)}
+            disabled={!!confirmReset}
           >
             Reset all progress
           </button>
@@ -201,7 +212,7 @@ export function ProgressDialog({ open, onClose }: Props) {
               >
                 Yes, clear everything
               </button>
-              <button type="button" className="btn btn-outline btn-sm" onClick={() => setConfirmReset(false)}>
+              <button type="button" className="btn btn-outline btn-sm" onClick={() => setConfirmReset(null)}>
                 Keep my progress
               </button>
             </div>

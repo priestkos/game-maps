@@ -256,7 +256,7 @@ export function SourcesPage() {
               <div className="grid gap-1.5 py-4 sm:grid-cols-[150px_1fr] sm:gap-6">
                 <dt className="text-[12px] font-semibold text-faint">Your progress</dt>
                 <dd className="text-[13px] leading-relaxed text-mist">
-                  Ticks are saved in this browser under{' '}
+                  The atlas tries to save ticks in this browser under{' '}
                   <code className="font-mono text-[11.5px] text-brass/90">game-maps:progress:v1</code>. Export a copy
                   from Progress before you clear site data.
                 </dd>

@@ -62,7 +62,7 @@ export function SiteFooter() {
 
         <div className="mt-8 flex flex-col gap-1 border-t border-line pt-4 text-[11.5px] text-faint sm:flex-row sm:items-center sm:justify-between">
           <p>Data compiled 23 December 2026.</p>
-          <p>Progress is saved in this browser. Use Progress to export or reset it.</p>
+          <p>Progress stays in this browser. Use Progress to export or reset it.</p>
         </div>
       </div>
     </footer>

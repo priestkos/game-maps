@@ -17,7 +17,7 @@ const navClass = ({ isActive }: { isActive: boolean }) =>
 
 export function SiteHeader() {
   const [dialogOpen, setDialogOpen] = useState(false);
-  const { totalDone } = useProgress();
+  const { totalDone, warning } = useProgress();
   const { pathname } = useLocation();
   const gamesActive = pathname === '/' || pathname === '/fefw' || pathname === '/ffr' || pathname === '/ff16';
 
@@ -64,6 +64,7 @@ export function SiteHeader() {
             </button>
           </div>
         </div>
+        {warning && <p role="alert" className="bg-panel px-4 py-2 text-ivory">{warning}</p>}
       </header>
       <ProgressDialog open={dialogOpen} onClose={() => setDialogOpen(false)} />
     </>
